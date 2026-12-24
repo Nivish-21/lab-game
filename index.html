@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Do Not Mix: a school lab you can wreck</title>
+<meta name="description" content="A 3D school chemistry lab in your browser. Pour, heat, shake, burn and grow crystals. Every reaction is real.">
+<meta name="theme-color" content="#0c1112">
+<meta property="og:title" content="Do Not Mix">
+<meta property="og:description" content="A 3D school lab in your browser. Every reaction is real. So is the bang.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23fff' stroke='%23e0301e' stroke-width='3'/%3E%3Cpath d='M16 9v9M16 21.5v2' stroke='%2315201d' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.js">
+</head>
+<body class="dark">
+<canvas id="view" aria-label="A school lab bench in 3D"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<button id="tapcue" aria-label="Drop the sodium into the water"><i></i></button>
+
+<header id="top">
+  <button id="bookBtn" class="chip" aria-haspopup="dialog"><b id="count">0/0</b><span id="rank">Curious</span></button>
+  <button id="dare" class="dare" aria-live="polite"></button>
+  <div class="right">
+    <button id="mystBtn" class="sq" aria-label="Today's mystery bottle">?</button>
+    <button id="muteBtn" class="sq" aria-label="Sound" aria-pressed="false"></button>
+  </div>
+</header>
+
+<div id="meter" aria-hidden="true"><i></i></div>
+<div id="stink" role="status"></div>
+<section id="note" role="status" aria-live="polite"></section>
+<div id="ctl" role="group" aria-label="Controls for this glass"></div>
+
+<footer id="tray">
+  <div id="tools" class="strip" role="toolbar" aria-label="Tools"></div>
+  <div id="tabs" role="tablist" aria-label="Shelves"></div>
+  <div id="shelf" class="strip" role="toolbar" aria-label="Bottles"></div>
+</footer>
+
+<dialog id="sheet"><div id="sheetIn"></div></dialog>
+<noscript>This lab needs JavaScript and WebGL.</noscript>
+<div id="fail" hidden></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

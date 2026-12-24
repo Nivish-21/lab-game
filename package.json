@@ -1,1 +1,1 @@
-{"name":"lab-game","private":true,"type":"module","scripts":{"test":"node --test test/","start":"node tools/serve.mjs"}}
+{"name":"lab-game","private":true,"type":"module","scripts":{"test":"node --test test/","freeze":"node tools/freeze.mjs","start":"node tools/serve.mjs"}}

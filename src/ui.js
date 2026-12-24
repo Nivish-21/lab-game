@@ -1,0 +1,81 @@
+// Everything that is not 3D: tray, captions, notebook, sheets, what is saved.
+import {CHEMICALS,TOOLS,BOOK,BOOK_IDS,PAGE,RANKS,rankOf,AWARDS,DARES,MYSTERY} from './content.js';
+import * as snd from './sound.js';
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='do-not-mix-1';
+const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0},streak:0,clean:0,awards:[],mute:false,days:{},seen:false});
+export const save=(()=>{ try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.pages?{...fresh(),...s,n:{...fresh().n,...s.n}}:fresh();}catch{return fresh();} })();
+export const store=()=>{ try{localStorage.setItem(KEY,JSON.stringify(save));}catch{/* private window: the game still plays, it just forgets */} };
+
+// ---------- thumbnails
+let T0={map:{},cols:1,rows:1,url:''};
+export function setThumbs(t){T0=t;const st=document.createElement('style');st.textContent=`.th{background-image:url(${t.url});background-size:${t.cols*100}% ${t.rows*100}%}`;document.head.append(st);}
+const pos=id=>{const [x,y]=T0.map[id]||T0.map.keep||[0,0];return `background-position:${T0.cols>1?x/(T0.cols-1)*100:0}% ${T0.rows>1?y/(T0.rows-1)*100:0}%`;};
+export const th=id=>`<i class="th" style="${pos(id)}"></i>`;
+
+// ---------- tray
+const SHELVES=[['liquid','Liquids'],['powder','Powders'],['metal','Metals'],['drops','Drops'],['cupboard',"Teacher's cupboard"]];
+export const mine=[]; export let myst=null; let shelf='liquid', hints=new Set();
+export function setMyst(m){myst=m;shelf=m?'mine':'liquid';drawShelf();}
+export function drawTools(on){ $('#tools').innerHTML=TOOLS.map(t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.name}</span></button>`).join(''); }
+export function markTools(on){ for(const b of $('#tools').children){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
+export function drawShelf(){ const tabs=[...SHELVES]; if(mine.length||myst) tabs.unshift(['mine','Yours']); if(!tabs.some(t=>t[0]===shelf)) shelf='liquid';
+  $('#tabs').innerHTML=tabs.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${id===shelf}">${n}${id==='mine'?' '+(mine.length+(myst?1:0)):''}</button>`).join('');
+  const list=shelf==='mine'?[...(myst?[myst]:[]),...mine]:CHEMICALS.filter(c=>c.shelf===shelf);
+  $('#shelf').innerHTML=list.map(c=>`<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}">${th(c.th||c.id)}<span>${esc(c.short||c.name)}</span></button>`).join(''); $('#shelf').scrollLeft=0; trayH(); }
+export const trayH=()=>{const t=$('#tray'),r=t.offsetHeight+(innerWidth>=820?14:0);document.documentElement.style.setProperty('--tray',r+'px');return r;};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){shelf=b.dataset.tab;drawShelf();snd.S.click();}});
+export function hint(ids){hints=new Set(ids);const c=CHEMICALS.find(c=>ids.includes(c.id));if(c)shelf=c.shelf;drawShelf();const h=$('#shelf .hint');if(h)$('#shelf').scrollLeft=h.offsetLeft-60;for(const b of $('#tools').children)b.classList.toggle('hint',hints.has(b.dataset.t));const t=$('#tools .hint');if(t&&!c)$('#tools').scrollLeft=t.offsetLeft-60;}
+export function unhint(id){if(!hints.delete(id))return;for(const b of document.querySelectorAll('.hint'))if((b.dataset.b||b.dataset.t)===id)b.classList.remove('hint');const left=[...hints];if(left.length){const c=CHEMICALS.find(c=>left.includes(c.id));if(c&&!CHEMICALS.some(x=>x.shelf===shelf&&hints.has(x.id)))hint(left);}}
+
+// ---------- the DO NOT MIX card
+let dareId=null;
+export function dare(){ const next=DARES.find(d=>PAGE[d]&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,innerWidth<400?2:innerWidth<820?3:4);
+  b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+th(x)).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
+const nameOf=id=>[...CHEMICALS,...TOOLS].find(c=>c.id===id)?.name||id;
+$('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);}});
+
+// ---------- captions
+let cur=null,q=[],tm=0;
+export function note(n){ // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
+  n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1500:3200)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
+function pump(){const n=q.shift();if(n)show(n);else hide();}
+function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp;
+  e.innerHTML=`<h2>${esc(n.t)}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s?`<div class="stamp ${s.ok?'r'+s.rank:'luck'}"><b>${esc(s.label)}</b><span>${esc(s.line)}</span></div>`:''}`;
+  document.body.classList.add('noted'); document.documentElement.style.setProperty('--noteh',e.offsetHeight+'px'); clearTimeout(tm); tm=setTimeout(pump,q.length?3000:5200+((n.why||'').length+(n.danger||'').length)*32); }
+export function hide(){cur=null;$('#note').classList.remove('on');document.body.classList.remove('noted');}
+$('#note').addEventListener('click',()=>{q=[];hide();});
+let st=0; export function stink(text,nice){const e=$('#stink');e.textContent=text;e.classList.add('on');clearTimeout(st);st=setTimeout(()=>e.classList.remove('on'),4200);}
+
+// ---------- finding a page
+const WHY={crowd:e=>`Found by accident: more went in than it needs. The clean way takes ${e.need===1?'one thing':e.need+' things'}.`,much:()=>'Found by accident: too much of something. Start again with less.',messy:e=>({splash:'Found by accident: poured too fast.',boil:'Found by accident: too hot, too full.',bump:'Found by accident: too hot at the end.',shake:'Found by accident: shaken too hard.',over:'Found by accident: too full.',fire:'Found by accident: it caught fire on the way.',strong:'Found by accident: too much indicator.',muddy:'Found by accident: two indicators at once.'}[e.slip]||'Found by accident, after a mess.')+' Empty the glass and try it cleanly.'};
+export function foundPage(e){ const P=PAGE[e.id], had=save.pages[e.id]||(save.pages[e.id]={seen:1}); let s;
+  if(e.ok){ const first=!had.clean, up=had.clean&&e.score>had.score; if(first){save.clean++;} save.streak++; had.clean=1; had.score=Math.max(had.score||0,e.score); const rk=rankOf(e.score); if(first||up) s={ok:1,rank:rk,label:RANKS[rk].name,line:first?`Page ${save.clean} of ${BOOK_IDS.length}: ${P.name}`:'Made from scratch, so the rank goes up'}; }
+  else if(!had.clean) s={ok:0,label:'Seen',line:WHY[e.why](e)};
+  store(); badge(); if(e.ok) dare(); return s; }
+export function newAwards(){ const got=AWARDS.filter(a=>!save.awards.includes(a.id)&&a.test(save)); if(got.length){save.awards.push(...got.map(a=>a.id));store();} return got; }
+const top=()=>rankOf(Math.max(1,...Object.values(save.pages).filter(p=>p.clean).map(p=>p.score||1)));
+export function badge(){$('#count').textContent=`${save.clean}/${BOOK_IDS.length}`;$('#rank').textContent=RANKS[save.clean?top():0].name;$('#bookBtn').setAttribute('aria-label',`Lab notebook: ${save.clean} of ${BOOK_IDS.length} found`);}
+
+// ---------- sheets
+const dlg=$('#sheet'), inn=$('#sheetIn');
+export function sheet(title,html,on){ inn.innerHTML=`<div class="sh"><h1>${title}</h1><button data-x aria-label="Close">×</button></div>${html}`; inn.scrollTop=0; if(!dlg.open)dlg.showModal(); inn.onclick=e=>{if(e.target.closest('[data-x]')){dlg.close();return;}on?.(e);}; }
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+export const closeSheet=()=>dlg.close();
+export function book(version){ const tot=BOOK_IDS.length, aw=save.awards.length;
+  const pg=id=>{const P=PAGE[id],s=save.pages[id],c=s?.clean,rk=c?rankOf(s.score):0;return `<button class="pg${s?'':' no'}" data-pg="${id}"><span class="ths">${P.mix.slice(0,3).map(th).join('')}</span><span><b>${s?esc(P.name):'?'}</b><small>${esc(s&&!c?'Seen by accident. Do it cleanly for the rank.':P.hint)}</small></span>${c?`<span class="rk r${rk}">${RANKS[rk].name}</span>`:s?'<span class="rk luck">Seen</span>':''}</button>`;};
+  sheet('Lab notebook',`<div class="stats"><div><b>${save.clean}/${tot}</b><span>clean pages</span></div><div><b>${save.streak}</b><span>in a row</span></div><div><b>${aw}/${AWARDS.length}</b><span>awards</span></div></div>
+   <div class="pad"><p>A page counts when you make it cleanly: only what it needs, sensible amounts, nothing spilled. Tap a page and its bottles light up.</p><div class="row"><button class="big" data-share>Share my notebook</button><button class="big alt" data-about>About this lab</button></div></div>
+   ${BOOK.map(g=>`<div class="grp"><h2>${esc(g.g)}<span>${g.e.filter(e=>save.pages[e[0]]?.clean).length}/${g.e.length}</span></h2>${g.e.map(e=>pg(e[0])).join('')}</div>`).join('')}
+   <div class="grp"><h2>Awards<span>${aw}/${AWARDS.length}</span></h2><div class="aw">${AWARDS.map(a=>`<div class="${save.awards.includes(a.id)?'got':''}"><b>${esc(a.name)}</b><span>${esc(a.line)}</span></div>`).join('')}</div></div>`,
+   e=>{const p=e.target.closest('[data-pg]');if(p){closeSheet();hint(PAGE[p.dataset.pg].mix);note({t:save.pages[p.dataset.pg]?PAGE[p.dataset.pg].name:'Lit up on the shelf',why:PAGE[p.dataset.pg].hint+'.',p:3});}else if(e.target.closest('[data-share]'))share(shareText());else if(e.target.closest('[data-about]'))about(version);}); }
+export function about(v){ sheet('About this lab',`<div class="pad"><p><b>Every reaction here is real.</b> The game works out what is in each glass and looks it up in a fixed table. The same things done the same way always give the same result.</p><p><b>It is a game, not a method.</b> It never gives amounts, and it leaves out steps on purpose. Do not try any of it at home. Things in the teacher's cupboard belong to a teacher, behind a screen.</p><p>Time runs fast here. Crystals that take a night grow in seconds, and yeast works while you watch.</p><p>Reaction table ${esc(v.version)}, checksum ${esc(v.sum)}. ${v.rows} rows, each one tested.</p><p>Built with Claude, an AI model by Anthropic. Drawn with three.js. Lettering: Anek by Ek Type.</p><div class="row"><button class="big alt" data-wipe>Start a new notebook</button></div></div>`,e=>{const w=e.target.closest('[data-wipe]');if(!w)return;if(w.dataset.sure){Object.assign(save,fresh(),{seen:true});store();badge();dare();closeSheet();}else{w.dataset.sure=1;w.textContent='This clears every page. Tap again to do it';}}); }
+const url=()=>location.origin+location.pathname;
+function shareText(){ const sq=BOOK_IDS.map(id=>save.pages[id]?.clean?'🟩':save.pages[id]?'🟨':'⬜'); let g='';for(let i=0;i<sq.length;i+=12)g+=sq.slice(i,i+12).join('')+'\n';return `Do Not Mix: ${save.clean} of ${BOOK_IDS.length} in my lab notebook. Rank: ${RANKS[save.clean?top():0].name}.\n${g}${url()}`; }
+export async function share(text){ try{ if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text});return;} await navigator.clipboard.writeText(text); note({t:'Copied',why:'Paste it anywhere.',p:3}); closeSheet(); }catch(e){ if(e.name!=='AbortError'){console.warn(e);note({t:'It would not copy',why:'Your browser blocked it. Take a screenshot instead.',p:3});closeSheet();} } }
+
+// ---------- the mystery bottle: one a day, the same for everybody
+export const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+export const pickFor=day=>{let h=2166136261;for(const c of 'dnm'+day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}h^=h>>>13;h=Math.imul(h,1540483477)>>>0;h^=h>>>15;return MYSTERY[(h>>>0)%MYSTERY.length];};
+export const chem=id=>CHEMICALS.find(c=>c.id===id);
+export {nameOf,$,esc};

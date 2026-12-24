@@ -90,8 +90,8 @@ export class Lab {
     const paint=mesh(new T.PlaneGeometry(26,8),std('#3f6e64',.9),0,10,-3.001,false); s.add(paint);
     // bench: black stone on white cupboards
     const noise=canvas(256,256,(g,w)=>{const d=g.createImageData(w,w);for(let i=0;i<w*w;i++){const v=150+Math.random()*50+(Math.random()>.985?60:0);d.data.set([v,v,v,255],i*4);}g.putImageData(d,0,0);}); const nt=tex(noise,false);nt.wrapS=nt.wrapT=T.RepeatWrapping;nt.repeat.set(9,3);
-    const top=mesh(box(15,.18,4.5,.05,3),new T.MeshStandardMaterial({color:'#262d2f',roughness:.42,roughnessMap:nt,metalness:.05,envMapIntensity:.9}),0,-.09,.15); s.add(top);
-    s.add(mesh(new T.BoxGeometry(14.7,5,4.1),std('#dfe4e1',.6),0,-2.68,.1)); for(let i=-4;i<4;i++){s.add(mesh(box(1.7,2.5,.06,.03),std('#eef1ef',.45),i*1.8+.9,-1.6,2.18));s.add(mesh(box(.5,.05,.06,.02),MAT.steel,i*1.8+.9,-.55,2.25));}
+    const top=mesh(box(15,.18,3.9,.05,3),new T.MeshStandardMaterial({color:'#262d2f',roughness:.42,roughnessMap:nt,metalness:.05,envMapIntensity:.9}),0,-.09,.45); s.add(top);
+    s.add(mesh(new T.BoxGeometry(14.7,5,3.6),std('#dfe4e1',.6),0,-2.68,.4)); for(let i=-4;i<4;i++){s.add(mesh(box(1.7,2.5,.06,.03),std('#eef1ef',.45),i*1.8+.9,-1.6,2.22));s.add(mesh(box(.5,.05,.06,.02),MAT.steel,i*1.8+.9,-.55,2.28));}
     // shelves with a light strip under each
     this.strips=[]; for(let k=0;k<4;k++){const y=1.78+k*.92;s.add(mesh(box(10.6,.07,.62,.02),std('#f2f4f2',.5),0,y-.035,-2.62));const l=mesh(new T.BoxGeometry(10.2,.02,.04),new T.MeshBasicMaterial({color:'#000'}),0,y-.08,-2.36,false);l.receiveShadow=false;s.add(l);this.strips.push(l);} for(const x of [-5.3,5.3])s.add(mesh(box(.08,4,.62,.02),std('#f2f4f2',.5),x,3.4,-2.62));
     const tube=this.tube=mesh(cyl(.06,.06,5,12),new T.MeshBasicMaterial({color:'#101312'}),0,6.35,-2.6,false);tube.rotation.z=Math.PI/2;s.add(tube);s.add(mesh(box(5.3,.12,.3,.03),MAT.white,0,6.48,-2.72,false));

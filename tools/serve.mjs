@@ -1,0 +1,4 @@
+// Static server for the game: node tools/serve.mjs [port]
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..'),T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.glb':'model/gltf-binary','.json':'application/json'};
+http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'http://x').pathname),f=path.join(root,u.endsWith('/')?u+'index.html':u);if(!f.startsWith(root+path.sep)||u.includes('/.')){r.writeHead(404).end();return;}fs.readFile(f,(e,b)=>e?r.writeHead(404).end('not here'):r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream','cache-control':'no-store'}).end(b));}).listen(+process.argv[2]||4173,()=>console.log('http://localhost:'+(+process.argv[2]||4173)));
