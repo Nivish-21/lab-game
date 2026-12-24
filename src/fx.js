@@ -69,7 +69,7 @@ export function flame(col='#3a7bff',tip='#8fc3ff') {
         float w=.52*pow(max(0.,1.-y),.62)*(1.-exp(-y*14.))+.04*(1.-y);float e=abs(x)/max(w,.001);
         float body=smoothstep(1.,.25,e)*smoothstep(1.,.72,y+n*.5);
         float yc=y/.42;float wc=.24*max(0.,1.-yc)*(1.-exp(-yc*8.));float core=smoothstep(1.,.5,abs(x)/max(wc,.001))*step(yc,1.);float edge=smoothstep(.45,.95,e)*body;
-        vec3 c=mix(uC,uT,smoothstep(.1,.9,y))*(body*.75+edge*.45)+vec3(.75,.93,1.)*core*uCore;float a=clamp(uPow*1.4,0.,1.);gl_FragColor=vec4(c*a,body*.22*a);}`}));
+        float inner=smoothstep(.62,.0,e)*smoothstep(.75,.05,y+n*.3);float glow=exp(-abs(x)*2.6)*smoothstep(1.,.2,y)*smoothstep(0.,.12,y)*.25;vec3 c=mix(uC,uT,smoothstep(.1,.9,y))*(body*.80+edge*.50+glow)+mix(uT,vec3(1.),.6)*inner*.55+vec3(.75,.93,1.)*core*uCore;float a=clamp(uPow*1.4,0.,1.);gl_FragColor=vec4(c*a,body*.18*a);}`}));
   m.renderOrder=18; m.userData=u; m.visible=false; m.frustumCulled=false;
   m.set=(p,c,t)=>{u.uPow.value=p;m.visible=p>.01;if(c){u.uC.value.set(c);u.uT.value.set(t||c);}return m;};
   return m;
@@ -104,7 +104,7 @@ export class Marks {
         vertexShader:`varying vec2 vU;varying vec3 vW;void main(){vU=uv*2.-1.;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
         fragmentShader:`varying vec2 vU;varying vec3 vW;uniform vec3 uC;uniform float uA,uSeed,uSoot,uLit;${NOISE}
           void main(){float r=length(vU);vec2 d=vU/(r+.001);float n=fbm(d*1.6+uSeed)*.5+fbm(vU*3.+uSeed)*.5;float a;vec3 c=uC;
-            if(uSoot>.5){float st=fbm(vec2(atan(vU.y,vU.x)*5.+uSeed,r*1.3));a=smoothstep(1.,.05,r+(st-.5)*.9)*uA;c*=.6+.4*n;c*=uLit;}
+            if(uSoot>.5){float st=fbm(vec2(atan(vU.y,vU.x)*5.+uSeed,r*1.3));a=smoothstep(1.,.15,r+(n-.5)*.7+(st-.5)*.25)*uA;c*=.6+.4*n;c*=uLit;}
             else{float e=r+(n-.5)*.75;a=smoothstep(.74,.70,e)*uA;float rim=smoothstep(.56,.70,e);c=c*(.75+.25*rim)*uLit;float hi=smoothstep(.10,.0,abs(e-.62))*max(0.,-vU.y+.1);c+=hi*.5*uLit;}
             if(a<.004)discard;gl_FragColor=vec4(c,a);}`})); m.renderOrder=1; m.position.y=.004+i*.0004; m.visible=false; m.userData=u; parent.add(m); this.list.push(m); } }
   put(x,z,size,col,soot=0,a=.9) { const m=this.list[this.i++%this.list.length]; m.visible=true; m.position.x=x;m.position.z=z;m.scale.set(size*.2,1,size*.2);m.grow=size;m.userData.uC.value.set(col);m.userData.uA.value=a;m.userData.uSoot.value=soot;m.userData.uSeed.value=Math.random()*20;m.wipe=0; return m; }
@@ -119,5 +119,5 @@ export class Shards {
     this.mesh=new T.InstancedMesh(g,new T.MeshPhysicalMaterial({color:'#dff2f2',roughness:.05,metalness:.1,transparent:true,opacity:.5,side:T.DoubleSide,envMapIntensity:2.2}),max); this.mesh.count=0; this.mesh.frustumCulled=false; this.mesh.renderOrder=6;
     for(let i=0;i<max;i++) this.o.push({p:new T.Vector3(),v:new T.Vector3(),r:new T.Euler(),w:new T.Vector3(),s:0,on:false,age:0}); this.m=new T.Matrix4();this.q=new T.Quaternion();this.sv=new T.Vector3(); }
   burst(x,y,z,power,count) { let c=0; for(const o of this.o) { if(c>=count) break; if(o.on&&o.age<2) continue; c++; const a=Math.random()*6.28,u=Math.random(); o.on=true;o.age=0;o.p.set(x+Math.cos(a)*.35,y+u*.8,z+Math.sin(a)*.35);o.v.set(Math.cos(a)*(1+u*2)*power,(1.4+Math.random()*3)*power,Math.sin(a)*(1+u*1.6)*power);o.r.set(a,u*6,a*2);o.w.set((u-.5)*18,(Math.random()-.5)*18,(Math.random()-.5)*18);o.s=.07+Math.random()*.16; } }
-  update(dt) { let n=0; for(const o of this.o){ if(!o.on) continue; o.age+=dt; if(o.v.lengthSq()>.0001){ o.v.y-=9*dt; o.p.addScaledVector(o.v,dt); o.r.x+=o.w.x*dt;o.r.y+=o.w.y*dt; if(o.p.y<.02&&o.p.z<2.3){ o.p.y=.02; if(Math.abs(o.v.y)>1.2){o.v.y*=-.3;o.v.x*=.55;o.v.z*=.55;o.w.multiplyScalar(.4);} else {o.v.set(0,0,0);o.r.x=Math.PI/2;} } } if(o.age>7) o.s-=dt*.2; if(o.s<=0||o.p.y<-4){o.on=false;continue;} this.m.compose(o.p,this.q.setFromEuler(o.r),this.sv.setScalar(o.s)); this.mesh.setMatrixAt(n++,this.m);} this.mesh.count=n; if(n) this.mesh.instanceMatrix.needsUpdate=true; }
+  update(dt) { let n=0; for(const o of this.o){ if(!o.on) continue; o.age+=dt; if(o.v.lengthSq()>.0001){ o.v.y-=9*dt; o.p.addScaledVector(o.v,dt); o.r.x+=o.w.x*dt;o.r.y+=o.w.y*dt; if(o.p.y<.02&&o.p.z<2.3){ o.p.y=.02; if(Math.abs(o.v.y)>1.2){o.v.y*=-.3;o.v.x*=.55;o.v.z*=.55;o.w.multiplyScalar(.4);} else {o.v.set(0,0,0);o.r.x=Math.PI/2;} } } if(o.age>1.5) o.s-=dt*.35; if(o.s<=0||o.p.y<-4){o.on=false;continue;} this.m.compose(o.p,this.q.setFromEuler(o.r),this.sv.setScalar(o.s)); this.mesh.setMatrixAt(n++,this.m);} this.mesh.count=n; if(n) this.mesh.instanceMatrix.needsUpdate=true; }
 }

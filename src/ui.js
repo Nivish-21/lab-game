@@ -23,7 +23,7 @@ export function markTools(on){ for(const b of $('#tools').children){b.classList.
 export function drawShelf(){ const tabs=[...SHELVES]; if(mine.length||myst) tabs.unshift(['mine','Yours']); if(!tabs.some(t=>t[0]===shelf)) shelf='liquid';
   $('#tabs').innerHTML=tabs.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${id===shelf}">${n}${id==='mine'?' '+(mine.length+(myst?1:0)):''}</button>`).join('');
   const list=shelf==='mine'?[...(myst?[myst]:[]),...mine]:CHEMICALS.filter(c=>c.shelf===shelf);
-  $('#shelf').innerHTML=list.map(c=>`<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}">${th(c.th||c.id)}<span>${esc(c.short||c.name)}</span></button>`).join(''); $('#shelf').scrollLeft=0; trayH(); }
+  $('#shelf').innerHTML=list.map(c=>`<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}"><span class="pic">${th(c.th||c.id)}<b>${esc(c.f==='reagent'||c.f==='indicator'||c.f==='yours'?'':c.f)}</b>${c.warn?'<i class="dia"></i>':''}</span><span class="nm">${esc(c.short||c.name)}</span></button>`).join(''); $('#shelf').scrollLeft=0; trayH(); }
 export const trayH=()=>{const w=$('#wire'),t=w.hidden?$('#tray'):w,r=t.offsetHeight+(innerWidth>=820?14:0);document.documentElement.style.setProperty('--tray',r+'px');return r;};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){shelf=b.dataset.tab;drawShelf();snd.S.click();}});
 export function hint(ids){hints=new Set(ids);const c=CHEMICALS.find(c=>ids.includes(c.id));if(c)shelf=c.shelf;drawShelf();const h=$('#shelf .hint');if(h)$('#shelf').scrollLeft=h.offsetLeft-60;for(const b of $('#tools').children)b.classList.toggle('hint',hints.has(b.dataset.t));const t=$('#tools .hint');if(t&&!c)$('#tools').scrollLeft=t.offsetLeft-60;}
@@ -31,8 +31,9 @@ export function unhint(id){if(!hints.delete(id))return;for(const b of document.q
 
 // ---------- the DO NOT MIX card
 let dareId=null;
-export function dare(){ const next=DARES.find(d=>PAGE[d]&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,innerWidth<400?2:innerWidth<820?3:4);
-  b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+th(x)).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
+export function dare(){ const next=DARES.find(d=>PAGE[d]&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,2);
+  b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+`<s>${esc(tag(x))}</s>`).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
+const tag=id=>{const c=CHEMICALS.find(c=>c.id===id);return !c?nameOf(id):/^[A-Z][A-Za-z₀-₉()]{0,6}$/.test(c.f)?c.f:c.name.replace(/ solution| \(.*|Concentrated |Dilute /g,'');};
 const nameOf=id=>[...CHEMICALS,...TOOLS].find(c=>c.id===id)?.name||id;
 $('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);if(!save.dared){save.dared=1;store();note({t:'Dare you',why:'It says do not mix. Their bottles are lit up in yellow below.',p:3});}}});
 
@@ -42,7 +43,7 @@ export function note(n){ if(!n.t) return; // {t,why,eq,danger,bad,gold,stamp,p} 
   n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
 function pump(){const n=q.shift();if(n)show(n);else hide();}
 function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp;
-  e.innerHTML=`<h2>${esc(n.t)}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s?`<div class="stamp ${s.ok?'r'+s.rank:'luck'}"><b>${esc(s.label)}</b><span>${esc(s.line)}</span></div>`:''}`;
+  e.innerHTML=`<h2><span>${esc(n.t)}</span>${s?`<b class="tag ${s.ok?'r'+s.rank:'luck'}">${s.ok&&s.label!=='Award'&&/^Page/.test(s.line)?'+1 ':''}${esc(s.label)}</b>`:''}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s&&!s.ok?`<div class="stamp luck"><span>${esc(s.line)}</span></div>`:''}`;
   document.body.classList.add('noted'); document.documentElement.style.setProperty('--noteh',e.offsetHeight+'px'); clearTimeout(tm); tm=setTimeout(pump,q.length?3000:5200+((n.why||'').length+(n.danger||'').length)*32); }
 export function hide(){cur=null;$('#note').classList.remove('on');document.body.classList.remove('noted');}
 $('#note').addEventListener('click',()=>{q=[];hide();});
@@ -51,7 +52,7 @@ let st=0; export function stink(text,nice){const e=$('#stink');e.textContent=tex
 // ---------- finding a page
 const WHY={crowd:e=>`Found by accident: more went in than it needs. The clean way takes ${e.need===1?'one thing':e.need+' things'}.`,much:()=>'Found by accident: too much of something. Start again with less.',messy:e=>({splash:'Found by accident: poured too fast.',boil:'Found by accident: too hot, too full.',bump:'Found by accident: too hot at the end.',shake:'Found by accident: shaken too hard.',over:'Found by accident: too full.',fire:'Found by accident: it caught fire on the way.',strong:'Found by accident: too much indicator.',muddy:'Found by accident: two indicators at once.'}[e.slip]||'Found by accident, after a mess.')+' Empty the glass and try it cleanly.'};
 export function foundPage(e){ if(!PAGE[e.id]||HOLD.has('page-'+e.id)) return null; const P=PAGE[e.id], had=save.pages[e.id]||(save.pages[e.id]={seen:1}); let s;
-  if(e.ok){ const first=!had.clean, up=had.clean&&e.score>had.score; if(first){save.clean++;} if(!e.id.startsWith('w-')) save.streak++; had.clean=1; had.score=Math.max(had.score||0,e.score); const rk=rankOf(e.score); if(first||up) s={ok:1,rank:rk,label:RANKS[rk].name,line:first?`Page ${save.clean} of ${BOOK_IDS.length}: ${P.name}`:'Made from scratch, so the rank goes up'}; }
+  if(e.ok){ const first=!had.clean, up=had.clean&&e.score>had.score; if(first){save.clean++;setTimeout(()=>{const b=$('#bookBtn');b.classList.remove('up');void b.offsetWidth;b.classList.add('up');},700);} if(!e.id.startsWith('w-')) save.streak++; had.clean=1; had.score=Math.max(had.score||0,e.score); const rk=rankOf(e.score); if(first||up) s={ok:1,rank:rk,label:RANKS[rk].name,line:first?'Page':'Made from scratch, so the rank goes up'}; }
   else if(!had.clean) s={ok:0,label:'Seen',line:WHY[e.why](e)};
   store(); badge(); if(e.ok) dare(); return s; }
 export function newAwards(){ const got=AWARDS.filter(a=>!save.awards.includes(a.id)&&a.test(save)); if(got.length){save.awards.push(...got.map(a=>a.id));store();} return got; }

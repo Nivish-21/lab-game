@@ -56,7 +56,7 @@ export function look(v) {
     if (S.p==='c') { const w=x*(S.k||1), c=hex(S.col); cw+=w; for(let i=0;i<3;i++) cloud[i]+=c[i]*w; }
     if (S.p==='s' && x>.008) solids.push([s,x]);
   }
-  return {vol:V, level:V/v.cap, abs, cloud:cw?cloud.map(c=>c/cw):cloud, cloudy:V>.05?1-Math.exp(-cw*k*7):0, crust:V<=.05?cw:0, solids, T:v.T, pH:p};
+  return {vol:V, level:V/v.cap, abs, cloud:cw?cloud.map(c=>c/cw):cloud, cloudy:V>.05?1-Math.exp(-cw*k*7):0, crust:V<=.05?cw:0, solids, T:v.T, pH:p, fizz:0, boil:0, glow:0, fast:0};
 }
 
 const ions = v => saltOf(v)>.08*vol(v);
