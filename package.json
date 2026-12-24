@@ -1,0 +1,1 @@
+{"name":"lab-game","private":true,"type":"module","scripts":{"test":"node --test test/","start":"node tools/serve.mjs"}}
