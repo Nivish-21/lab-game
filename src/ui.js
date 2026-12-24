@@ -79,4 +79,5 @@ export async function share(text){ try{ if(navigator.share&&matchMedia('(pointer
 export const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 export const pickFor=day=>{let h=2166136261;for(const c of 'dnm'+day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}h^=h>>>13;h=Math.imul(h,1540483477)>>>0;h^=h>>>15;return MYSTERY[(h>>>0)%MYSTERY.length];};
 export const chem=id=>CHEMICALS.find(c=>c.id===id);
+export const total=BOOK_IDS.length;
 export {nameOf,$,esc};

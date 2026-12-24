@@ -1,6 +1,6 @@
 // The lab assistant: peeks over the bench, watches what you hold, and reacts to all of it.
 import * as T from '../vendor/three.js';
-import {mesh} from './lab.js';
+import {mesh,model} from './lab.js';
 import {TIME} from './fx.js';
 
 const m=(c,r=.6,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
@@ -28,8 +28,9 @@ export class Helper {
     const hg=new T.SphereGeometry(.38,40,32),a=hg.attributes.position; for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const j=Math.max(0,-y/.38);x*=1-.20*j*j;z*=1-.10*j;y*=1.12;if(z>0&&y<0)z+=.03*Math.exp(-((y+.2)**2)/.02);a.setXYZ(i,x,y,z);} hg.computeVertexNormals(); h.add(mesh(hg,this.skin));
     for(const s of [-1,1]){const e=mesh(new T.SphereGeometry(.075,16,12),this.skin,s*.375,-.01,0);e.scale.set(.5,1,.75);h.add(e);}
     // hair: a cap with a swept quiff; after a bang the quiff is gone and spikes stand up
-    const cg=new T.SphereGeometry(.40,40,28,0,6.284,0,1.5),ca=cg.attributes.position;for(let i=0;i<ca.count;i++){let x=ca.getX(i),y=ca.getY(i),z=ca.getZ(i);const f=Math.max(0,z/.4);y=y*1.16+.012;const line=.115+.10*f+.03*Math.sin(x*16);if(y<line)y=line+(y-line)*.12*(1-f);const k=1.03+.018*Math.sin(Math.atan2(x,z)*14+y*9);ca.setXYZ(i,x*k,y,z*k*1.02);}cg.computeVertexNormals();h.add(mesh(cg,this.hair,0,.02,-.03));
+    const cg=new T.SphereGeometry(.40,40,28,0,6.284,0,1.5),ca=cg.attributes.position;for(let i=0;i<ca.count;i++){let x=ca.getX(i),y=ca.getY(i),z=ca.getZ(i);const f=Math.max(0,z/.4);y=y*1.16+.012;const line=.115+.10*f+.03*Math.sin(x*16);if(y<line)y=line+(y-line)*.12*(1-f);const k=1.03+.018*Math.sin(Math.atan2(x,z)*14+y*9);ca.setXYZ(i,x*k,y,z*k*1.02);}cg.computeVertexNormals();const cap=mesh(cg,this.hair,0,.02,-.03);h.add(cap);
     this.quiff=[]; for(let i=0;i<9;i++){const t=i/8,q=mesh(new T.SphereGeometry(.15,20,14),this.hair);q.position.set(-.25+t*.50,.375+.075*Math.sin(t*2.6+.3),.215-.10*t-.05*(i%2));q.scale.set(1.15,.52+.16*(i%2),1.0);q.rotation.set(-.35,.5,-.55+.65*t);h.add(q);this.quiff.push(q);} for(const s of [-1,1]){const q=mesh(new T.SphereGeometry(.09,16,12),this.hair,s*.355,.10,.09);q.scale.set(.34,1.35,.75);h.add(q);}
+    model('hair').then(o=>{if(!o)return;const m=mesh(Object.values(o)[0],this.hair);h.add(m);cap.visible=false;for(const q of this.quiff)h.remove(q);this.cut=m;});
     this.locks=[]; for(let i=0;i<21;i++){const an=-1.3+2.6*((i%7)/6)+(i>6?.18:0),row=Math.floor(i/7);const lg=new T.ConeGeometry(.075,.40+.08*((i*5)%3),9);lg.translate(0,.17,0);const l=mesh(lg,this.hair);l.position.set(Math.sin(an)*.30,.30+Math.cos(an)*.10,.20-.20*row);l.rotation.set(.35-.42*row+.15*Math.sin(i*3),0,-an*.8);l.scale.setScalar(.001);h.add(l);this.locks.push(l);}
     // eyes, glasses, brows
     this.eyes=[];this.brows=[];this.lids=[]; for(const s of [-1,1]){const e=new T.Group();e.position.set(s*.145,.055,.315);e.add(mesh(new T.SphereGeometry(.088,24,18),white,0,0,0,false));const p=new T.Group();const iris=mesh(new T.CircleGeometry(.047,24),m('#3a2415',.3),0,0,.0885,false);const pu=mesh(new T.CircleGeometry(.028,20),dark,0,0,.0895,false);const gl=mesh(new T.CircleGeometry(.011,12),new T.MeshBasicMaterial({color:'#fff'}),.016,.018,.0905,false);p.add(iris,pu,gl);e.add(p);e.p=p;h.add(e);this.eyes.push(e);
