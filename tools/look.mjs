@@ -11,7 +11,7 @@ S.onmessage=m=>{const d=JSON.parse(m.data);if(d.id){const[a,b]=wait.get(d.id);wa
 const end=async c=>{try{await Promise.race([raw('Browser.close'),sleep(1500)]);}catch{}ch.kill('SIGKILL');srv.kill();await sleep(400);fs.rmSync(dir,{recursive:true,force:true});process.exit(c);};
 const limit=setTimeout(()=>{console.log('TIME LIMIT');end(2);},+(process.env.LIMIT||300)*1000);
 const {targetId}=await raw('Target.createTarget',{url:'about:blank'});const {sessionId}=await raw('Target.attachToTarget',{targetId,flatten:true});const cdp=(m,p)=>raw(m,p,sessionId);
-await cdp('Page.enable');await cdp('Runtime.enable');
+await cdp('Page.enable');await cdp('Runtime.enable');if(process.env.CPU)await cdp('Emulation.setCPUThrottlingRate',{rate:+process.env.CPU});
 const A={sleep,errs,cdp,out,
   async size(w,h,dpr=2,touch=w<800){await cdp('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:dpr,mobile:touch});await cdp('Emulation.setTouchEmulationEnabled',{enabled:touch});A.touch=touch;},
   async open(q=''){await cdp('Page.navigate',{url:'http://localhost:4179/'+q});for(let i=0;i<80;i++){await sleep(150);if(await A.ev('!!window.G').catch(()=>0))return;}console.log('page did not start');},
