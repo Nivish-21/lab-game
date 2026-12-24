@@ -100,7 +100,7 @@ export function verdict(v,id) {
 const PRODUCT={NaCls:'salt',NaHCO3s:'bicarb',Na2CO3s:'soda',CaO:'quicklime',CaCO3:'marble',CaCO3p:'marble',CuCO3:'cuco3',CuCO3p:'cuco3',KCls:'kcl',NH4Cls:'nh4cl',FeS:'fes',CuM:'copper',alumX:'alum',Plaster:'plaster',S:'sulphur',Smelt:'sulphur'};
 export const productOf = v => { const s=Object.keys(v.n).filter(s=>'sc'.includes(SPECIES[s].p)&&v.n[s]>.03).sort((a,b)=>v.n[b]-v.n[a])[0]; if (s) return PRODUCT[s]||null; if (amt(v,'Ca')>.03&&amt(v,'OH')>.03) return 'limewater'; if (amt(v,'Na')>.2&&amt(v,'OH')>.2) return 'naoh'; if (amt(v,'Cu')>.1&&amt(v,'SO4')>.1) return 'cuso4'; if (amt(v,'EtOH')>.2) return 'ethanol'; return null; };
 // Once only the product is left, it counts as one ingredient that you made yourself.
-export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+v.pages.size; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
+export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+[...v.pages].filter(p=>!p.startsWith('f-')).length; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
 export const refuse = (v,id) => REFUSE.find(r=>r.b.includes(id)&&!(r.dry&&amt(v,'H2O')>.6)&&r.a.some(s=>amt(v,s)>.01))||null;
 export function found(v,id) { if (v.pages.has(id)) return; v.pages.add(id); v.ev.push({t:'page',id,...verdict(v,id)}); }
 export function slip(v,kind,lose=0) { // something went wrong in the player's hands

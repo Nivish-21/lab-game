@@ -1,7 +1,7 @@
 // Every sound is made here. Nothing plays before the first tap.
 let ac,out,noise,loops={},muted=false;
 const now=()=>ac.currentTime;
-export function wake(){ if(ac){if(ac.state==='suspended')ac.resume();return;} const C=window.AudioContext||window.webkitAudioContext; if(!C) return; ac=new C(); out=ac.createGain(); out.gain.value=muted?0:.8; const c=ac.createDynamicsCompressor(); c.threshold.value=-14; out.connect(c); c.connect(ac.destination);
+export function wake(){ if(ac){if(ac.state!=='running')ac.resume();return;} const C=window.AudioContext||window.webkitAudioContext; if(!C) return; ac=new C(); out=ac.createGain(); out.gain.value=muted?0:.8; const c=ac.createDynamicsCompressor(); c.threshold.value=-14; out.connect(c); c.connect(ac.destination);
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate); const d=noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
   const loop=(type,f,q)=>{const s=ac.createBufferSource();s.buffer=noise;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(out);s.start(0,Math.random());return{g,fl};};
   loops={fizz:loop('highpass',5200,.4),flame:loop('lowpass',420,.6),boil:loop('bandpass',260,2.2),pour:loop('bandpass',900,3),gas:loop('bandpass',3000,.7)}; }
