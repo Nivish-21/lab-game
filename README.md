@@ -1,0 +1,30 @@
+# Do Not Mix
+
+A 3D school lab in the browser. Pick a bottle, pour it into anything, then heat it, cool it, shake it, light it, titrate it, filter it, distil it or put a battery across it. What you make can be bottled and used in the next reaction. A second room, the wet floor, shows where electric current goes and why rubber chappals do not always save you.
+
+Play it in any modern browser, on a phone or a laptop. There is no sign-in, no download and no server.
+
+## It is a game
+
+It never gives amounts and it leaves steps out on purpose. Do not try any of it at home. Things in the teacher's cupboard belong to a teacher, behind a screen.
+
+## How the chemistry stays right
+
+- `src/content.js` is the only place with chemistry in it: species, reactions, mishaps, fires, captions. No reaction lives in code.
+- `src/chem.js` is a small engine with no graphics. A glass is a bag of ions and solids with a temperature. It is deterministic: the same steps always give the same result.
+- `npm test` performs every reaction from the reviewed list in the engine, tries every pair of bottles in both orders, and checks that nothing appears that was not poured or made. `TRIPLES=1 npm test` also tries every set of three (29,260 of them).
+- `npm run freeze` stamps the table with a checksum, which the game shows under "About this lab". It refuses to stamp a table whose tests fail.
+- `docs/reactions.md` lists every sentence of chemistry the game can say and whether reviewers have passed it. The reviewers were AI models working separately, not a human teacher.
+
+## Run it
+
+```
+npm start        # http://localhost:4173
+npm test
+```
+
+No build step. three.js is kept in `vendor/`, so nothing is fetched from elsewhere.
+
+## Credits
+
+Built with Claude (Anthropic). Drawn with [three.js](https://threejs.org) (MIT, see `vendor/THREE-LICENSE`). Lettering: [Anek](https://github.com/EkType/Anek) by Ek Type (SIL Open Font License, see `fonts/OFL.txt`). Every sound is made in the browser. Code: MIT.
