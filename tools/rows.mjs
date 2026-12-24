@@ -1,0 +1,7 @@
+// Rewrites the reaction rows in src/content.js as one clean line each, after a change made in code. Used when a review comes back.
+import fs from 'node:fs'; import {ROWS} from '../src/content.js';
+const F=new URL('../src/content.js',import.meta.url), key=k=>/^[A-Za-z_$][\w$]*$/.test(k)?k:JSON.stringify(k);
+const v=x=>typeof x==='string'?(x.includes("'")?JSON.stringify(x):`'${x}'`):typeof x==='number'?String(x).replace(/^(-?)0\./,'$1.'):Array.isArray(x)?`[${x.map(v)}]`:x&&typeof x==='object'?`{${Object.entries(x).map(([k,y])=>key(k)+':'+v(y))}}`:String(x);
+export function rewrite(change) { const src=fs.readFileSync(F,'utf8'), a=src.indexOf('export const ROWS = ['), b=src.indexOf('\n];',a), block=src.slice(a,b), heads={}; let c=null; for(const l of block.split('\n').slice(1)){const m=l.match(/^\s*\/\/ (.*)/),r=l.match(/\{id:'([^']+)'/);if(m)c=m[1];else if(r&&c){heads[r[1]]=c;c=null;}}
+  let rows=ROWS.map(r=>structuredClone(r)); rows=change(rows)||rows; let out='export const ROWS = [',pend=null; for(const id in heads) if(!rows.some(r=>r.id===id)){const i=ROWS.findIndex(r=>r.id===id),n=ROWS.slice(i+1).find(r=>rows.some(q=>q.id===r.id)&&!heads[r.id]);if(n)heads[n.id]=heads[id];}
+  for(const r of rows){if(heads[r.id])out+=`\n\n  // ${heads[r.id]}`;out+=`\n  {${Object.entries(r).filter(([,y])=>y!==undefined).map(([k,y])=>key(k)+':'+v(y)).join(',')}},`;} fs.writeFileSync(F,src.slice(0,a)+out+src.slice(b)); }

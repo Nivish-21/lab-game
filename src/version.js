@@ -1,1 +1,1 @@
-export const VERSION={version:'2026-12-24',sum:'c5b1608688c3',rows:289};
+export const VERSION={version:'2026-12-24',sum:'45b8cece2acf',rows:268};

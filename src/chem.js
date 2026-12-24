@@ -1,5 +1,5 @@
 // The truth, with no graphics. A vessel is a bag of species, a temperature and what is burning.
-import {SPECIES, ROWS, FLAMES, PAGE, CHEMICALS, FIRES, REFUSE} from './content.js';
+import {SPECIES, ROWS, FLAMES, PAGE, CHEMICALS, FIRES, REFUSE, SAYS} from './content.js';
 
 export const AMBIENT = 25;
 const EPS = 1e-3, MAX_DRY = 950;
@@ -67,7 +67,7 @@ function ready(v,r,act) {
   if (v.lid && r.act==='lit') return false;
   if ((r.act||null)!==(act||null)) return false;
   if (r.fire && v.fire!==r.fire) return false;
-  if (r.burner && !v.burner) return false;
+  if (r.burner && !v.burner || r.hard && v.burner<2) return false;
   if (r.power && !v.power || r.nopower && v.power) return false;
   if ((r.ions||r.noions) && !!r.ions!==ions(v)) return false;
   if (r.minT!==undefined && v.T<r.minT) return false;
@@ -101,24 +101,27 @@ const PRODUCT={NaCls:'salt',NaHCO3s:'bicarb',Na2CO3s:'soda',CaO:'quicklime',CaCO
 export const productOf = v => { const s=Object.keys(v.n).filter(s=>'sc'.includes(SPECIES[s].p)&&v.n[s]>.03).sort((a,b)=>v.n[b]-v.n[a])[0]; if (s) return PRODUCT[s]||null; if (amt(v,'Ca')>.03&&amt(v,'OH')>.03) return 'limewater'; if (amt(v,'Na')>.2&&amt(v,'OH')>.2) return 'naoh'; if (amt(v,'Cu')>.1&&amt(v,'SO4')>.1) return 'cuso4'; if (amt(v,'EtOH')>.2) return 'ethanol'; return null; };
 // Once only the product is left, it counts as one ingredient that you made yourself.
 export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+v.pages.size; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
-export const refuse = (v,id) => REFUSE.find(r=>r.b.includes(id)&&r.a.some(s=>amt(v,s)>.01))||null;
+export const refuse = (v,id) => REFUSE.find(r=>r.b.includes(id)&&!(r.dry&&amt(v,'H2O')>.6)&&r.a.some(s=>amt(v,s)>.01))||null;
 export function found(v,id) { if (v.pages.has(id)) return; v.pages.add(id); v.ev.push({t:'page',id,...verdict(v,id)}); }
 export function slip(v,kind,lose=0) { // something went wrong in the player's hands
   const wet={}; for (const s in v.n) if ('lac'.includes(SPECIES[s].p)) { const x=v.n[s]*lose; if (x>0) { wet[s]=x; v.n[s]-=x; } }
   v.messy=v.messy||kind; v.ev.push({t:'slip',kind,lost:wet});
 }
 function crack(v,kind) { v.ev.push({t:'crack',kind,lost:{...v.n},fire:v.fire,burner:v.burner}); clear(v); v.burner=0; }
-const KEY=ROWS.map(r=>r.act?null:Object.keys(r.needs)[0]||Object.keys(r.w||{})[0]||null); // a row cannot run without this one, so most rows are skipped at once
-function tell(v,r) {
+// also: the same reaction with another form of the same substance (fine powder for chips). lit, flame: the same reaction started by a splint or by the burner's own flame.
+const swap=(o,m)=>Object.fromEntries(Object.entries(o||{}).filter(([s])=>m[s]!==0).map(([s,n])=>[m[s]||s,n]));
+export const RUN=ROWS.flatMap(r=>[r,r.also&&{...r,needs:swap(r.needs,r.also),w:swap(r.w,r.also),key:r.id+'+also',row:r},r.lit&&{...r,w:r.lit,minT:undefined,act:'lit',key:r.id+'+lit',row:r},r.flame&&{...r,act:undefined,minT:560,hard:1,key:r.id+'+flame',row:r}].filter(Boolean));
+const KEY=RUN.map(r=>r.act?null:Object.keys(r.needs)[0]||Object.keys(r.w||{})[0]||null); // a row cannot run without this one, so most rows are skipped at once
+function tell(v,r0) { const r=r0.row||r0;
   if (r.q || v.told[r.id]) return;
   v.told[r.id]=1; v.ev.push({t:'row',row:r});
   if (r.book) found(v,r.book);
 }
 function run(v,r,dt) {
-  const c=v.clock; c[r.id]=(c[r.id]||0)+dt;
-  if (r.delay && c[r.id]<r.delay) return;
+  const c=v.clock, id=r.key||r.id; c[id]=(c[id]||0)+dt;
+  if (r.delay && c[id]<r.delay) return;
   tell(v,r);
-  if (r.fuse!==undefined) { if (c[r.id]>=r.fuse) { v.ev.push({t:'bang',size:r.bang,row:r}); return 'bang'; } }
+  if (r.fuse!==undefined) { if (c[id]>=r.fuse) { v.ev.push({t:'bang',size:r.bang,row:r}); return 'bang'; } }
   else if (r.bang) v.ev.push({t:'flash',size:r.bang,row:r});
   if (r.hot) v.T=Math.max(v.T,r.hot);
   if (r.strip) for (const s of r.anyw) delete v.n[s];
@@ -158,6 +161,8 @@ export function tick(v,dt) {
   v.flux={}; v.busy=null; v.age+=dt; v.cloudAge+=dt; v.stir=Math.max(0,(v.stir||0)-dt);
   for (const g in v.head) { v.head[g]*=Math.exp(-dt/(g==='H2'?9:14)); if (v.head[g]<1e-5) delete v.head[g]; }
   if (amt(v,'Cl2')) put(v,'Cl2',-Math.min(v.n.Cl2,.012*dt));
+  // mixing with water is not a reaction: the pure acid just becomes dilute
+  if (v.n.HAcL && amt(v,'H2O')>.3) { const x=Math.min(v.n.HAcL,dt*2); put(v,'HAcL',-x); put(v,'HAc',x*1.6); put(v,'H2O',x*.5); }
   const V=vol(v);
   // heat in, heat out
   const hard=v.burner>1; v.life=(v.life||0)+dt;
@@ -175,30 +180,30 @@ export function tick(v,dt) {
   } else v.boiled=null;
   if (V<=.07 && v.T>=99 && (v.burner||v.T>110)) for (const s of ['H2O','EtOH']) delete v.n[s]; // the last film of liquid flashes off
   if (v.nuc>0) { v.nuc-=dt; const x=Math.min(amt(v,'CO2aq'),1.1*dt); put(v,'CO2aq',-x); put(v,'CO2',x); }
-  for (let i=0;i<ROWS.length;i++) { const r=ROWS[i]; if (!(KEY[i]&&!(v.n[KEY[i]]>0)) && ready(v,r)) { if (run(v,r,dt)==='bang') return clear(v); } else if (v.clock[r.id]) v.clock[r.id]=Math.max(0,v.clock[r.id]-dt*2); }
+  for (let i=0;i<RUN.length;i++) { const r=RUN[i]; if (!(KEY[i]&&!(v.n[KEY[i]]>0)) && ready(v,r)) { if (run(v,r,dt)==='bang') return clear(v); } else if (v.clock[r.key||r.id]) v.clock[r.key||r.id]=Math.max(0,v.clock[r.key||r.id]-dt*2); }
   const rush=((v.flux.CO2||0)+(v.flux.H2||0)+(v.flux.O2||0))/dt; if (rush>.55 && vol(v)/v.cap>.55 && v.busy && !v.busy.move && !v.told.foam) { v.told.foam=1; slip(v,'foam',.1); }
   if (v.fire && v.lid) { v.air=(v.air??1)-dt*.9; if (v.air<=0 && FIRES[v.fire].lid[0]>0) { v.fire=null; v.ev.push({t:'out',how:'lid'}); } }
   if (v.fire && !ROWS.some(r=>r.fire===v.fire && ready(v,r))) { v.fire=null; v.ev.push({t:'out',how:'wait'}); }
   indicators(v,dt);
-  if ((v.grown||0)>.25 && (v.fast||0)>v.grown*.6 && amt(v,'alumX')>.2 && !v.told.snow) { v.told.snow=1; found(v,'snow'); v.ev.push({t:'row',row:{id:'snow',t:'Crystal snow',why:'Chilled fast, thousands of crystals start at once, so none of them has time to grow big.'}}); }
+  if ((v.grown||0)>.25 && (v.fast||0)>v.grown*.6 && amt(v,'alumX')>.2 && !v.told.snow) { v.told.snow=1; found(v,'snow'); v.ev.push({t:'row',row:{id:'snow',...SAYS.snow}}); }
 }
 function indicators(v,dt) {
   const q=pH(v), d=dt*9; v.pHv = v.pHv===undefined||vol(v)<.2 ? q : v.pHv+Math.max(-d,Math.min(d,q-v.pHv));
   if (vol(v)<.2) return; const p=v.pHv;
-  if (amt(v,'phph') && p>9) { found(v,'pink'); say(v,'pink','Hot pink','Phenolphthalein is colourless in acid and turns pink in alkali, above about pH 8.'); }
-  if (amt(v,'litmus')) { const c=p<5?'red':p>8?'blue':null; if (c) { v.phSeen.add('l'+c); say(v,'l'+c,c==='red'?'Litmus turns red':'Litmus turns blue',c==='red'?'Red means acid. The dye comes from a lichen.':'Blue means alkali. The dye comes from a lichen.'); } if (v.phSeen.has('lred')&&v.phSeen.has('lblue')) found(v,'litmus'); }
-  if (amt(v,'cabbage')) { const c=p<5?'red':p>9?'green':null; if (c) { v.phSeen.add('c'+c); say(v,'c'+c,c==='red'?'Cabbage juice goes red':'Cabbage juice goes green',c==='red'?'The purple dye in the leaves turns red in acid.':'The same dye goes blue, green, then yellow as the alkali gets stronger.'); } if (v.phSeen.has('cred')&&v.phSeen.has('cgreen')) found(v,'cabbage'); }
-  if (amt(v,'univ')) { const c=univName(p); if (!v.phSeen.has(c)) { v.phSeen.add(c); say(v,'u'+c,'Universal indicator: '+c,{red:'A strong acid.',orange:'A weak acid.',yellow:'Just on the acid side.',green:'Neutral: neither acid nor alkali.',blue:'A weak alkali.',violet:'A strong alkali.'}[c]); }
+  if (amt(v,'phph') && p>9) { found(v,'pink'); say(v,'pink'); }
+  if (amt(v,'litmus')) { const c=p<5?'red':p>8?'blue':null; if (c) { v.phSeen.add('l'+c); say(v,'l'+c); } if (v.phSeen.has('lred')&&v.phSeen.has('lblue')) found(v,'litmus'); }
+  if (amt(v,'cabbage')) { const c=p<5?'red':p>9?'green':null; if (c) { v.phSeen.add('c'+c); say(v,'c'+c); } if (v.phSeen.has('cred')&&v.phSeen.has('cgreen')) found(v,'cabbage'); }
+  if (amt(v,'univ')) { const c=univName(p); if (!v.phSeen.has(c)) { v.phSeen.add(c); say(v,'u'+c); }
     if (['red','orange','yellow','green','blue','violet'].filter(x=>v.phSeen.has(x)).length>=4) found(v,'rainbow'); }
 }
-function say(v,id,t,why){ if(!v.told[id]){ v.told[id]=1; v.ev.push({t:'row',row:{id,t,why}}); } }
+function say(v,id){ if(!v.told[id]){ v.told[id]=1; v.ev.push({t:'row',row:{id,...SAYS[id]}}); } }
 
 export function act(v,name,power=.3) { // lit, shake (power 0 to 1)
   const before=v.ev.length; let hit=null;
   if (name==='shake') { v.stir=3; v.cloudAge=0;
     if (power>.7 && vol(v)/v.cap>.3) slip(v,'shake',.15);
     if ((v.grown||0)>.1 && power>.35) { v.fast=(v.fast||0)+v.grown; if (!v.told.broken) { v.told.broken=1; slip(v,'broken'); } } if (amt(v,'CO2aq')>.2) { const r=ROWS.find(r=>r.id==='fizz-solid'); tell(v,r); v.nuc=1.4; hit=r; } return hit; }
-  for (const r of ROWS) if (r.act===name && ready(v,r,name)) { v.told[r.id]=0; run(v,r,.1); hit=r; break; }
+  for (const r of RUN) if (r.act===name && ready(v,r,name)) { v.told[r.id]=0; run(v,r,.1); hit=r; break; }
   if (hit?.head) for (const g in hit.head) { hit.amount=v.head[g]; if (!hit.out) delete v.head[g]; }
   return hit;
 }

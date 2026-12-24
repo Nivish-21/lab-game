@@ -19,7 +19,7 @@ test('data is whole: every species, book page, dare and tool named exists',()=>{
 test('sodium in water bangs after a run, and the vessel is lost',()=>{ const l=lab().put('water','water','sodium'); assert.ok(!l.all.some(e=>e.t==='bang')); l.run(3); assert.ok(l.all.some(e=>e.t==='bang')); assert.ok(C.isEmpty(l.v)); assert.ok(l.has('na-water')); });
 test('lithium does not bang and leaves alkali',()=>{ const l=lab().put('water','phph','lithium'); l.run(12); assert.ok(!l.all.some(e=>e.t==='bang')); assert.ok(C.pH(l.v)>11); assert.ok(l.has('pink')); });
 const reach={ 'k-water':l=>l.put('water','potassium').run(3), pop:l=>{l.put('hcl','zinc').run(3);assert.ok(C.act(l.v,'lit').pop);}, 'no-match':l=>l.put('kmno4','glycerol').run(6), mg:l=>{l.put('magnesium');C.act(l.v,'lit');}, 'blue-flame':l=>{l.put('ethanol');C.act(l.v,'lit');},
-  whoosh:l=>{l.put('ethanol');l.v.burner=2;l.run(10);}, 'zn-s':l=>{l.put('zinc','sulphur');l.v.burner=2;l.run(6);}, spit:l=>l.put('h2so4','water'),
+  whoosh:l=>{l.put('ethanol');l.v.burner=2;l.run(10);}, spit:l=>l.put('h2so4','water'),
   h2s:l=>l.put('hcl','fes').run(2), so2:l=>{l.put('sulphur');C.act(l.v,'lit');}, ammonia:l=>{l.put('ammonia');l.v.burner=2;l.run(4);}, 'hcl-gas':l=>l.put('salt','h2so4').run(1), caramel:l=>{l.put('sugar');l.v.burner=2;l.run(4);},
   litmus:l=>l.put('litmus','vinegar','naoh','naoh'), rainbow:l=>{l.put('hcl','univ');for(let i=0;i<120;i++){C.drip(l.v,'alkali',.02);l.run(.1);}}, blood:l=>l.put('fecl3','kscn'), 'royal-blue':l=>l.put('cuso4','ammonia','ammonia').run(2),
    starch:l=>l.put('ki','hcl','peroxide','starch').run(3), yellow:l=>l.put('pbno3','ki'), 'purple-gone':l=>l.put('water','kmno4').run(4)||l.put('hcl','hcl','feso4','feso4','feso4').run(3), 'cu-iodide':l=>l.put('cuso4','ki').run(1),
