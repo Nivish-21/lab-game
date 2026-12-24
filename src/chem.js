@@ -12,7 +12,7 @@ export const vol = v => LIQ.reduce((a,s)=>a+amt(v,s),0);
 export const isEmpty = v => Object.values(v.n).every(x=>x<EPS);
 const put = (v,s,x) => {
   if (SPECIES[s]?.p==='g') { v.flux[s]=(v.flux[s]||0)+x; v.head[s]=Math.min(4,(v.head[s]||0)+x); return; }
-  const y=(v.n[s]||0)+x; if (y<EPS) delete v.n[s]; else v.n[s]=y;
+  const y=(v.n[s]||0)+x; if (y<1e-9) delete v.n[s]; else v.n[s]=y; // a slow row makes very little each step: never round it away
 };
 const lerpT = ([cold,hot],T) => cold+(hot-cold)*Math.min(1,Math.max(0,(T-25)/65));
 
@@ -54,7 +54,7 @@ export function look(v) {
     if (S.abs) { const y=x*(S.p==='l'?1:k); for(let i=0;i<3;i++) abs[i]+=S.abs[i]*y; }
     if (S.ind) { const c=indicator(s,p), g=Math.min(1.5,x*4*k); for(let i=0;i<3;i++) abs[i]+=-Math.log(Math.max(.02,c[i]))*1.5*g; }
     if (S.p==='c') { const w=x*(S.k||1), c=hex(S.col); cw+=w; for(let i=0;i<3;i++) cloud[i]+=c[i]*w; }
-    if (S.p==='s') solids.push([s,x]);
+    if (S.p==='s' && x>.008) solids.push([s,x]);
   }
   return {vol:V, level:V/v.cap, abs, cloud:cw?cloud.map(c=>c/cw):cloud, cloudy:V>.05?1-Math.exp(-cw*k*7):0, crust:V<=.05?cw:0, solids, T:v.T, pH:p};
 }
@@ -68,7 +68,7 @@ function ready(v,r,act) {
   if ((r.act||null)!==(act||null)) return false;
   if (r.fire && v.fire!==r.fire) return false;
   if (r.burner && !v.burner) return false;
-  if (r.power && !v.power) return false;
+  if (r.power && !v.power || r.nopower && v.power) return false;
   if ((r.ions||r.noions) && !!r.ions!==ions(v)) return false;
   if (r.minT!==undefined && v.T<r.minT) return false;
   if (r.maxT!==undefined && v.T>r.maxT) return false;
@@ -108,6 +108,7 @@ export function slip(v,kind,lose=0) { // something went wrong in the player's ha
   v.messy=v.messy||kind; v.ev.push({t:'slip',kind,lost:wet});
 }
 function crack(v,kind) { v.ev.push({t:'crack',kind,lost:{...v.n},fire:v.fire,burner:v.burner}); clear(v); v.burner=0; }
+const KEY=ROWS.map(r=>r.act?null:Object.keys(r.needs)[0]||Object.keys(r.w||{})[0]||null); // a row cannot run without this one, so most rows are skipped at once
 function tell(v,r) {
   if (r.q || v.told[r.id]) return;
   v.told[r.id]=1; v.ev.push({t:'row',row:r});
@@ -127,7 +128,7 @@ function run(v,r,dt) {
   if (r.rate) x=Math.min(x, r.rate*dt*(r.fire?1:Math.max(.3,1+Math.min(60,v.T-25)/45))*(v.stir>0?2:1));
   if (r.over) for (const s in r.over) x=Math.min(x,(share(v,s)-lerpT(r.over[s],v.T))*vol(v)/r.needs[s]);
   if (r.grow) { v.grown=(v.grown||0)+x; if (v.ice) v.fast=(v.fast||0)+x; }
-  for (const [s,k] of list) put(v,s,-k*x);
+  for (const [s,k] of list) { put(v,s,-k*x); if (v.n[s]<EPS*2.5) delete v.n[s]; }
   for (const s in r.makes) put(v,s,r.makes[s]*x);
   if (r.trace) for (const s in r.trace) if (amt(v,s)<r.trace[s]) put(v,s,r.trace[s]*dt);
   if (r.heat) { v.T+=r.heat*x/Math.max(.6,vol(v)*.8); if (r.id==='dilute'||r.id[0]==='n') v.busyHeat=1; }
@@ -142,7 +143,7 @@ export function add(v,give,scale=1,o={}) {
   if (o.id) { collapse(v); v.added[o.id]=(v.added[o.id]||0)+scale; if (DYES.includes(o.id)) { if (v.added[o.id]>2.01 && !v.told.strong) { v.told.strong=1; slip(v,'strong'); } if (DYES.filter(d=>v.added[d]).length>1 && !v.told.muddy) { v.told.muddy=1; slip(v,'muddy'); } } }
   if (amt(v,'H2SO4c')>.4 && (give.EtOH||0)*scale>.2 && amt(v,'EtOH')<.2 && vol(v)<amt(v,'H2SO4c')*1.5) { slip(v,'acid2',.15); v.T=Math.max(v.T,85); put(v,'smoke',.5); }
   if (amt(v,'H2SO4c')>.4 && wet>0 && amt(v,'H2O')<amt(v,'H2SO4c')) { v.wetAcid=(v.wetAcid||0)+wet; if (v.wetAcid>.3) { v.wetAcid=-9; found(v,'spit'); slip(v,'acid',.25); v.T=Math.max(v.T,96); } }
-  if (amt(v,'CO2aq')>.5 && Object.keys(give).some(s=>SPECIES[s].p==='s')) v.nuc=1.2;
+  if (amt(v,'CO2aq')+(give.CO2aq||0)*scale>.5 && [...Object.keys(give),...Object.keys(v.n)].some(s=>SPECIES[s].p==='s')) v.nuc=1.2;
   for (const s in give) put(v,s,give[s]*scale);
   // cold liquid cools a hot vessel; a red-hot dry one makes it hiss
   if (wet>0 || give.EtOH) { const w=wet+(give.EtOH||0)*scale, V=vol(v); if (v.T>110) { v.ev.push({t:'hiss'}); put(v,'steam',.4); } v.T+=(AMBIENT-v.T)*Math.min(1,w/V*(v.T>110?1:.95)); }
@@ -155,7 +156,7 @@ export function add(v,give,scale=1,o={}) {
 
 export function tick(v,dt) {
   v.flux={}; v.busy=null; v.age+=dt; v.cloudAge+=dt; v.stir=Math.max(0,(v.stir||0)-dt);
-  for (const g in v.head) { v.head[g]*=Math.exp(-dt/(g==='H2'?9:14)); if (v.head[g]<.01) delete v.head[g]; }
+  for (const g in v.head) { v.head[g]*=Math.exp(-dt/(g==='H2'?9:14)); if (v.head[g]<1e-5) delete v.head[g]; }
   if (amt(v,'Cl2')) put(v,'Cl2',-Math.min(v.n.Cl2,.012*dt));
   const V=vol(v);
   // heat in, heat out
@@ -171,10 +172,10 @@ export function tick(v,dt) {
       // pushed too hard: too full it climbs out, nearly dry it spits
       v.rage=hard&&(V/v.cap>.62||V<.45&&s==='H2O'&&!v.still&&saltOf(v)>.2)?(v.rage||0)+dt:0; if (v.rage>(V<.45?1.1:2)) { v.rage=0; slip(v,V<.45?'bump':'boil',V<.45?.1:.2); }
       if (!v.burner && !v.bath && v.busyHeat) { v.busyHeat=0; slip(v,'hot',.12); } } }
-    if (V>.06 && amt(v,'H2O')<.03 && amt(v,'H2O')) delete v.n.H2O;
   } else v.boiled=null;
+  if (V<=.07 && v.T>=99 && (v.burner||v.T>110)) for (const s of ['H2O','EtOH']) delete v.n[s]; // the last film of liquid flashes off
   if (v.nuc>0) { v.nuc-=dt; const x=Math.min(amt(v,'CO2aq'),1.1*dt); put(v,'CO2aq',-x); put(v,'CO2',x); }
-  for (const r of ROWS) { if (ready(v,r)) { if (run(v,r,dt)==='bang') return clear(v); } else if (v.clock[r.id]) v.clock[r.id]=Math.max(0,v.clock[r.id]-dt*2); }
+  for (let i=0;i<ROWS.length;i++) { const r=ROWS[i]; if (!(KEY[i]&&!(v.n[KEY[i]]>0)) && ready(v,r)) { if (run(v,r,dt)==='bang') return clear(v); } else if (v.clock[r.id]) v.clock[r.id]=Math.max(0,v.clock[r.id]-dt*2); }
   const rush=((v.flux.CO2||0)+(v.flux.H2||0)+(v.flux.O2||0))/dt; if (rush>.55 && vol(v)/v.cap>.55 && v.busy && !v.busy.move && !v.told.foam) { v.told.foam=1; slip(v,'foam',.1); }
   if (v.fire && v.lid) { v.air=(v.air??1)-dt*.9; if (v.air<=0 && FIRES[v.fire].lid[0]>0) { v.fire=null; v.ev.push({t:'out',how:'lid'}); } }
   if (v.fire && !ROWS.some(r=>r.fire===v.fire && ready(v,r))) { v.fire=null; v.ev.push({t:'out',how:'wait'}); }
