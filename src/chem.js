@@ -136,7 +136,7 @@ function run(v,r,dt) {
   if (r.trace) for (const s in r.trace) if (amt(v,s)<r.trace[s]) put(v,s,r.trace[s]*dt);
   if (r.heat) { v.T+=r.heat*x/Math.max(.6,vol(v)*.8); if (r.id==='dilute'||r.id[0]==='n') v.busyHeat=1; }
   for (const s in r.makes) if (SPECIES[s].p==='c' && x>.001) v.cloudAge=Math.min(v.cloudAge,1);
-  v.busy=r; v.lit=r;
+  if (!v.busy?.move) v.busy=r;
 }
 
 // o.id: which bottle. o.fast: poured in a rush.
@@ -145,14 +145,14 @@ export function add(v,give,scale=1,o={}) {
   if (v.T>300 && any>.03) { crack(v,'crackCold'); return; }
   if (o.id) { collapse(v); v.added[o.id]=(v.added[o.id]||0)+scale; if (DYES.includes(o.id)) { if (v.added[o.id]>2.01 && !v.told.strong) { v.told.strong=1; slip(v,'strong'); } if (DYES.filter(d=>v.added[d]).length>1 && !v.told.muddy) { v.told.muddy=1; slip(v,'muddy'); } } }
   if (amt(v,'H2SO4c')>.4 && (give.EtOH||0)*scale>.2 && amt(v,'EtOH')<.2 && vol(v)<amt(v,'H2SO4c')*1.5) { slip(v,'acid2',.15); v.T=Math.max(v.T,85); put(v,'smoke',.5); }
-  if (amt(v,'H2SO4c')>.4 && wet>0 && amt(v,'H2O')<amt(v,'H2SO4c')) { v.wetAcid=(v.wetAcid||0)+wet; if (v.wetAcid>.3) { v.wetAcid=-9; found(v,'spit'); slip(v,'acid',.25); v.T=Math.max(v.T,96); } }
+  if (wet>0 && (v.wetAcid>0 || amt(v,'H2SO4c')>.4 && amt(v,'H2O')<amt(v,'H2SO4c'))) { v.wetAcid=(v.wetAcid||0)+wet; if (v.wetAcid>.25) { v.wetAcid=-9; found(v,'spit'); slip(v,'acid',.25); v.T=Math.max(v.T,96); } }
   if (amt(v,'CO2aq')+(give.CO2aq||0)*scale>.5 && [...Object.keys(give),...Object.keys(v.n)].some(s=>SPECIES[s].p==='s')) v.nuc=1.2;
   for (const s in give) put(v,s,give[s]*scale);
   // cold liquid cools a hot vessel; a red-hot dry one makes it hiss
   if (wet>0 || give.EtOH) { const w=wet+(give.EtOH||0)*scale, V=vol(v); if (v.T>110) { v.ev.push({t:'hiss'}); put(v,'steam',.4); } v.T+=(AMBIENT-v.T)*Math.min(1,w/V*(v.T>110?1:.95)); }
   for (const s in give) if (SPECIES[s].p==='s'||SPECIES[s].p==='c') v.cloudAge=0;
   if (v.fire && any>0) fight(v,'water',o.fast);
-  const over=vol(v)-v.cap; if (over>0) { const f=v.cap/(v.cap+over); for (const s in v.n) if (!'sc'.includes(SPECIES[s].p)) v.n[s]*=f; slip(v,'over'); }
+  const over=vol(v)-v.cap; if (over>0) { const f=v.cap/(v.cap+over); for (const s in v.n) if (!'sc'.includes(SPECIES[s].p)) v.n[s]*=f; if (!(v.overT>(v.life||0)-1.5)) { v.overT=v.life||0; slip(v,'over'); } }
   else if (o.fast && any>0 && vol(v)/v.cap>.42 && !(v.splashed>v.life-1.5)) { v.splashed=v.life; slip(v,'splash',.12); }
   v.age=0;
 }
@@ -216,7 +216,7 @@ export function flameTest(v) {
 export function gasOf(v) { // the gas a tube would carry off, and what it becomes in water
   const m={CO2:'CO2aq',NH3g:'NH3',H2S:'H2Saq',SO2:'SO2aq',HClg:'HClaq'}; const out={}; for (const g in v.flux) if (m[g]) out[m[g]]=(out[m[g]]||0)+v.flux[g]; return out;
 }
-export function clear(v) { v.n={}; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.boiled=null; }
+export function clear(v) { v.n={}; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
 
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }

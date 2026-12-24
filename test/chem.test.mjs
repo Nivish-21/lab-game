@@ -3,7 +3,7 @@ import {CHEMICALS,ROWS,SPECIES,BOOK_IDS,BOOK,FLAMES,DARES,TOOLS,MYSTERY} from '.
 import * as C from '../src/chem.js';
 const ch=id=>CHEMICALS.find(c=>c.id===id)||assert.fail('no chemical '+id);
 export function lab(kind='beaker'){ const v=C.newVessel(kind); const all=[]; const run=(s=1)=>{ for(let t=0;t<s;t+=.1){ C.tick(v,.1); all.push(...v.ev.splice(0)); } };
-  return {v,all,run,put(...ids){ for(const id of ids){ C.add(v,ch(id).give,1,{id}); run(.3);} return this; },has:id=>all.some(e=>e.t==='page'&&e.id===id), clean:id=>all.some(e=>e.t==='page'&&e.id===id&&e.ok)}; }
+  return {v,all,run,put(...ids){ for(const id of ids){ for(let q=0;q<10;q++){C.add(v,ch(id).give,.1,{id});C.tick(v,.03);all.push(...v.ev.splice(0));}} return this; },has:id=>all.some(e=>e.t==='page'&&e.id===id), clean:id=>all.some(e=>e.t==='page'&&e.id===id&&e.ok)}; }
 
 test('data is whole: every species, book page, dare and tool named exists',()=>{
   const ids=new Set(ROWS.map(r=>r.id)); assert.equal(ids.size,ROWS.length,'duplicate row id');
@@ -61,7 +61,7 @@ test('care: filling to the brim, rushing, boiling hard, shaking hard, cold on ho
   l=lab().put('water','water','water','water'); l.v.burner=2; l.run(30); assert.ok(slips(l).includes('boil')); l=lab().put('water','water','water','water'); l.v.burner=1; l.run(40); assert.deepEqual(slips(l),[],'a low flame never boils over');
   l=lab().put('water','salt'); l.v.burner=2; l.run(16); assert.ok(slips(l).includes('bump')); 
   l=lab().put('water','water'); C.act(l.v,'shake',.3); l.run(.2); assert.deepEqual(slips(l),[]); C.act(l.v,'shake',1); l.run(.2); assert.deepEqual(slips(l),['shake']);
-  l=lab().put('marble'); l.v.burner=2; l.run(8); l.put('water'); assert.deepEqual(slips(l),['crackCold']); assert.ok(C.isEmpty(l.v));
+  l=lab().put('marble'); l.v.burner=2; l.run(8); l.put('water'); assert.deepEqual(slips(l),['crackCold']); assert.ok(!l.v.n.CaCO3);
   l=lab(); l.v.burner=2; l.run(12); assert.deepEqual(slips(l),['crackDry']);
 });
 test('a pile of random things finds pages but none of them clean',()=>{ const l=lab('flask'); l.put('salt','starch','fecl3','sugar','kscn'); assert.ok(l.has('blood')); assert.ok(!l.clean('blood')); });

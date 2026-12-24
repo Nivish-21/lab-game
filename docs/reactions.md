@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. checked-and-ok: 107, fixed-in-round-1: 155, new: 263.
+Made by tools/table.mjs. checked-and-ok: 104, fixed-in-round-1: 155, new: 266.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -186,7 +186,7 @@ Made by tools/table.mjs. checked-and-ok: 107, fixed-in-round-1: 155, new: 263.
 | i-perox-acid | checked-and-ok | reaction | hydrogen peroxide + iodide + hydrogen ions -> iodine | Iodine is set free. In acid, peroxide turns iodide into brown iodine. Add starch and see. |  |
 | i-perox-vin | checked-and-ok | reaction | hydrogen peroxide + iodide + vinegar -> iodine + acetate | Iodine is set free. In acid, peroxide turns iodide into brown iodine. Add starch and see. |  |
 | paste | fixed-in-round-1 | reaction | hydrogen peroxide -> oxygen + water (warm foam) (with iodide + washing-up liquid) · 2H₂O₂ → 2H₂O + O₂ | Elephant toothpaste. Iodide makes peroxide fall apart in seconds. The soap catches the oxygen as foam, and the foam is warm. WARNING: Weak peroxide and goggles in school. The strong kind burns skin. | C06 |
-| perox-i | fixed-in-round-1 | reaction | hydrogen peroxide -> oxygen (with iodide, no acid) · 2H₂O₂ → 2H₂O + O₂ | Peroxide falls apart. Iodide speeds it up without being used up. The bubbles are oxygen. Try a glowing splint, or start again with soap. | C06 |
+| perox-i | fixed-in-round-1 | reaction | hydrogen peroxide -> oxygen (with iodide, no acid, no soap) · 2H₂O₂ → 2H₂O + O₂ | Peroxide falls apart. Iodide speeds it up without being used up. The bubbles are oxygen. Try a glowing splint, or start again with soap. | C06 |
 | perox-mn | checked-and-ok | reaction | hydrogen peroxide -> oxygen (with any of manganese dioxide, manganese dioxide) | Peroxide falls apart. Manganese dioxide speeds it up and is still there at the end. That is a catalyst. |  |
 | perox-fe | checked-and-ok | reaction | hydrogen peroxide -> oxygen (with iron(III) ions) | Peroxide falls apart. Iron(III) speeds it up and is still there at the end. That is a catalyst. |  |
 | perox-hot | fixed-in-round-1 | reaction | hydrogen peroxide -> oxygen (warmed) | Peroxide falls apart. Heat splits it into water and oxygen. | H11 |
@@ -244,7 +244,7 @@ Made by tools/table.mjs. checked-and-ok: 107, fixed-in-round-1: 155, new: 263.
 | etoh-burn | fixed-in-round-1 | reaction | ethanol -> carbon dioxide + water (while burning) · C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O | (silent) | O05 |
 | lime-nh4 | checked-and-ok | reaction | slaked lime + ammonium chloride -> calcium(II) ions + chloride + ammonia (above 60 C; dry) · 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O | Sharp and stinging. Lime takes the acid part away from ammonium, so ammonia gas escapes. WARNING: It burns the eyes and throat. Fume cupboard only. SMELL: sharp and stinging: ammonia | L09 |
 | nh4cl | fixed-in-round-1 | reaction | ammonium chloride -> white smoke (above 338 C; dry) · NH₄Cl ⇌ NH₃ + HCl | A solid turns to smoke. Heat splits it into two gases. Higher up, where it is cool, they join again as white dust. WARNING: The fumes sting. Fume cupboard only. | W36 |
-| x-nh4cl | checked-and-ok | reaction | ammonium ions + chloride -> ammonium chloride | (silent) |  |
+| x-nh4cl | new | reaction | ammonium ions + chloride -> ammonium chloride (boiled dry) | (silent) |  |
 | cu-hot | checked-and-ok | reaction | copper metal -> copper oxide (above 320 C; dry) · 2Cu + O₂ → 2CuO | Copper goes black. Hot copper takes oxygen from the air and grows a black skin. | M09 |
 | smoke-meet | checked-and-ok | reaction | hydrogen chloride + ammonia -> ammonium ions + chloride + white smoke · NH₃ + HCl → NH₄Cl | Smoke from two clear gases. Ammonia and hydrogen chloride meet in the air and make a solid so fine that it looks like smoke. WARNING: Both gases burn the lungs. Fume cupboard only. | G05 |
 | hcl-in | checked-and-ok | reaction | hydrogen chloride -> hydrogen ions + chloride (with water) | (silent) | S05 |
@@ -265,9 +265,9 @@ Made by tools/table.mjs. checked-and-ok: 107, fixed-in-round-1: 155, new: 263.
 | x-alum | checked-and-ok | reaction | potassium ions + aluminium(III) ions + sulphate -> alum crystals | Crystals grow. Cool water cannot hold the extra alum. The particles stack in order, and that order is the shape you see. | X01 |
 | x-soda | fixed-in-round-1 | reaction | sodium ions + carbonate -> washing soda crystals · Na₂CO₃ + 10H₂O → Na₂CO₃·10H₂O | Washing soda crystals. Cool water holds less of it, so clear crystals grow and lock water inside themselves. | W44 |
 | x-blue | fixed-in-round-1 | reaction | copper(II) sulphate solution (cooling) -> copper sulphate crystals · CuSO₄ + 5H₂O → CuSO₄·5H₂O | Blue crystals grow. There is more copper sulphate than the water can hold, so it stacks up into slanted blue blocks. | W45 |
-| x-blue-dry | fixed-in-round-1 | reaction | copper(II) sulphate solution, evaporated to dryness -> copper sulphate crystals | Blue crystals are left. The water has gone and the copper sulphate stays behind. | W45 |
-| x-alum-dry | checked-and-ok | reaction | potassium ions + aluminium(III) ions + sulphate -> alum crystals | (silent) |  |
-| x-salt | checked-and-ok | reaction | sodium ions + chloride -> salt | Salt is left behind. Water boils away and salt cannot. Salt pans by the sea work the same way. | S12 |
+| x-blue-dry | fixed-in-round-1 | reaction | copper(II) sulphate solution, evaporated to dryness -> copper sulphate crystals (boiled dry) | Blue crystals are left. The water has gone and the copper sulphate stays behind. | W45 |
+| x-alum-dry | new | reaction | potassium ions + aluminium(III) ions + sulphate -> alum crystals (boiled dry) | (silent) |  |
+| x-salt | new | reaction | sodium ions + chloride -> salt (boiled dry) | Salt is left behind. Water boils away and salt cannot. Salt pans by the sea work the same way. | S12 |
 | h2-pop | checked-and-ok | reaction | (what is there) -> (nothing new) (lit; gas above: hydrogen) · 2H₂ + O₂ → 2H₂O | Squeaky pop. Hydrogen burns so fast that you hear it. All it makes is water. WARNING: A test tube of it pops. A closed bottle of it is a bomb. | G01 W78 |
 | o2-relight | checked-and-ok | reaction | (what is there) -> (nothing new) (lit; gas above: oxygen) | The splint bursts back to life. More oxygen, faster burning. This is the test for oxygen. | G02 |
 | h2s-lit | checked-and-ok | reaction | (what is there) -> sulphur dioxide (lit; gas above: hydrogen sulphide) | The stink burns blue. Hydrogen sulphide burns and turns into another bad smell, sulphur dioxide. SMELL: struck matches: sulphur dioxide |  |

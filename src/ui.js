@@ -38,14 +38,14 @@ $('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dare
 // ---------- captions
 let cur=null,q=[],tm=0;
 export function note(n){ // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
-  n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1500:3200)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
+  n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
 function pump(){const n=q.shift();if(n)show(n);else hide();}
 function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp;
   e.innerHTML=`<h2>${esc(n.t)}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s?`<div class="stamp ${s.ok?'r'+s.rank:'luck'}"><b>${esc(s.label)}</b><span>${esc(s.line)}</span></div>`:''}`;
   document.body.classList.add('noted'); document.documentElement.style.setProperty('--noteh',e.offsetHeight+'px'); clearTimeout(tm); tm=setTimeout(pump,q.length?3000:5200+((n.why||'').length+(n.danger||'').length)*32); }
 export function hide(){cur=null;$('#note').classList.remove('on');document.body.classList.remove('noted');}
 $('#note').addEventListener('click',()=>{q=[];hide();});
-let st=0; export function stink(text,nice){const e=$('#stink');e.textContent=text;e.classList.add('on');clearTimeout(st);st=setTimeout(()=>e.classList.remove('on'),4200);}
+let st=0; export function stink(text,nice){const e=$('#stink');e.textContent=text[0].toUpperCase()+text.slice(1);e.classList.add('on');clearTimeout(st);st=setTimeout(()=>e.classList.remove('on'),4200);}
 
 // ---------- finding a page
 const WHY={crowd:e=>`Found by accident: more went in than it needs. The clean way takes ${e.need===1?'one thing':e.need+' things'}.`,much:()=>'Found by accident: too much of something. Start again with less.',messy:e=>({splash:'Found by accident: poured too fast.',boil:'Found by accident: too hot, too full.',bump:'Found by accident: too hot at the end.',shake:'Found by accident: shaken too hard.',over:'Found by accident: too full.',fire:'Found by accident: it caught fire on the way.',strong:'Found by accident: too much indicator.',muddy:'Found by accident: two indicators at once.'}[e.slip]||'Found by accident, after a mess.')+' Empty the glass and try it cleanly.'};

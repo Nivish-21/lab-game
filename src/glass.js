@@ -10,7 +10,7 @@ export function glassMat(tint='#d8efec',base=.05,edge=.62) {
   m.premultipliedAlpha=true; const u={uTint:{value:new T.Color(tint)},uBase:{value:base},uEdge:{value:edge},uLitG:LIT};
   m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.fragmentShader='uniform vec3 uTint;uniform float uBase,uEdge,uLitG;\n'+s.fragmentShader
     .replace('#include <opaque_fragment>',`vec3 gs=reflectedLight.directSpecular+reflectedLight.indirectSpecular;float gf=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.4);
-      gl_FragColor=vec4(gs*1.15+uTint*(uBase*.55+gf*uEdge*.55)*uLitG,clamp(uBase+gf*uEdge*.62,0.,1.));`)
+      gs=gs/(1.+gs*1.7);gl_FragColor=vec4(gs*.40+uTint*(uBase*.22+gf*uEdge*.30)*uLitG,clamp(uBase*.5+gf*uEdge*.46,0.,1.));`)
     .replace('#include <premultiplied_alpha_fragment>',''); };
   m.customProgramCacheKey=()=>'glass'; m.userData.u=u; return m;
 }
@@ -56,11 +56,11 @@ export class Vessel {
     // pass 2 adds the light the liquid gives back: body colour, cloud, surface, rim
     this.lb=new T.Mesh(ig,new T.ShaderMaterial({uniforms:u,vertexShader:VERT,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
       fragmentShader:'uniform float uLit,uGlow;'+HEAD+`void main(){float s=dot(vW-uP,uN)-wave(vW);if(s>0.||uShow<.01)discard;vec3 d=normalize(vW-cameraPosition);vec3 n=normalize(vN);
-        vec3 a=absorb(vL);vec3 hue=exp(-a*.62);float dens=1.-dot(exp(-a*1.1),vec3(.333));vec3 col=hue*dens*.62*uLit;float al=dens*.30;float c=cloudAt(vL);
+        vec3 a=absorb(vL);vec3 hue=exp(-a*1.05);hue/=max(max(hue.r,hue.g),max(hue.b,.10));hue=pow(hue,vec3(1.25));float depth=max(max(exp(-a.r*.5),exp(-a.g*.5)),exp(-a.b*.5));hue*=mix(.10,1.,depth);float dens=1.-dot(exp(-a*1.3),vec3(.333));vec3 col=hue*dens*.74*uLit;float al=dens*.62;float c=cloudAt(vL);
         if(!gl_FrontFacing){float t;vec3 q=toQ(d,t);float far=distance(cameraPosition,vW);float r=length(q-uP)/uR;if(t>=far||r>1.02)discard;
           vec3 l=q-uP;vec3 wn=normalize(uN+vec3(cos(q.x*9.+uTime*6.),0.,cos(q.z*11.-uTime*7.3))*(uWave*7.+.012));float fr=pow(1.-max(0.,dot(-d,wn)),3.);
           float sp=pow(max(0.,dot(reflect(d,wn),normalize(vec3(-.35,.8,-.5)))),50.);float ring=smoothstep(.90,1.,r);
-          col=hue*(.10+dens*.72)*uLit+vec3(.8,.92,.95)*(fr*.55+ring*.30+.03)*uLit+sp*.6*uLit;al=clamp(.10+dens*.5+fr*.35+ring*.2,0.,1.);
+          col=hue*(.05+dens*.85)*uLit+vec3(.8,.92,.95)*(fr*.30+ring*.22+.015)*uLit+sp*.6*uLit;al=clamp(.06+dens*.72+fr*.22+ring*.2,0.,1.);
           float cs=uCloudy*(1.-uSettle);col=mix(col,uCloud*uLit*(.86+.14*fr),cs*.95);al=mix(al,1.,cs*.95);}
         else{float f=pow(1.-abs(dot(n,-d)),2.);float line=smoothstep(.030,.0,-s);col+=hue*f*.22*uLit+hue*line*.55*uLit;al+=f*.08+line*.25;
           float shade=.62+.38*max(0.,dot(n,normalize(vec3(-.45,.55,.7))));col=mix(col,uCloud*shade*uLit,c);al=mix(al,1.,c*.97);}
@@ -96,7 +96,7 @@ export class Vessel {
       const tr=[0,1,2].map(i=>Math.exp(-lk.abs[i]*.8)*(1-lk.cloudy)), mx=Math.max(...tr,.001), dens=1-(tr[0]+tr[1]+tr[2])/3; this.shade.material.uniforms.uC.value.setRGB(tr[0]/mx*dens*.9+.05,tr[1]/mx*dens*.9+.06,tr[2]/mx*dens*.9+.06);
     } else this.shade.material.uniforms.uC.value.setRGB(0,0,0);
     this.shade.material.uniforms.uD.value=.55*Math.max(.15,1-this.lift*.8);
-    this.glass.material.userData.u.uEdge.value=.62+(this.on?.18:0);
+    this.glass.material.userData.u.uEdge.value=.50+(this.on?.12:0);
     this.solids.update(dt,lk);
   }
 }

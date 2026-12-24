@@ -77,16 +77,16 @@ export function flame(col='#3a7bff',tip='#8fc3ff') {
 
 // Foam and the sugar snake: soft balls that push out of the mouth, slump and stay a while.
 export class Blobs {
-  constructor(max=260) {
+  constructor(max=340) {
     this.max=max; this.n=0; this.o=[]; for(let i=0;i<max;i++) this.o.push({p:new T.Vector3(),v:new T.Vector3(),s:0,ts:0,age:0,rest:false,stack:0});
     this.mesh=new T.InstancedMesh(new T.IcosahedronGeometry(1,2),new T.MeshStandardMaterial({roughness:.75,color:'#ffffff'}),max); this.mesh.castShadow=true; this.mesh.count=0; this.mesh.frustumCulled=false;
-    this.m=new T.Matrix4(); this.c=new T.Color(); this.q=new T.Quaternion(); this.sv=new T.Vector3(); this.life=7;
+    this.m=new T.Matrix4(); this.c=new T.Color(); this.q=new T.Quaternion(); this.sv=new T.Vector3(); this.life=9;
   }
   spawn(x,y,z,vx,vy,vz,size,col) { if(this.n>=this.max) return; const b=this.o[this.n]; b.p.set(x,y,z);b.v.set(vx,vy,vz);b.ts=size;b.s=size*.3;b.age=0;b.rest=false; this.mesh.setColorAt(this.n,this.c.set(col)); if(this.mesh.instanceColor)this.mesh.instanceColor.needsUpdate=true; this.n++; }
   clear() { this.n=0; this.mesh.count=0; }
   update(dt,mouths) {
     for (let i=0;i<this.n;i++) { const b=this.o[i]; b.age+=dt; b.s+=(b.ts-b.s)*Math.min(1,dt*5);
-      if (!b.rest) { b.v.y-=5.5*dt; b.v.multiplyScalar(Math.exp(-2.6*dt)); b.p.addScaledVector(b.v,dt);
+      if (!b.rest) { b.v.y-=4.6*dt; b.v.multiplyScalar(Math.exp(-2.1*dt)); b.p.addScaledVector(b.v,dt);
         for (const m of mouths) { const dx=b.p.x-m.x,dz=b.p.z-m.z,r=Math.hypot(dx,dz); if (r<m.r+b.s*.4&&b.p.y<m.y+b.s*.4&&b.p.y>m.b) { if (r>m.r*.55||b.v.y<0) { const k=(m.r+b.s*.42-r)*6*dt; b.p.x+=dx/(r+.01)*k*2; b.p.z+=dz/(r+.01)*k*2; if(r<m.r) { b.p.y=Math.max(b.p.y,m.y+b.s*.25); b.v.y=Math.max(b.v.y,0); } } } }
         if (b.p.y<b.s*.55) { b.p.y=b.s*.55; b.v.x*=.8;b.v.z*=.8;b.v.y=0; if(b.age>1.6) b.rest=true; } }
       if (b.age>this.life) b.ts=Math.max(0,b.ts-dt*.05);
