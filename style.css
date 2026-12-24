@@ -71,6 +71,13 @@ body.noted #ctl.fire{bottom:calc(var(--tray,240px) + var(--noteh,120px) + 16px)}
 #meter{position:fixed;width:12px;height:92px;background:#0c1112aa;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .15s;pointer-events:none;border:2px solid #fff}
 #meter.on{opacity:1}#meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:#fff}#meter:after{content:"";position:absolute;left:0;right:0;bottom:62%;height:2px;background:var(--haz)}#meter.fast i{background:var(--red)}
 
+#fade{position:fixed;inset:0;background:#0c1112;opacity:0;pointer-events:none;transition:opacity .28s}#fade.on{opacity:1}
+#wire{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid #fff;padding:8px 10px calc(9px + var(--safe));display:grid;gap:5px}#wire[hidden]{display:none}
+#wire .r{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:8px}#wire .r>span{font-size:14px;line-height:1.05;color:var(--soft);font-stretch:85%;font-weight:600}
+#wire .o{display:flex;gap:2px}#wire .o button{flex:1;min-height:44px;background:var(--label);font-size:14.5px;line-height:1.02;font-weight:600;font-stretch:80%;padding:3px 4px 0;border-radius:2px}#wire .o button[aria-pressed=true]{background:var(--ink);color:#fff}
+#wire .sw{min-height:54px;background:var(--red);color:#fff;font-weight:700;font-size:20px;border-radius:3px;padding-top:3px}#wire .sw:disabled{background:#8d9994}
+body.wireroom #tray,body.wireroom #ctl,body.wireroom #dare{display:none}
+
 dialog{border:0;padding:0;background:var(--label);color:var(--ink);width:min(100vw,760px);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;overflow:hidden}
 dialog::backdrop{background:#0c1112cc}
 dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translateY(30px);opacity:0}}
@@ -96,6 +103,7 @@ dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translat
   #tools{justify-content:center}#tabs{justify-content:center;max-width:760px;margin:auto}
   #note{left:18px;right:auto;margin:0;width:380px;bottom:auto;top:92px}#note h2{font-size:25px}
   body.noted #ctl:not(.fire),body.noted #ctl.fire{bottom:calc(var(--tray,240px) + 24px)}#ctl{bottom:calc(var(--tray,240px) + 24px)}
+  #wire{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(860px,calc(100vw - 36px));border-radius:4px;grid-template-columns:1fr 1fr;gap:7px 20px;padding:12px 14px}#wire .sw{align-self:stretch}
   dialog{height:min(860px,92vh);border-radius:4px}
 }
 @media (max-height:640px) and (max-width:819px){.t{height:56px}.t .th{width:36px;height:36px}.b{height:82px}.b .th{width:44px;height:44px}}

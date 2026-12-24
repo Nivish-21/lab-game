@@ -32,5 +32,7 @@ export const S={
   no(){tone('square',210,200,.11,.07);tone('square',165,150,.2,.07,.13);},
   meh(){tone('triangle',330,247,.25,.09);},
   co2(){burst('highpass',900,1600,1.5,.7,.3);}, sand(){burst('bandpass',1800,900,.7,.4,.5);}, lid(){tone('sine',720,690,.4,.16);tone('sine',1890,1850,.25,.08);},
+  buzz(d){if(!ac)return;for(const [f,v] of [[100,.16],[200,.09],[300,.06],[700,.03]]){const o=ac.createOscillator(),g=ac.createGain(),t=now();o.type='sawtooth';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02);}burst('highpass',3000,5000,d,.22,.4);},
+  trip(){burst('lowpass',2200,300,.09,1.1);tone('square',220,90,.07,.25);S.thud();}, chirp(){[0,.12,.3].forEach(d=>tone('sine',3200,4300,.08,.10,d));},
   sprout(){[1318,1568,2093].forEach((f,i)=>tone('sine',f,f,.6,.035,i*.11));},
 };

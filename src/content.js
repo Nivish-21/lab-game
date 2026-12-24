@@ -542,6 +542,9 @@ export const BOOK = [
     ['f-cu','Copper blue-green','Loop: the firework one',['cuso4','loop']],
     ['f-iron','Iron sparks','Loop: a grey powder',['iron','loop']]]},
 ];
+BOOK.push({g:'The wet floor',e:[
+    ['w-dry','Dry rubber, no loop','Chappals on, everything dry',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-bare','A dry floor is not safe either','Take the chappals off',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','The worst way to stand','No chappals, one puddle',[]],
+    ['w-tap','Chappals did not help','Give the current another way out',[]],['w-both','Nothing trips','Two wires, two hands',[]],['w-fuse','The fuse did nothing','Trust a fuse with your life',[]],['w-rccb','A jolt, then off','Fit the box that counts what comes back',[]],['w-earth','You felt nothing','Give the fault an easier road than you',[]]]});
 export const BOOK_IDS = BOOK.flatMap(g=>g.e.map(e=>e[0]));
 
 // What the DO NOT MIX card dares you to do, in order. Every one ends in something worth seeing.
@@ -560,7 +563,7 @@ export const RANKS = [
   {name:'Curious',from:1,line:'Two things, one glass.'},{name:'Nerd',from:3,line:'You planned that.'},{name:'Super nerd',from:4,line:'Several steps and no slips.'},
   {name:'Bookworm',from:5,line:'Do you ever go outside?'},{name:'Walking encyclopaedia',from:6,line:'Please teach the class.'}];
 export const rankOf = score => RANKS.reduce((a,r,i)=>score>=r.from?i:a,0);
-const STEPS={golden:2,crystals:2,snow:2,'soda-crystals':2,'blue-crystals':2,'blue-black':2,starch:2,violet:2,iodoform:2,solvay:2,'black-sulphide':2,'white-smoke':2,bleaching:2,'white-blue':2,'hard-water':2,'both-ways':2,relight:2,'co2-out':2,pop:2};
+const STEPS={'w-bare':2,'w-wetsole':2,'w-barewet':2,'w-tap':3,'w-both':3,'w-fuse':3,'w-rccb':3,'w-earth':4,golden:2,crystals:2,snow:2,'soda-crystals':2,'blue-crystals':2,'blue-black':2,starch:2,violet:2,iodoform:2,solvay:2,'black-sulphide':2,'white-smoke':2,bleaching:2,'white-blue':2,'hard-water':2,'both-ways':2,relight:2,'co2-out':2,pop:2};
 const PRECISE=new Set(['endpoint','golden','crystals','ester','both-ways','royal-blue','snow']), HEAT=new Set(['burner','bath','still']), TOOL=new Set(TOOLS.map(x=>x.id));
 // Other things on the shelf that reach the same page by the same chemistry.
 const ALT={volcano:['hcl','soda'],litmus:['hcl','vinegar','ammonia','naoh','limewater'],rainbow:['vinegar','ammonia'],cabbage:['hcl','ammonia'],pink:['ammonia','limewater','sodium','lithium','potassium'],marble:['vinegar'],'metal-acid':['zinc','iron','vinegar'],pop:['magnesium','iron'],catalyst:['kmno4','fecl3'],relight:['fecl3','potato'],rust:['ammonia','bicarb','soda'],plating:['zinc','magnesium'],'cuco3-acid':['vinegar'],h2s:['vinegar','h2so4'],'purple-gone':['peroxide'],'black-sulphide':['pbno3','agno3','vinegar'],'co2-out':['vinegar','bicarb','fizzy'],curds:['kcl','cacl2','licl','hcl','nh4cl'],bleached:['univ','cabbage','phph'],chalk:['bicarb'],blood:['iron'],ferment:['glucose'],'orange-green':['feso4','peroxide'],milky:['marble'],'hard-water':['marble'],solvay:['marble','hcl','bicarb'],ammonia:['nh4cl','quicklime','naoh'],electro:['hcl','kcl'],endpoint:['hcl'],'both-ways':['zinc','hcl'],'na-water':['hcl']};
@@ -618,6 +621,7 @@ export const AWARDS = [
   {id:'crystal',name:'Crystal keeper',line:'Grew blue crystals and alum crystals, and left them alone.',test:s=>['crystals','blue-crystals'].every(p=>s.pages[p]?.clean)},
   {id:'chain',name:'Clean chain',line:'Washing soda to chalk, chalk to gas, gas to milky limewater.',test:s=>['chalk','marble','milky'].every(p=>s.pages[p]?.clean)},
   {id:'drop',name:'Steady hand',line:'Stopped a titration on the very drop.',test:s=>!!s.pages.endpoint?.clean},
+  {id:'grounded',name:'Grounded',line:'Every page of the wet floor.',test:s=>BOOK_IDS.filter(p=>p.startsWith('w-')).every(p=>s.pages[p]?.clean)},
   {id:'mystery',name:'Label maker',line:'Named three mystery bottles.',test:s=>s.n.mystery>=3},
   {id:'worm',name:'Certified bookworm',line:'A Bookworm result. Please drink some water.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=5)},
   {id:'ency',name:'From scratch',line:'Made the ingredients, then made the thing.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=6)},

@@ -42,20 +42,21 @@ export class Helper {
     this.now=JSON.parse(JSON.stringify(MOODS.peek));this.want=MOODS.idle;this.mood='idle';this.until=0;this.soot=0;this.sootTo=0;this.look=V(0,.8,1);this.gx=0;this.blink=2;this.a=V();this.b=V();this.c=V();this.up=V(0,1,0);this.q=new T.Quaternion();this.cs=new T.Color();this.kc=[new T.Color('#a9704b'),new T.Color('#201b19'),new T.Color('#f6f7f5'),new T.Color('#8d8a85')];
   }
   set(mood,sec=2.6){this.mood=mood;this.want=MOODS[mood];this.until=TIME.value+sec;}
+  hold(p){this.fixed=p;}
   blacken(){this.sootTo=1;this.sootEnd=TIME.value+6.5;}
   place(x,z,s=1){this.g.position.set(x,0,z);this.g.scale.setScalar(s);this.g.rotation.y=-x*.07;}
   update(dt){
-    const t=TIME.value,n=this.now;let w=this.want; if(t>this.until&&this.mood!=='idle'){this.mood='idle';w=this.want=MOODS.idle;}
+    const t=TIME.value,n=this.now;let w=this.fixed||this.want; if(!this.fixed&&t>this.until&&this.mood!=='idle'){this.mood='idle';w=this.want=MOODS.idle;}
     const k=1-Math.exp(-dt*(this.mood==='duck'?16:7)); for(const p of ['y','x','z','tilt','brow','open','smile','lid'])n[p]+=(w[p]-n[p])*k; for(const p of ['L','R'])for(let i=0;i<3;i++)n[p][i]+=(w[p][i]-n[p][i])*k;
     if(this.sootTo&&t>this.sootEnd)this.sootTo=0;this.soot+=(this.sootTo-this.soot)*(this.sootTo?1-Math.exp(-dt*12):1-Math.exp(-dt*1.2));this.skin.color.copy(this.kc[0]).lerp(this.kc[1],this.soot*.92);this.coat.color.copy(this.kc[2]).lerp(this.kc[3],this.soot*.75);
-    const br=Math.sin(t*1.7)*.012,sh=w.shiver?Math.sin(t*46)*.012:0;this.body.position.set(n.x*.8+sh,n.y*.92+br,n.z*.6);this.body.rotation.z=-n.tilt*.4;this.head.position.set(n.x+sh,1.18+n.y+br*1.5,.04+n.z);
+    this.zapped=(this.zapped||0)+((this.zap?1:0)-(this.zapped||0))*(1-Math.exp(-dt*(this.zap?20:.7)));const br=Math.sin(t*1.7)*.012,sh=w.shiver?Math.sin(t*46)*.012:this.zap?Math.sin(t*61)*.028*this.zap:0;this.body.position.set(n.x*.8+sh,n.y*.92+br,n.z*.6);this.body.rotation.z=-n.tilt*.4;this.head.position.set(n.x+sh,1.18+n.y+br*1.5,.04+n.z);
     this.head.rotation.z=n.tilt+(w.wag?Math.sin(t*9)*.05:0);const lx=Math.max(-.6,Math.min(.6,(this.look.x-this.g.position.x-n.x)*.32));this.gx+=(lx-this.gx)*(1-Math.exp(-dt*5));this.head.rotation.y=this.gx*.75+(w.wag?Math.sin(t*9)*.22:0);this.head.rotation.x=.10+n.y*.02-(w===MOODS.cheer?.12:0);
     this.blink-=dt;if(this.blink<-.13)this.blink=1.6+((t*7.3)%1)*3;const bl=this.blink<0?1:0; for(const e of this.eyes){e.p.rotation.set(.16,this.gx*.7,0);} for(const l of this.lids)l.rotation.x=-1.05+Math.max(bl*1.45,n.lid*1.15)-(this.soot>.5?.35:0);
-    this.brows.forEach((b,i)=>{const s=i?1:-1;b.position.y=.225+n.brow*.05;b.rotation.z=Math.PI/2+s*n.brow*.45*(n.brow<0?1:-.35);}); for(const l of this.locks){const q=Math.min(1,this.soot*1.4);for(let i=0;i<3;i++){const ax='xyz'[i];l.rotation[ax]=l.rest[i]+(l.up[i]-l.rest[i])*q;}}
+    this.brows.forEach((b,i)=>{const s=i?1:-1;b.position.y=.225+n.brow*.05;b.rotation.z=Math.PI/2+s*n.brow*.45*(n.brow<0?1:-.35);}); for(const l of this.locks){const q=Math.min(1,Math.max(this.soot*1.4,this.zapped));for(let i=0;i<3;i++){const ax='xyz'[i];l.rotation[ax]=l.rest[i]+(l.up[i]-l.rest[i])*q;}}
     const P=this.mouthP,W=.115-.03*n.open+.02*Math.max(0,n.smile);for(let i=0;i<=12;i++){const u=i/6-1,y=n.smile*.045*(u*u-.5)*1.3,o=(.009+n.open*.085*Math.sqrt(Math.max(0,1-u*u))),z=.385-.12*u*u*W/.11-.02*Math.abs(n.smile);P.set([u*W,y+o*(n.smile>0?.35:1),z, u*W,y-o*1.15,z-.004],i*6);}this.mouthG.attributes.position.needsUpdate=true;
     for(const o of this.arm){const p=o.s<0?n.L:n.R,wv=(w.wave&&o.s<0)?Math.sin(t*11)*.12*w.wave:(w.wave===.6)?Math.sin(t*9+1)*.08:0;o.p.set(p[0]+(this.mood==='nose'&&o.s>0?n.x-.0:(p[1]>.4?n.x*.9:0))+wv+(w.wag&&o.s>0?Math.sin(t*9)*.16:0)+sh,p[1]+(p[1]>.4&&this.mood!=='duck'?n.y*.9:0)-(this.mood==='duck'?.95:0),p[2]);
-      const S=this.a.set(o.s*.50+n.x*.8,.50+n.y*.92,.02+n.z*.6),H=this.b.copy(o.p),d=S.distanceTo(H),L=.62,mid=this.c.copy(S).add(H).multiplyScalar(.5),bend=Math.sqrt(Math.max(.0,L*L-d*d*.25));mid.x+=o.s*bend*.75;mid.y-=bend*.45;
-      this.limb(o.up,S,mid);this.limb(o.lo,mid,H);o.hand.position.copy(H);const flat=p[1]<.2;o.hand.rotation.set(flat?-1.35:-.1,0,flat?o.s*.15:-o.s*.12);o.f.forEach((f,i)=>{const curl=w.wag&&o.s>0&&i!==1?1.7:this.mood==='nose'&&o.s>0?1.1:0;f.rotation.x+=(curl-f.rotation.x)*k;f.scale.y+=((curl>1.2?.6:1)-f.scale.y)*k;});}
+      const S=this.a.set(o.s*.50+n.x*.8,.50+n.y*.92,.02+n.z*.6),H=this.b.copy(o.p),d=S.distanceTo(H),L=.66,mid=this.c.copy(S).add(H).multiplyScalar(.5),bend=Math.sqrt(Math.max(.0,L*L-d*d*.25));mid.x+=o.s*bend*.75;mid.y-=bend*.45;
+      (o.S||(o.S=V())).copy(S);(o.M||(o.M=V())).copy(mid);this.limb(o.up,S,mid);this.limb(o.lo,mid,H);o.hand.position.copy(H);const flat=p[1]<.2&&!this.fixed;o.hand.rotation.set(flat?-1.35:-.1,0,flat?o.s*.15:-o.s*.12);o.f.forEach((f,i)=>{const curl=w.wag&&o.s>0&&i!==1?1.7:this.mood==='nose'&&o.s>0?1.1:0;f.rotation.x+=(curl-f.rotation.x)*k;f.scale.y+=((curl>1.2?.6:1)-f.scale.y)*k;});}
   }
   limb(o,a,b){const d=a.distanceTo(b);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.y=Math.max(.15,d/1.22);this.dir=(this.dir||V()).copy(b).sub(a).normalize();o.quaternion.setFromUnitVectors(this.up,this.dir);}
 }
