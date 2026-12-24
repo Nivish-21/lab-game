@@ -1,5 +1,5 @@
 // The truth, with no graphics. A vessel is a bag of species, a temperature and what is burning.
-import {SPECIES, ROWS, FLAMES, PAGE, CHEMICALS, FIRES} from './content.js';
+import {SPECIES, ROWS, FLAMES, PAGE, CHEMICALS, FIRES, REFUSE} from './content.js';
 
 export const AMBIENT = 25;
 const EPS = 1e-3, MAX_DRY = 950;
@@ -17,7 +17,7 @@ const put = (v,s,x) => {
 const lerpT = ([cold,hot],T) => cold+(hot-cold)*Math.min(1,Math.max(0,(T-25)/65));
 
 export function pH(v) {
-  const V=Math.max(vol(v)-amt(v,'EtOH')-amt(v,'Glyc'),.2), c=s=>amt(v,s)/V;
+  const V=Math.max(vol(v)-amt(v,'EtOH'),.2), c=s=>amt(v,s)/V;
   if (c('H2SO4c')>.05) return 0;
   if (c('Cl2aq')>.01 && c('OH')<.01) return 2.6;
   const h=c('H')+c('SO2aq')*.3, oh=c('OH');
@@ -88,15 +88,20 @@ function ready(v,r,act) {
   for (const s in r.over) if (share(v,s)<=lerpT(r.over[s],v.T)) return false;
   return true;
 }
-// A page counts only when it was reached cleanly: the needed things, sensible amounts, no mess.
-const isChem=new Set(CHEMICALS.map(c=>c.id));
+// A result is clean only when the glass holds exactly what the page needs, in sensible amounts, with no mishap on the way.
+const DYES=['phph','litmus','univ','cabbage'];
 export function verdict(v,id) {
-  const need=PAGE[id].mix.filter(x=>isChem.has(x)&&x!=='water').length, used=Object.keys(v.added).filter(x=>x!=='water');
-  if (v.messy) return {ok:false,why:'messy'};
-  if (used.length>Math.max(1,need)+1) return {ok:false,why:'crowd'};
-  if (used.some(x=>v.added[x]>5.01)) return {ok:false,why:'much'};
-  return {ok:true};
+  const P=PAGE[id], used=Object.keys(v.added).filter(x=>x!=='water');
+  if (v.messy) return {ok:false,why:'messy',slip:v.messy};
+  if (used.some(x=>!x.startsWith('own:')&&!P.allow.has(x)) || used.length>P.need) return {ok:false,why:'crowd',need:P.need};
+  if (used.some(x=>v.added[x]>(DYES.includes(x)?2.01:id==='crystals'||id==='snow'||id==='both-ways'?6.01:4.01))) return {ok:false,why:'much'};
+  return {ok:true,score:P.score+(v.depth||0)};
 }
+const PRODUCT={NaCls:'salt',NaHCO3s:'bicarb',Na2CO3s:'soda',CaO:'quicklime',CaCO3:'marble',CaCO3p:'marble',CuCO3:'cuco3',CuCO3p:'cuco3',KCls:'kcl',NH4Cls:'nh4cl',FeS:'fes',CuM:'copper',alumX:'alum',Plaster:'plaster',S:'sulphur',Smelt:'sulphur'};
+export const productOf = v => { const s=Object.keys(v.n).filter(s=>'sc'.includes(SPECIES[s].p)&&v.n[s]>.03).sort((a,b)=>v.n[b]-v.n[a])[0]; if (s) return PRODUCT[s]||null; if (amt(v,'Ca')>.03&&amt(v,'OH')>.03) return 'limewater'; if (amt(v,'Na')>.2&&amt(v,'OH')>.2) return 'naoh'; if (amt(v,'Cu')>.1&&amt(v,'SO4')>.1) return 'cuso4'; if (amt(v,'EtOH')>.2) return 'ethanol'; return null; };
+// Once only the product is left, it counts as one ingredient that you made yourself.
+export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+v.pages.size; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
+export const refuse = (v,id) => REFUSE.find(r=>r.b.includes(id)&&r.a.some(s=>amt(v,s)>.01))||null;
 export function found(v,id) { if (v.pages.has(id)) return; v.pages.add(id); v.ev.push({t:'page',id,...verdict(v,id)}); }
 export function slip(v,kind,lose=0) { // something went wrong in the player's hands
   const wet={}; for (const s in v.n) if ('lac'.includes(SPECIES[s].p)) { const x=v.n[s]*lose; if (x>0) { wet[s]=x; v.n[s]-=x; } }
@@ -116,7 +121,7 @@ function run(v,r,dt) {
   else if (r.bang) v.ev.push({t:'flash',size:r.bang,row:r});
   if (r.hot) v.T=Math.max(v.T,r.hot);
   if (r.strip) for (const s of r.anyw) delete v.n[s];
-  if (r.burn) { v.fire=r.burn; v.ev.push({t:'ignite',fuel:r.burn,whoosh:r.whoosh,row:r}); }
+  if (r.burn) { v.fire=r.burn; if (r.whoosh) v.messy=v.messy||'fire'; v.ev.push({t:'ignite',fuel:r.burn,whoosh:r.whoosh,row:r}); }
   const list=Object.entries(r.needs); if (!list.length) { for (const s in r.makes) put(v,s,r.makes[s]); return; }
   let x=Math.min(...list.map(([s,k])=>amt(v,s)/k));
   if (r.rate) x=Math.min(x, r.rate*dt*(r.fire?1:Math.max(.3,1+Math.min(60,v.T-25)/45))*(v.stir>0?2:1));
@@ -132,14 +137,15 @@ function run(v,r,dt) {
 
 // o.id: which bottle. o.fast: poured in a rush.
 export function add(v,give,scale=1,o={}) {
-  const wet=(give.H2O||0)*scale, any=wet+(give.EtOH||0)*scale+(give.Glyc||0)*scale+(give.HAcL||0)*scale+(give.H2SO4c||0)*scale;
+  const wet=(give.H2O||0)*scale, any=wet+(give.EtOH||0)*scale+(give.HAcL||0)*scale+(give.H2SO4c||0)*scale;
   if (v.T>300 && any>.03) { crack(v,'crackCold'); return; }
-  if (o.id) v.added[o.id]=(v.added[o.id]||0)+scale;
+  if (o.id) { collapse(v); v.added[o.id]=(v.added[o.id]||0)+scale; if (DYES.includes(o.id)) { if (v.added[o.id]>2.01 && !v.told.strong) { v.told.strong=1; slip(v,'strong'); } if (DYES.filter(d=>v.added[d]).length>1 && !v.told.muddy) { v.told.muddy=1; slip(v,'muddy'); } } }
+  if (amt(v,'H2SO4c')>.4 && (give.EtOH||0)*scale>.2 && amt(v,'EtOH')<.2 && vol(v)<amt(v,'H2SO4c')*1.5) { slip(v,'acid2',.15); v.T=Math.max(v.T,85); put(v,'smoke',.5); }
   if (amt(v,'H2SO4c')>.4 && wet>0 && amt(v,'H2O')<amt(v,'H2SO4c')) { v.wetAcid=(v.wetAcid||0)+wet; if (v.wetAcid>.3) { v.wetAcid=-9; found(v,'spit'); slip(v,'acid',.25); v.T=Math.max(v.T,96); } }
   if (amt(v,'CO2aq')>.5 && Object.keys(give).some(s=>SPECIES[s].p==='s')) v.nuc=1.2;
   for (const s in give) put(v,s,give[s]*scale);
   // cold liquid cools a hot vessel; a red-hot dry one makes it hiss
-  if (wet>0 || give.EtOH || give.Glyc) { const w=wet+(give.EtOH||0)*scale+(give.Glyc||0)*scale, V=vol(v); if (v.T>110) { v.ev.push({t:'hiss'}); put(v,'steam',.4); } v.T+=(AMBIENT-v.T)*Math.min(1,w/V*(v.T>110?1:.95)); }
+  if (wet>0 || give.EtOH) { const w=wet+(give.EtOH||0)*scale, V=vol(v); if (v.T>110) { v.ev.push({t:'hiss'}); put(v,'steam',.4); } v.T+=(AMBIENT-v.T)*Math.min(1,w/V*(v.T>110?1:.95)); }
   for (const s in give) if (SPECIES[s].p==='s'||SPECIES[s].p==='c') v.cloudAge=0;
   if (v.fire && any>0) fight(v,'water',o.fast);
   const over=vol(v)-v.cap; if (over>0) { const f=v.cap/(v.cap+over); for (const s in v.n) if (!'sc'.includes(SPECIES[s].p)) v.n[s]*=f; slip(v,'over'); }
@@ -159,7 +165,7 @@ export function tick(v,dt) {
   if (v.ice) { if (v.T>300) return crack(v,'crackCold'); v.T+=(3-v.T)*dt*.22; }
   if (hard && v.T>620 && isEmpty(v)) return crack(v,'crackDry');
   if (!v.burner && !v.ice && !v.bath) v.T+=(AMBIENT-v.T)*dt*(V>.06?.075:.25);
-  const boil = V>.06 ? (share(v,'EtOH')>.28?79:amt(v,'H2SO4c')+amt(v,'Glyc')>V*.6?290:100) : MAX_DRY;
+  const boil = V>.06 ? (share(v,'EtOH')>.28?79:amt(v,'H2SO4c')>V*.6?290:100) : MAX_DRY;
   if (v.T>=boil) { v.T=boil;
     if (V>.06) { const s=share(v,'EtOH')>.28?'EtOH':'H2O', x=Math.min(amt(v,s),(hard?.26:v.burner?.16:.02)*dt); put(v,s,-x); if (x>0) { v.flux.steam=(v.flux.steam||0)+x; v.boiled=[s,x];
       // pushed too hard: too full it climbs out, nearly dry it spits
@@ -172,7 +178,6 @@ export function tick(v,dt) {
   const rush=((v.flux.CO2||0)+(v.flux.H2||0)+(v.flux.O2||0))/dt; if (rush>.55 && vol(v)/v.cap>.55 && v.busy && !v.busy.move && !v.told.foam) { v.told.foam=1; slip(v,'foam',.1); }
   if (v.fire && v.lid) { v.air=(v.air??1)-dt*.9; if (v.air<=0 && FIRES[v.fire].lid[0]>0) { v.fire=null; v.ev.push({t:'out',how:'lid'}); } }
   if (v.fire && !ROWS.some(r=>r.fire===v.fire && ready(v,r))) { v.fire=null; v.ev.push({t:'out',how:'wait'}); }
-  if (v.fire==='Glyc') v.T=Math.max(v.T,300);
   indicators(v,dt);
   if ((v.grown||0)>.25 && (v.fast||0)>v.grown*.6 && amt(v,'alumX')>.2 && !v.told.snow) { v.told.snow=1; found(v,'snow'); v.ev.push({t:'row',row:{id:'snow',t:'Crystal snow',why:'Chilled fast, thousands of crystals start at once, so none of them has time to grow big.'}}); }
 }
@@ -205,7 +210,7 @@ export function flameTest(v) {
 export function gasOf(v) { // the gas a tube would carry off, and what it becomes in water
   const m={CO2:'CO2aq',NH3g:'NH3',H2S:'H2Saq',SO2:'SO2aq',HClg:'HClaq'}; const out={}; for (const g in v.flux) if (m[g]) out[m[g]]=(out[m[g]]||0)+v.flux[g]; return out;
 }
-export function clear(v) { v.n={}; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.boiled=null; }
+export function clear(v) { v.n={}; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.boiled=null; }
 
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }
@@ -214,17 +219,17 @@ export function nameOf(v) {
   const solid=byAmount(v,'sc').filter(s=>v.n[s]>.03)[0], V=vol(v);
   if (V<.1 && !solid && amt(v,'Cl2')>.1) return 'chlorine';
   if (V<.1) return solid?SPECIES[solid].name:'a dry crust';
-  const strong=['FeSCN','CuNH3','Cr2O7','CrO4','Cr3','I2st','I2','MnO4','MnO42'].find(s=>amt(v,s)>.03);
+  const strong=['FeSCN','CuNH3','Cr2O7','CrO4','Cr3','I2st','I2','MnO4'].find(s=>amt(v,s)>.03);
   let liq=strong?SPECIES[strong].name+' solution':null;
   if (!liq) { let best=.03; for (const [a,b,n] of SALTS) { const x=Math.min(amt(v,a),amt(v,b)); if (x>best) { best=x; liq=n; } } }
-  if (!liq) liq=share(v,'EtOH')>.5?'ethanol':amt(v,'H2SO4c')>.2?'strong acid':amt(v,'HAc')>.1?'vinegar':amt(v,'NH3')>.1?'ammonia solution':amt(v,'Glyc')>.2?'glycerol':'water';
+  if (!liq) liq=share(v,'EtOH')>.5?'ethanol':amt(v,'H2SO4c')>.2?'strong acid':amt(v,'HAc')>.1?'vinegar':amt(v,'NH3')>.1?'ammonia solution':'water';
   return solid?SPECIES[solid].name+' in '+liq:liq;
 }
 
 export function filter(v) { // the liquid runs through, the solid stays
   const out={}; for (const s in v.n) if ('la'.includes(SPECIES[s].p)) { out[s]=v.n[s]; delete v.n[s]; }
   for (const s in v.n) if (SPECIES[s].p==='c') v.cloudAge=99;
-  const mine=nameOf(v); v.added={['own:'+mine]:1}; v.told={}; v.pages=new Set(); v.grown=v.fast=0; v.fire=null; return out;
+  collapse(v,true); v.fire=null; return out;
 }
 export function distil(v) { // what boiled off this tick, as clean liquid
   return v.boiled ? {[v.boiled[0]]:v.boiled[1]} : null;
@@ -244,6 +249,6 @@ export function fight(v,how) {
 }
 export function merge(v,from,part,o={}) { // pour one glass into another; what went into it comes along
   const give={}; for (const s in from.n) if (SPECIES[s].p!=='s'||part>.9||from.n[s]<.05) { give[s]=from.n[s]*part; from.n[s]-=give[s]; if (from.n[s]<EPS) delete from.n[s]; }
-  const T0=v.T, V0=vol(v), V1=vol({n:give}); for (const a in from.added) v.added[a]=Math.max(v.added[a]||0,from.added[a]); v.messy=v.messy||from.messy;
+  v.depth=Math.max(v.depth||0,from.depth||0); const T0=v.T, V0=vol(v), V1=vol({n:give}); for (const a in from.added) v.added[a]=Math.max(v.added[a]||0,from.added[a]); v.messy=v.messy||from.messy;
   add(v,give,1,{fast:o.fast}); if (V0+V1>.05) v.T=(T0*V0+from.T*V1)/(V0+V1);
 }

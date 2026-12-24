@@ -4,7 +4,7 @@
 // phase: l liquid, a dissolved, c cloudy precipitate, s solid pieces, g gas that leaves, v heavy gas that stays in the glass
 // abs: how much red, green and blue light one unit takes out of the liquid. col: colour of the solid.
 export const SPECIES = {
-  H2O:{p:'l',name:'water'}, EtOH:{p:'l',name:'ethanol'}, HAcL:{p:'l',name:'ethanoic acid'}, Ester:{p:'l',name:'ethyl ethanoate'}, Glyc:{p:'l',name:'glycerol',abs:[.02,.02,.05]}, H2SO4c:{p:'l',name:'concentrated sulphuric acid',abs:[.02,.03,.08]},
+  H2O:{p:'l',name:'water'}, EtOH:{p:'l',name:'ethanol'}, HAcL:{p:'l',name:'ethanoic acid'}, Ester:{p:'l',name:'ethyl ethanoate'}, H2SO4c:{p:'l',name:'concentrated sulphuric acid',abs:[.02,.03,.08]},
   H:{p:'a',name:'acid'}, OH:{p:'a',name:'alkali'}, HAc:{p:'a',name:'vinegar'}, Ac:{p:'a',name:'acetate'}, NH3:{p:'a',name:'ammonia'}, NH4:{p:'a',name:'ammonium'},
   Na:{p:'a',name:'sodium'}, K:{p:'a',name:'potassium'}, Li:{p:'a',name:'lithium'}, Ca:{p:'a',name:'calcium'}, Mg:{p:'a',name:'magnesium'}, Zn:{p:'a',name:'zinc'}, Al:{p:'a',name:'aluminium'}, Pb:{p:'a',name:'lead'},
   Cu:{p:'a',name:'copper',abs:[1.9,.42,.06]}, Fe3:{p:'a',name:'iron(III)',abs:[.08,.5,1.9]}, Fe2:{p:'a',name:'iron(II)',abs:[.35,.06,.28]},
@@ -12,10 +12,11 @@ export const SPECIES = {
   Mn:{p:'a',name:'manganese(II)'}, AlOH4:{p:'a',name:'aluminate'}, ZnOH4:{p:'a',name:'zincate'}, PbOH4:{p:'a',name:'plumbate'}, IO:{p:'a',name:'iodate'},
   CO2aq:{p:'a',name:'dissolved carbon dioxide'}, H2Saq:{p:'a',name:'hydrogen sulphide'}, SO2aq:{p:'a',name:'sulphurous acid'}, H2O2:{p:'a',name:'hydrogen peroxide'}, sugarAq:{p:'a',name:'sugar'},
   CuNH3:{p:'a',name:'copper-ammonia complex',abs:[7,3.2,.12]}, FeSCN:{p:'a',name:'iron thiocyanate',abs:[.5,9,11]}, I2:{p:'a',name:'iodine',abs:[.6,3.4,9]}, I2st:{p:'a',name:'starch-iodine',abs:[14,12,6]},
-  MnO4:{p:'a',name:'permanganate',abs:[3,14,3.4]}, MnO42:{p:'a',name:'manganate',abs:[7,1.2,5]}, PbI2aq:{p:'a',name:'lead iodide'},
-  Ag:{p:'a',name:'silver'}, AgNH3:{p:'a',name:'silver-ammonia complex'}, cabbage:{p:'a',name:'red cabbage juice',ind:1},
+  MnO4:{p:'a',name:'permanganate',abs:[3,14,3.4]}, PbI2aq:{p:'a',name:'lead iodide'},
+  Ag:{p:'a',name:'silver'}, cabbage:{p:'a',name:'red cabbage juice',ind:1},
   Cl2:{p:'v',name:'chlorine',col:'#b9d64a'}, Cl2aq:{p:'a',name:'chlorine water',abs:[.25,.05,.55]}, OCl:{p:'a',name:'bleach'}, HClaq:{p:'a',name:'hydrogen chloride'},
   Cr2O7:{p:'a',name:'dichromate',abs:[.1,2,9]}, CrO4:{p:'a',name:'chromate',abs:[.03,.25,4]}, Cr3:{p:'a',name:'chromium(III)',abs:[3.2,.9,2.4]}, CrOH4:{p:'a',name:'chromite',abs:[3,.8,2.2]},
+  Bened:{p:'a',name:"Benedict's reagent",abs:[2.3,.6,.05]}, Biuret:{p:'a',name:'biuret reagent',abs:[1.1,.35,.03]}, BiuP:{p:'a',name:'protein-copper complex',abs:[1.5,3.2,.45]}, protein:{p:'a',name:'egg white'}, glucose:{p:'a',name:'glucose'}, borax:{p:'a',name:'borax'},
   phph:{p:'a',name:'phenolphthalein',ind:1}, litmus:{p:'a',name:'litmus',ind:1}, univ:{p:'a',name:'universal indicator',ind:1}, starch:{p:'a',name:'starch'}, soap:{p:'a',name:'washing-up liquid',abs:[.03,.02,.12]},
 
   CuOH2:{p:'c',name:'copper hydroxide',col:'#7cc4e8'}, CuCO3p:{p:'c',name:'copper carbonate',col:'#74c7b0'}, FeOH3:{p:'c',name:'iron(III) hydroxide',col:'#a8501c'}, FeOH2:{p:'c',name:'iron(II) hydroxide',col:'#5f8166'}, FeCO3:{p:'c',name:'iron(II) carbonate',col:'#93a58c'},
@@ -25,6 +26,7 @@ export const SPECIES = {
   CaCO3p:{p:'c',name:'calcium carbonate',col:'#fbfbf9',k:5}, CaSO4:{p:'c',name:'calcium sulphate',col:'#f7f7f5'}, CuI:{p:'c',name:'copper(I) iodide',col:'#ece2cf'}, CuSCN2:{p:'c',name:'copper thiocyanate',col:'#23302a'}, MnO2:{p:'c',name:'manganese dioxide',col:'#4a2f1d',k:2.5}, CuO:{p:'c',name:'copper oxide',col:'#1d1b1b'},
 
   CHI3:{p:'c',name:'iodoform',col:'#f3e25a',k:1.5}, PbCrO4:{p:'c',name:'chrome yellow',col:'#ffc61a',k:1.5}, Ag2CrO4:{p:'c',name:'silver chromate',col:'#9c2f1c',k:1.5}, CrOH3:{p:'c',name:'chromium hydroxide',col:'#7f9a86'},
+  Cu2O:{p:'c',name:'copper(I) oxide',col:'#b5391c',k:2.2}, PVA:{p:'c',name:'PVA glue',col:'#fbfbf8',k:4}, yeast:{p:'c',name:'yeast',col:'#e4d3a8',k:1.2},
   AgCl:{p:'c',name:'silver chloride',col:'#f6f6f8',k:1.6}, AgI:{p:'c',name:'silver iodide',col:'#f0e48a',k:1.6}, AgSCN:{p:'c',name:'silver thiocyanate',col:'#f5f5f2',k:1.6}, Ag2O:{p:'c',name:'silver oxide',col:'#5a4031'}, Ag2CO3:{p:'c',name:'silver carbonate',col:'#e9e2b0'}, Ag2S:{p:'c',name:'silver sulphide',col:'#17171a'},
 
   NaM:{p:'s',name:'sodium',col:'#c9ccd2',form:'lump',metal:1}, KM:{p:'s',name:'potassium',col:'#b9bfcb',form:'lump',metal:1}, LiM:{p:'s',name:'lithium',col:'#b4b6ba',form:'lump',metal:1},
@@ -37,6 +39,7 @@ export const SPECIES = {
   alum:{p:'s',name:'alum',col:'#f2f5f7',form:'grain'}, alumX:{p:'s',name:'alum crystals',col:'#eaf4fb',form:'octa'}, CuSO4X:{p:'s',name:'copper sulphate crystals',col:'#1766d6',form:'crystal'}, CuSO4A:{p:'s',name:'dry copper sulphate',col:'#eef1ee',form:'grain'},
   AgM:{p:'s',name:'silver crystals',col:'#e8ebf0',form:'needle',metal:1}, NH4Cls:{p:'s',name:'ammonium chloride',col:'#fcfcfc',form:'grain'}, Na2CO3X:{p:'s',name:'washing soda crystals',col:'#e6f1f6',form:'crystal'},
   Bleach:{p:'s',name:'bleaching powder',col:'#f7f8f2',form:'grain'}, Plaster:{p:'s',name:'plaster of Paris',col:'#f7f5f0',form:'grain'}, Gypsum:{p:'s',name:'set plaster',col:'#f3f0ea',form:'block'}, KCls:{p:'s',name:'potassium chloride',col:'#fdfdfd',form:'grain'},
+  Slime:{p:'s',name:'slime',col:'#bfe9c4',form:'lump'}, Potato:{p:'s',name:'potato',col:'#f0e2a8',form:'chunk'},
   PbI2X:{p:'s',name:'golden lead iodide',col:'#ffc400',form:'flake'}, MgO:{p:'s',name:'magnesium oxide',col:'#fbfbfb',form:'grain'},
 
   H2:{p:'g',name:'hydrogen'}, CO2:{p:'g',name:'carbon dioxide'}, O2:{p:'g',name:'oxygen'}, steam:{p:'g',name:'steam',col:'#dfe6ea'}, NH3g:{p:'g',name:'ammonia',stink:1,col:'#dfe9e6'}, H2S:{p:'g',name:'hydrogen sulphide',stink:1,col:'#b7c43a'}, SO2:{p:'g',name:'sulphur dioxide',stink:1,col:'#d8d48a'}, HClg:{p:'g',name:'hydrogen chloride',stink:1,col:'#e6ecea'}, I2g:{p:'g',name:'iodine vapour',col:'#7b2fb8'}, smoke:{p:'g',name:'smoke',col:'#3b3836'}, white:{p:'g',name:'white smoke',col:'#f1f1ef'}, rust:{p:'g',name:'brown smoke',col:'#8a4a20'}, sweet:{p:'g',name:'caramel smell',col:'#caa27a'}, fruit:{p:'g',name:'fruity smell',col:'#f3a7c0',nice:1},
@@ -60,6 +63,10 @@ export const CHEMICALS = [
   {id:'soda',name:'Washing soda',f:'Na₂CO₃',shelf:'powder',col:'#f1f3f5',give:{Na2CO3s:.8}},
   {id:'nh4cl',name:'Ammonium chloride',f:'NH₄Cl',shelf:'powder',col:'#fcfcfc',give:{NH4Cls:1}},
   {id:'quicklime',name:'Quicklime',f:'CaO',shelf:'powder',col:'#f7f4ea',warn:1,give:{CaO:1}},
+  {id:'kcl',name:'Potassium chloride',f:'KCl',shelf:'powder',col:'#fcfcfc',give:{KCls:1}},
+  {id:'glucose',name:'Glucose',f:'C₆H₁₂O₆',shelf:'powder',col:'#ffffff',give:{glucose:.6}},
+  {id:'yeast',name:'Yeast',f:'alive',shelf:'powder',col:'#d9c592',give:{yeast:.5}},
+  {id:'potato',name:'Potato pieces',f:'potato',shelf:'powder',col:'#f0e2a8',give:{Potato:1}},
   {id:'marble',name:'Marble chips',f:'CaCO₃',shelf:'powder',col:'#ece9e3',give:{CaCO3:1.2}},
   {id:'plaster',name:'Plaster of Paris',f:'CaSO₄·½H₂O',shelf:'powder',col:'#f5f3ee',give:{Plaster:1}},
   {id:'cuco3',name:'Copper carbonate',f:'CuCO₃',shelf:'powder',col:'#3fa588',give:{CuCO3:1}},
@@ -82,12 +89,15 @@ export const CHEMICALS = [
   {id:'pbno3',name:'Lead nitrate solution',f:'Pb(NO₃)₂',shelf:'cupboard',liq:'#e1e8ea',warn:1,give:{H2O:1,Pb:.3,NO3:.6}},
   {id:'dichromate',name:'Potassium dichromate solution',f:'K₂Cr₂O₇',shelf:'cupboard',liq:'#f0700a',warn:1,give:{H2O:1,K:.4,Cr2O7:.2}},
   {id:'licl',name:'Lithium chloride solution',f:'LiCl',shelf:'liquid',liq:'#dfe8ea',give:{H2O:1,Li:.5,Cl:.5}},
-  {id:'kcl',name:'Potassium chloride solution',f:'KCl',shelf:'liquid',liq:'#dfe8ea',give:{H2O:1,K:.5,Cl:.5}},
   {id:'cacl2',name:'Calcium chloride solution',f:'CaCl₂',shelf:'liquid',liq:'#dfe8ea',give:{H2O:1,Ca:.5,Cl:1}},
   {id:'ethanol',name:'Ethanol',f:'C₂H₅OH',shelf:'liquid',liq:'#e2ebee',warn:1,give:{EtOH:1.2}},
   {id:'ethanoic',name:'Ethanoic acid',f:'CH₃COOH',shelf:'cupboard',liq:'#e6ebe8',warn:1,give:{HAcL:1}},
-  {id:'glycerol',name:'Glycerol',f:'C₃H₈O₃',shelf:'liquid',liq:'#ece9d6',give:{Glyc:.8}},
   {id:'fizzy',name:'Fizzy drink',f:'CO₂ + H₂O',shelf:'liquid',liq:'#f0b52a',give:{H2O:1.4,CO2aq:1,sugarAq:.2}},
+  {id:'egg',name:'Egg white',f:'protein',shelf:'liquid',liq:'#ece9d8',give:{H2O:.8,protein:1}},
+  {id:'pva',name:'PVA glue',f:'(C₂H₄O)ₙ',shelf:'liquid',liq:'#fafaf6',give:{H2O:.8,PVA:.6}},
+  {id:'borax',name:'Borax solution',f:'Na₂B₄O₇',shelf:'cupboard',liq:'#e2eaea',warn:1,give:{H2O:.8,borax:.4}},
+  {id:'benedict',name:"Benedict's reagent",f:'Cu²⁺ + OH⁻',shelf:'cupboard',liq:'#2f8fd8',warn:1,give:{H2O:1,Bened:.5,Na:.2,CO3:.1}},
+  {id:'biuret',name:'Biuret reagent',f:'Cu²⁺ + NaOH',shelf:'cupboard',liq:'#7db8e6',warn:1,give:{H2O:1,Biuret:.4,Na:.3,OH:.3}},
   {id:'soap',name:'Washing-up liquid',f:'soapy',shelf:'drops',liq:'#5fbf4a',give:{H2O:.1,soap:1}},
   {id:'phph',name:'Phenolphthalein',f:'indicator',shelf:'drops',liq:'#efe6ee',give:{EtOH:.02,phph:1}},
   {id:'litmus',name:'Litmus',f:'indicator',shelf:'drops',liq:'#6a4a9c',give:{H2O:.05,litmus:1}},
@@ -108,7 +118,6 @@ export const ROWS = [
   {id:'k-water',needs:{KM:1},w:{H2O:.3},makes:{K:1,OH:1,H2:.5},rate:.5,heat:50,fuse:1.1,bang:1.35,move:'dart',flame:'#b98cff',t:'Potassium meets water',eq:'2K + 2H₂O → 2KOH + H₂',why:'Potassium holds its outer electron more loosely than sodium, so it lights at once, with a lilac flame.',danger:LAB,book:'k-water'},
   {id:'li-water',needs:{LiM:1},w:{H2O:.3},makes:{Li:1,OH:1,H2:.5},rate:.16,heat:14,move:'float',t:'Lithium meets water',eq:'2Li + 2H₂O → 2LiOH + H₂',why:'Same family as sodium, calmer: it floats and fizzes but does not catch fire.',book:'li-water'},
   {id:'alkali-conc',any:['NaM','KM','LiM'],w:{H2SO4c:.3},needs:{},makes:{},fuse:.35,bang:1.4,t:'Metal in strong acid',why:'The most reactive metals and the strongest acid on the shelf react all at once.',danger:LAB},
-  {id:'mn-conc',needs:{},w:{KMnO4s:.1,H2SO4c:.3},makes:{},fuse:1.2,bang:1.2,t:'Permanganate and strong acid',why:'Together they make something so unstable that it blows itself apart.',danger:'This one has hurt people. Never let these two meet.',book:'mn-acid'},
   {id:'na-etoh',needs:{NaM:1},w:{EtOH:.3},makes:{Na:1,H2:.5},rate:.09,move:'sink',t:'Sodium in ethanol',why:'Ethanol gives up hydrogen far more slowly than water, so sodium only fizzes.'},
   {id:'k-etoh',needs:{KM:1},w:{EtOH:.3},makes:{K:1,H2:.5},rate:.2,move:'sink',t:'Potassium in ethanol',why:'It fizzes faster than sodium does, but ethanol is still much gentler than water.'},
   {id:'li-etoh',needs:{LiM:1},w:{EtOH:.3},makes:{Li:1,H2:.5},rate:.04,move:'sink',t:'Lithium in ethanol',why:'A slow stream of hydrogen bubbles.'},
@@ -148,7 +157,7 @@ export const ROWS = [
   {id:'ester',needs:{EtOH:1,HAcL:1},w:{H2SO4c:.1},minT:46,makes:{Ester:1.8,fruit:1.4},rate:.05,t:'A smell of pear drops',eq:'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',why:'An acid and an alcohol join into an ester. Esters are why fruit smells of fruit. The strong acid only helps.',danger:'Warm it in a hot bath. Over a flame the ethanol vapour catches fire.',stink:'pear drops: an ester',nice:1,book:'ester'},
   {id:'ester-cold',needs:{},w:{EtOH:.2,HAcL:.2,H2SO4c:.1},maxT:45,makes:{},delay:2.5,t:'Nearly there',why:'All three are in. It needs gentle warmth: use the hot bath, not the burner.',dull:1},
   {id:'hacl-h2o',needs:{HAcL:1},w:{H2O:.3},makes:{HAc:1.6,H2O:.5},q:1},
-  {id:'iodoform',needs:{I2:1,OH:1.2},w:{EtOH:.3},minT:40,makes:{CHI3:.5,I:1},rate:.2,t:'Yellow crystals that smell of hospitals',why:'Iodine, alkali and ethanol make iodoform. Surgeons once dusted wounds with it.',stink:'old hospital: iodoform',nice:1},
+  {id:'iodoform',needs:{IO:1},w:{EtOH:.2,OH:.02},minT:40,makes:{CHI3:1.2},rate:.06,t:'Yellow crystals that smell of hospitals',eq:'C₂H₅OH + 4I₂ + 6NaOH → CHI₃ + HCOONa + 5NaI + 5H₂O',why:'Iodine, alkali and ethanol make iodoform. Surgeons once dusted wounds with it.',stink:'old hospital: iodoform',nice:1,book:'iodoform'},
   {id:'blue-over',needs:{CuSO4A:1},dry:1,minT:660,makes:{CuOs:1,SO2:.5},rate:.1,t:'Overheated',why:'The white powder has broken down into black copper oxide. Stop heating as soon as the blue has gone.',ruin:1},
 
   // --- neutralising (quiet)
@@ -279,10 +288,6 @@ export const ROWS = [
   {id:'ag-cl',needs:{Ag:1,Cl:1},makes:{AgCl:1},t:'White curds',eq:'Ag⁺ + Cl⁻ → AgCl',why:'Silver chloride does not dissolve. This finds salt in water, even in tap water.',book:'curds'},
   {id:'ag-scn',needs:{Ag:1,SCN:1},makes:{AgSCN:1},t:'White solid',why:'Silver thiocyanate does not dissolve.'},
   {id:'ag-h2s',needs:{Ag:2,H2Saq:1},makes:{Ag2S:1,H:2},t:'Black at once',why:'Silver sulphide. The same thing tarnishes silver spoons.',book:'black-sulphide'},
-  {id:'agcl-nh3',needs:{AgCl:1,NH3:2},makes:{AgNH3:1,Cl:1},rate:.4,t:'The curds dissolve',why:'Ammonia wraps round the silver and takes it back into the water.'},
-  {id:'ag2o-nh3',needs:{Ag2O:1,NH3:4},makes:{AgNH3:2,OH:2},rate:.4,t:'The brown clears',why:'Ammonia wraps round the silver and takes it back into the water.'},
-  {id:'ag-nh3',needs:{Ag:2,NH3:2},makes:{Ag2O:1,NH4:2},t:'Brown solid',why:'Silver oxide falls out. More ammonia clears it.'},
-  {id:'agnh3-h',needs:{AgNH3:1,H:2},makes:{Ag:1,NH4:2},q:1},
   {id:'ag-oh',needs:{Ag:2,OH:2},makes:{Ag2O:1},t:'Brown solid',eq:'2Ag⁺ + 2OH⁻ → Ag₂O + H₂O',why:'Silver hydroxide falls apart at once and leaves brown silver oxide.'},
   {id:'ag2o-h',needs:{Ag2O:1,H:2},makes:{Ag:2},rate:.5,q:1},
   {id:'ag-co3',needs:{Ag:2,CO3:1},makes:{Ag2CO3:1},t:'Pale yellow solid',why:'Silver carbonate does not dissolve.'},
@@ -331,13 +336,6 @@ export const ROWS = [
   {id:'mn-h2s',needs:{MnO4:2,H2Saq:5,H:6},makes:{Mn:2,Sp:5},q:1},
   {id:'mn-i-h',needs:{MnO4:1,I:5,H:8},makes:{Mn:1,I2:2.5},t:'Purple turns brown',why:'Permanganate takes electrons from iodide and sets brown iodine free.'},
   {id:'mn-i',needs:{MnO4:2,I:6},makes:{MnO2:2,I2:3,OH:8},rate:.3,t:'Purple turns brown',why:'Permanganate takes electrons from iodide and sets brown iodine free.'},
-  {id:'chameleon',needs:{MnO4:1,OH:1},w:{sugarAq:.1},min:{OH:.3},makes:{MnO42:1},rate:.06,t:'The chameleon',why:'In alkali, sugar feeds electrons to the manganese a few at a time: purple, blue, green, then yellow-brown.',book:'chameleon'},
-  {id:'chameleon-2',needs:{MnO42:1},w:{sugarAq:.1},un:{MnO4:.03},makes:{MnO2:.25},delay:3.5,rate:.05,t:'Green to yellow-brown',why:'The last electrons go in and brown manganese dioxide forms.'},
-  {id:'mn-sugar',needs:{MnO4:1},w:{sugarAq:.1},un:{OH:.3},makes:{MnO2:1},rate:.012,t:'Purple browns slowly',why:'Sugar slowly hands electrons to the permanganate. Alkali makes it far quicker.'},
-  {id:'mn-etoh',needs:{MnO4:1},w:{EtOH:.3},makes:{MnO2:1},rate:.02,t:'Purple browns slowly',why:'Ethanol hands electrons to the permanganate and brown manganese dioxide forms.'},
-  {id:'mn-glyc',needs:{MnO4:1},w:{Glyc:.2},makes:{MnO2:1},rate:.05,t:'Purple browns',why:'In water the glycerol reacts slowly. Dry is another story.'},
-  {id:'glyc-fire',needs:{KMnO4s:.35},w:{Glyc:.4},max:{H2O:.3},makes:{smoke:.4,MnO2s:.3},delay:3,rate:.5,heat:600,burn:'Glyc',t:'Fire with no match',why:'Permanganate forces oxygen onto the glycerol. It warms itself until it bursts into lilac flame.',danger:LAB,book:'no-match'},
-  {id:'mn-fuel',needs:{KMnO4s:.3},anyw:['S','sugar','MgM','FeM','C','ZnM'],dry:1,minT:180,makes:{MnO2s:.3,smoke:.6},bang:.6,t:'It flares up',why:'Hot permanganate gives off oxygen, and the fuel is packed right beside it.',danger:LAB},
   {id:'mn-heat',needs:{KMnO4s:1},dry:1,minT:200,makes:{O2:1.6,MnO2s:.6},rate:.08,t:'Crackling oxygen',eq:'2KMnO₄ → K₂MnO₄ + MnO₂ + O₂',why:'Hot permanganate breaks up, crackles and gives off oxygen. Try a splint.',book:'o2-made'},
   {id:'i2-starch',needs:{I2:1},w:{starch:.1},maxT:72,makes:{I2st:1},t:'Blue-black',why:'Iodine slips inside the coils of the starch. This is how you find starch in a potato.',book:'starch'},
   {id:'i2st-hot',needs:{I2st:1},minT:80,makes:{I2:1},rate:.3,t:'The blue fades when hot',why:'Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back.'},
@@ -353,6 +351,18 @@ export const ROWS = [
   {id:'el-salt',power:1,needs:{Cl:2},min:{Cl:.35},w:{H2O:.4},makes:{Cl2:1,H2:1,OH:2},rate:.05,t:'Salt water comes apart',eq:'2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂',why:'Chlorine leaves at one rod, hydrogen at the other, and caustic soda stays in the water.',danger:'Chlorine is a poison gas and the liquid is caustic. Tiny amounts, windows open.',stink:'swimming pool: chlorine',book:'electro'},
   {id:'el-water',power:1,needs:{H2O:1},w:{H2O:.4},ions:1,makes:{H2:1,O2:.5},rate:.05,t:'Water comes apart',eq:'2H₂O → 2H₂ + O₂',why:'With ions in it, water carries current. Hydrogen leaves at one rod and oxygen at the other.'},
   {id:'el-none',power:1,needs:{},w:{H2O:.4},noions:1,makes:{},delay:.5,t:'Hardly any current',why:'Pure water has almost no charged particles to carry it. Add salt. Sweaty skin carries current for the same reason.'},
+
+  // --- food and living things
+  {id:'benedict',needs:{Bened:1,glucose:.5},minT:58,makes:{Cu2O:.6},rate:.05,t:'Blue, green, yellow, brick red',why:'Glucose hands electrons to the copper and a brick-red copper oxide forms. Labs used this to find sugar in urine.',danger:'Copper salts are harmful. Hot bath, never a flame.',book:'benedict'},
+  {id:'benedict-sugar',needs:{},w:{Bened:.05,sugarAq:.1},un:{glucose:.02},minT:62,makes:{},delay:2,t:'Still blue',why:'Table sugar does not give this test. Its reactive end is locked up. Try glucose.',dull:1},
+  {id:'benedict-cold',needs:{},w:{Bened:.05,glucose:.1},maxT:50,makes:{},delay:2,t:'Nearly there',why:'It needs warmth. Use the hot bath.',dull:1},
+  {id:'bened-h',needs:{Bened:1,H:2},makes:{Cu:1},q:1},
+  {id:'biuret-h',needs:{Biuret:1,H:2},makes:{Cu:1},q:1},
+  {id:'biuret',needs:{Biuret:1,protein:.5},makes:{BiuP:1},rate:.4,t:'Blue turns violet',why:'Copper holds on to the links that join a protein together. Violet means protein.',danger:'The reagent holds caustic soda.',book:'biuret'},
+  {id:'ferment',needs:{sugarAq:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',eq:'C₁₂H₂₂O₁₁ + H₂O → 4C₂H₅OH + 4CO₂',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
+  {id:'ferment-g',needs:{glucose:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
+  {id:'slime',needs:{PVA:1,borax:.3},makes:{Slime:1.4},rate:.4,t:'Slime',why:'Borate ties the long chains of the glue into a net that holds water.',danger:'Borax is harmful if swallowed. A teacher handles it.',book:'slime'},
+  {id:'potato',needs:{H2O2:1},w:{Potato:.1},makes:{O2:1},rate:.16,move:'froth',t:'The potato foams',eq:'2H₂O₂ → 2H₂O + O₂',why:'An enzyme in the potato, catalase, breaks peroxide into water and oxygen. Your blood has it too.',book:'catalase'},
 
   // --- plaster
   {id:'plaster-set',needs:{Plaster:1},w:{H2O:.2},makes:{Gypsum:1},rate:.14,delay:1.5,heat:14,t:'It sets hard',eq:'2CaSO₄·H₂O + 3H₂O → 2CaSO₄·2H₂O',why:'Water goes back into the crystals and they lock together. It warms up as it sets.',danger:'Never put your hand in setting plaster. It gets hot enough to burn.',book:'plaster'},
@@ -386,7 +396,6 @@ export const ROWS = [
   {id:'etoh-lit',act:'lit',needs:{},w:{EtOH:.05},frac:{EtOH:.5},makes:{},burn:'EtOH',t:'Blue flame',eq:'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O',why:'Ethanol burns clean, so the flame is blue and hard to see.',danger:'You can miss a flame like this in daylight. Never pour ethanol near one.',book:'blue-flame'},
   {id:'etoh-hot',needs:{},w:{EtOH:.05},minT:70,burner:1,frac:{EtOH:.22},makes:{},burn:'EtOH',whoosh:1,delay:.8,t:'Whoosh',why:'Hot ethanol gives off vapour. The vapour found the burner.',danger:'This is why a lab warms ethanol in a water bath, never over a flame.',book:'whoosh'},
   {id:'etoh-burn',fire:'EtOH',needs:{EtOH:1},frac:{EtOH:.15},makes:{},rate:.16,heat:12,q:1},
-  {id:'glyc-burn',fire:'Glyc',needs:{Glyc:1},makes:{smoke:.4},rate:.22,heat:40,q:1},
   {id:'lime-nh4',needs:{CaOH2:1,NH4Cls:2},dry:1,minT:60,makes:{Ca:1,Cl:2,NH3g:2},rate:.12,t:'Sharp and stinging',eq:'2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O',why:'Lime takes the acid part away from ammonium, so ammonia gas escapes.',danger:'It burns the eyes and throat. Fume cupboard only.',stink:'sharp and stinging: ammonia',book:'ammonia'},
   {id:'nh4cl',needs:{NH4Cls:1},dry:1,minT:220,makes:{white:1},rate:.16,t:'A solid turns to smoke',eq:'NH₄Cl ⇌ NH₃ + HCl',why:'Heat splits it into two gases. Higher up, where it is cool, they join again as white dust.',danger:'The fumes sting. Fume cupboard only.',book:'smoke'},
   {id:'x-nh4cl',needs:{NH4:1,Cl:1},max:{H2O:.12},makes:{NH4Cls:1},rate:.5,q:1},
@@ -402,9 +411,9 @@ export const ROWS = [
   {id:'d-salt',needs:{NaCls:1},w:{H2O:.3},cap:{Na:[1.1,1.3]},makes:{Na:1,Cl:1},rate:.7,t:'Salt dissolves',why:'Water pulls the salt apart into sodium and chloride. Nothing new is made.',dull:1},
   {id:'d-bicarb',needs:{NaHCO3s:1},w:{H2O:.3},un:{NH4:.2},cap:{HCO3:[.8,1.2]},makes:{Na:1,HCO3:1},rate:1.2,t:'Baking soda dissolves',why:'It is now sodium and hydrogencarbonate in water. Give it an acid.',dull:1},
   {id:'d-soda',needs:{Na2CO3s:1},w:{H2O:.3},cap:{CO3:[.33,1.6]},makes:{Na:2,CO3:1},rate:.7,t:'Washing soda dissolves',why:'It makes the water alkaline. Try an indicator.',dull:1},
-  {id:'d-nh4cl',needs:{NH4Cls:1},w:{H2O:.3},makes:{NH4:1,Cl:1},rate:.6,heat:-15,t:'It gets cold',why:'Pulling this salt apart takes in heat from the water. Instant cold packs work the same way.',book:'cold'},
+  {id:'d-nh4cl',needs:{NH4Cls:1},w:{H2O:.3},makes:{NH4:1,Cl:1},rate:.6,q:1},
   {id:'d-sodax',needs:{Na2CO3X:1},w:{H2O:.3},minT:40,makes:{Na:2,CO3:1},rate:.2,q:1},
-  {id:'d-kcl',needs:{KCls:1},w:{H2O:.3},makes:{K:1,Cl:1},rate:.6,q:1},
+  {id:'d-kcl',needs:{KCls:1},w:{H2O:.3},makes:{K:1,Cl:1},rate:.6,heat:-15,t:'It gets cold',eq:'KCl(s) → K⁺ + Cl⁻',why:'Pulling this salt apart takes in heat from the water, so the glass turns cold.',book:'cold'},
   {id:'d-sugar',needs:{sugar:1},w:{H2O:.3},makes:{sugarAq:1},rate:.7,t:'Sugar dissolves',why:'The molecules spread out in the water, but they are still sugar.',dull:1},
   {id:'d-kmno4',needs:{KMnO4s:1},w:{H2O:.3},makes:{K:1,MnO4:1},rate:.14,t:'Purple threads',why:'A few grains colour a whole beaker. Give it peroxide and acid, or sugar and alkali.',dull:1},
   {id:'d-lime',needs:{CaOH2:1},w:{H2O:.3},cap:{Ca:[.07,.05]},makes:{Ca:1,OH:2},rate:.05,t:'Limewater',why:'Only a little slaked lime dissolves. That clear liquid is limewater. Blow into it.',dull:1},
@@ -441,12 +450,10 @@ export const BOOK = [
     ['k-water','Potassium meets water','Its bigger cousin is worse',['potassium','water']],
     ['li-water','Lithium meets water','The calm one of the family',['lithium','water']],
     ['pop','Squeaky pop','Metal in acid, then a flame at the mouth',['zinc','hcl','splint']],
-    ['no-match','Fire with no match','A purple powder and a sticky liquid, dry',['kmno4','glycerol']],
     ['mg','Blinding white','A shiny ribbon and a flame',['magnesium','splint']],
     ['whoosh','Whoosh','Never heat this over a naked flame',['ethanol','burner']],
     ['blue-flame','The flame you can miss','Light a clear liquid that is not water',['ethanol','splint']],
     ['zn-s','Zinc and sulphur flash','A grey metal and a yellow powder, very hot',['zinc','sulphur','burner']],
-    ['mn-acid','Never let these meet','The purple powder and the strongest acid',['kmno4','h2so4']],
     ['spit','The spit','Pour them in the wrong order',['h2so4','water']]]},
   {g:'Stinks',e:[
     ['h2s','Rotten eggs','A black lump and any acid',['fes','hcl']],
@@ -465,12 +472,14 @@ export const BOOK = [
     ['iron-yellow','Green iron goes yellow','Pale green iron, acid, peroxide',['feso4','hcl','peroxide']],
     ['bleached','The colour is wiped out','A dye and a green gas',['water','litmus','chlorine']],
     ['orange-green','Orange turns green','How the first breath testers worked',['dichromate','hcl','ethanol','burner']],
+    ['benedict','Is there sugar?','A blue reagent, a sugar, a hot bath',['benedict','glucose','bath']],
+    ['biuret','Is there protein?','A pale blue reagent and an egg',['biuret','egg']],
+    ['iodoform','The hospital smell','Free the iodine, then alkali and alcohol',['ki','hcl','peroxide','naoh','ethanol','bath']],
     ['blood','Blood red','Yellow iron and a clear liquid',['fecl3','kscn']],
     ['royal-blue','Royal blue','Keep adding ammonia to blue',['cuso4','ammonia']],
-    ['chameleon','The chameleon','Purple, sugar and alkali',['kmno4','water','sugar','naoh']],
     ['starch','Blue-black','Free the iodine, then find the starch',['ki','peroxide','hcl','starch']],
     ['yellow','Sudden yellow','Two clear liquids',['pbno3','ki']],
-    ['purple-gone','Purple vanishes','Purple, acid and peroxide',['kmno4','hcl','peroxide']],
+    ['purple-gone','Purple vanishes','Purple, acid and pale green iron',['kmno4','water','hcl','feso4']],
     ['cu-iodide','Blue turns muddy','Blue copper meets an iodide',['cuso4','ki']],
     ['endpoint','The exact drop','Titrate: stop when the pink just goes',['naoh','phph','burette']]]},
   {g:'Fizz and foam',e:[
@@ -481,6 +490,8 @@ export const BOOK = [
     ['marble','Marble fizzes','Acid rain on a statue',['marble','hcl']],
     ['metal-acid','Metal in acid','Any bright metal',['magnesium','hcl']],
     ['catalyst','Helper that is never used up','Make peroxide fall apart',['peroxide','ki']],
+    ['ferment','Yeast wakes up','Something alive, something sweet',['yeast','sugar','water']],
+    ['catalase','The potato foams','A vegetable and a weak bleach',['potato','peroxide']],
     ['co2-out','The flame goes out','A flame above fizzing marble',['marble','hcl','splint']],
     ['relight','The splint bursts to life','A flame above fizzing peroxide',['peroxide','ki','splint']],
     ['o2-made','Crackling oxygen','Heat the purple powder dry',['kmno4','burner']]]},
@@ -494,6 +505,7 @@ export const BOOK = [
     ['curds','White curds','Salt meets silver',['salt','water','agno3']],
     ['silver-tree','The silver tree','Leave copper in silver nitrate',['copper','agno3']],
     ['plating','Copper from nowhere','Put iron in the blue',['iron','cuso4']],
+    ['slime','Slime','Glue and a borate',['pva','borax']],
     ['plaster','Plaster sets','A white powder and water, then wait',['plaster','water']],
     ['bleaching','Bleaching powder','Slaked lime soaks up a green gas',['quicklime','water','chlorine']],
     ['black-sulphide','Black at once','Pipe the rotten-egg gas into blue',['fes','hcl','cuso4','tube']]]},
@@ -503,7 +515,7 @@ export const BOOK = [
     ['golden','Golden rain','Heat the sudden yellow until it clears, then cool',['pbno3','ki','burner']],
     ['blue-crystals','Blue crystals','Boil some water off the blue, then cool',['cuso4','burner']],
     ['white-blue','White and blue','Bake blue crystals, then add a drop of water',['cuso4','burner']],
-    ['cold','It gets cold','A white powder that chills water',['nh4cl','water']],
+    ['cold','It gets cold','A white salt that chills water',['kcl','water']],
     ['salt-pan','The salt pan','Boil salt water dry',['salt','water','burner']],
     ['violet','Violet vapour','Free the iodine, then warm it',['ki','peroxide','hcl','burner']],
     ['distil','Clean water from ink','Boil it, and catch the steam',['cuso4','still']]]},
@@ -530,7 +542,7 @@ export const BOOK = [
 export const BOOK_IDS = BOOK.flatMap(g=>g.e.map(e=>e[0]));
 
 // What the DO NOT MIX card dares you to do, in order. Every one ends in something worth seeing.
-export const DARES = ['salt-made','k-water','pink','h2s','paste','blood','no-match','snake','golden','mg','chameleon','royal-blue','volcano','starch','pop','crystals','plating','zn-s','silver-tree','milky','cabbage','solvay'];
+export const DARES = ['k-water','pink','h2s','paste','blood','snake','volcano','royal-blue','salt-made','mg','golden','pop','silver-tree','ester','shake','starch','crystals','cabbage','bleached','milky','plating','slime','solvay'];
 
 export const TOOLS = [
   {id:'burner',name:'Burner'},{id:'bath',name:'Hot bath'},{id:'splint',name:'Flame'},{id:'shake',name:'Shake'},{id:'loop',name:'Flame test'},{id:'ice',name:'Ice bath'},{id:'burette',name:'Burette'},
@@ -539,10 +551,27 @@ export const TOOLS = [
 
 export const MYSTERY = ['water','hcl','naoh','ammonia','vinegar','limewater','peroxide','ki','licl','kcl','cacl2','pbno3'];
 
-// How hard each page is to reach cleanly. 1 is two things in a glass, 4 is a chain with care all the way.
-export const RANKS = [null,{name:'Curious',line:'Two things, one glass.'},{name:'Nerdy',line:'You planned that.'},{name:'Super nerdy',line:'Several steps, no slips.'},{name:'Bookworm',line:'Do you ever go outside?'}];
-const HARD = {golden:3,crystals:3,snow:3,endpoint:3,solvay:4,'soda-crystals':3,'black-sulphide':4,'white-smoke':4,ester:4,starch:3,chameleon:3,bleaching:3,'blue-crystals':2,'salt-made':2,'both-ways':3,'orange-green':3,distil:2,quicklime:2,'white-blue':2,'silver-tree':1,'hard-water':2,electro:2,pop:2,'purple-gone':3,violet:3};
-export const PAGE = Object.fromEntries(BOOK.flatMap(g=>g.e.map(([id,name,hint,mix])=>[id,{id,name,hint,mix,group:g.g,rank:HARD[id]||(mix.length<=2?1:mix.length===3?2:3)}])));
+// Rank rule (content file 2): steps from the shelf, plus one for each ingredient past two, plus one for heat, plus one for
+// precision. Making an ingredient yourself adds its steps. The names live here and nowhere else.
+export const RANKS = [
+  {name:'Curious',from:1,line:'Two things, one glass.'},{name:'Nerd',from:3,line:'You planned that.'},{name:'Super nerd',from:4,line:'Several steps and no slips.'},
+  {name:'Bookworm',from:5,line:'Do you ever go outside?'},{name:'Walking encyclopaedia',from:6,line:'Please teach the class.'}];
+export const rankOf = score => RANKS.reduce((a,r,i)=>score>=r.from?i:a,0);
+const STEPS={golden:2,crystals:2,snow:2,'soda-crystals':2,'blue-crystals':2,'blue-black':2,starch:2,violet:2,iodoform:2,solvay:2,'black-sulphide':2,'white-smoke':2,bleaching:2,'white-blue':2,'hard-water':2,'both-ways':2,relight:2,'co2-out':2,pop:2};
+const PRECISE=new Set(['endpoint','golden','crystals','ester','both-ways','royal-blue','snow']), HEAT=new Set(['burner','bath','still']), TOOL=new Set(TOOLS.map(x=>x.id));
+// Other things on the shelf that reach the same page by the same chemistry.
+const ALT={volcano:['hcl','soda'],litmus:['hcl','vinegar','ammonia','naoh','limewater'],rainbow:['vinegar','ammonia'],cabbage:['hcl','ammonia'],pink:['ammonia','limewater','sodium','lithium','potassium'],marble:['vinegar'],'metal-acid':['zinc','iron','vinegar'],pop:['magnesium','iron'],catalyst:['kmno4','fecl3'],relight:['fecl3','potato'],rust:['ammonia','bicarb','soda'],plating:['zinc','magnesium'],'cuco3-acid':['vinegar'],h2s:['vinegar','h2so4'],'purple-gone':['peroxide'],'black-sulphide':['pbno3','agno3','vinegar'],'co2-out':['vinegar','bicarb','fizzy'],curds:['kcl','cacl2','licl','hcl','nh4cl'],bleached:['univ','cabbage','phph'],chalk:['bicarb'],blood:['iron'],ferment:['glucose'],'orange-green':['feso4','peroxide'],milky:['marble'],'hard-water':['marble'],solvay:['marble','hcl','bicarb'],ammonia:['nh4cl','quicklime','naoh'],electro:['hcl','kcl'],endpoint:['hcl'],'both-ways':['zinc','hcl'],'na-water':['hcl']};
+export const PAGE = Object.fromEntries(BOOK.flatMap(g=>g.e.map(([id,name,hint,mix])=>{ const chem=mix.filter(x=>!TOOL.has(x)), need=chem.filter(x=>x!=='water').length;
+  const score=(STEPS[id]||1)+Math.max(0,chem.length-2)+(mix.some(x=>HEAT.has(x))?1:0)+(PRECISE.has(id)?1:0);
+  return [id,{id,name,hint,mix,group:g.g,score,rank:rankOf(score),need:Math.max(need,1)+(id==='rainbow'||id==='litmus'?1:0),allow:new Set([...chem,...(ALT[id]||[])])}]; })));
+
+// Pairs this bench refuses. has: what is in the glass; the bottle never gets to pour.
+export const REFUSE = [
+  {a:['Ag','AgCl','Ag2O'],b:['ammonia'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
+  {a:['NH3','CuNH3'],b:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
+  {a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','potato'],why:'Permanganate feeds a fire, and that is fuel. Not on this bench.'},
+  {a:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c'],b:['kmno4'],why:'Permanganate feeds a fire, and that is fuel. Not on this bench.'},
+];
 
 // What happens when you push it. why is what the caption says; the engine decides when.
 export const SLIPS = {
@@ -555,6 +584,9 @@ export const SLIPS = {
   broken:{t:'The crystals broke up',why:'Crystals want to be left alone. Shaking snaps them and starts hundreds of tiny ones.'},
   hot:{t:'It spat',why:'The reaction made more heat than the glass could lose. Add it slowly and let it cool between.'},
   acid:{t:'The spit',why:'Water hit strong acid, boiled at once and threw acid out of the glass. Acid goes into water, never the other way round.'},
+  acid2:{t:'It spat and charred',why:'Ethanol went into strong acid. Add the acid slowly to cool ethanol, never the reverse.'},
+  muddy:{t:'Muddy',why:'Two indicators at once, and the colours hide each other. One indicator for each test.'},
+  strong:{t:'Too much indicator',why:'The dye is so strong that you cannot read the change. A drop or two is enough.'},
   crackCold:{t:'The glass cracked',why:'Red-hot glass met something cold. One side shrank faster than the other. Let it cool first.'},
   crackDry:{t:'The glass cracked',why:'There was nothing in it to carry the heat away. Never heat an empty glass.'},
   bang:{t:'Bang',why:''},
@@ -562,27 +594,28 @@ export const SLIPS = {
 
 // Fires. For each way of fighting one: ok 1 puts it out, 0 does nothing, -1 makes it worse.
 export const FIRES = {
-  EtOH:{name:'Ethanol is on fire',col:'#4d86ff',lid:[1,'No air, no fire. Covering is the first thing to try on a small fire in a glass.'],sand:[1,'Sand shuts out the air.'],co2:[1,'Carbon dioxide pushes the air away and leaves nothing behind.'],water:[-1,'The water splashed burning ethanol onto the bench, so now there are two fires. Cover it instead.'],wait:'It ran out of fuel. A small fire in a glass, with nothing near it, can be left to burn out.'},
+  EtOH:{name:'Ethanol is on fire',col:'#4d86ff',lid:[1,'No air, no fire. Covering is the first thing to try on a small fire in a glass.'],sand:[1,'Sand shuts out the air.'],co2:[1,'Carbon dioxide pushes the air away and leaves nothing behind.'],water:[-1,'The water spread the burning ethanol, so now the bench is on fire too. Cover it instead.'],wait:'It ran out of fuel. A small fire in a glass, with nothing near it, can be left to burn out.'},
   Pool:{name:'The bench is on fire',col:'#ffa53d',lid:[1,'A fire blanket: no air, no fire.'],sand:[1,'Sand soaks up the liquid and shuts out the air.'],co2:[1,'Carbon dioxide pushes the air away and leaves nothing behind.'],water:[-1,'Burning liquid rides on the water and spreads. Smother it instead.'],wait:'It ran out of fuel. You were lucky that nothing else was near.'},
-  S:{name:'Sulphur is on fire',col:'#4a6cff',lid:[1,'No air, no fire. It also stops the choking gas.'],sand:[1,'Sand shuts out the air.'],co2:[1,'Carbon dioxide pushes the air away.'],water:[-1,'The sulphur is a liquid far hotter than boiling water. The water flashed to steam and threw it about.'],wait:'It burned away. The gas it made is the bigger problem.'},
-  Mg:{name:'Magnesium is on fire',col:'#ffffff',lid:[0,'It burns so hotly that it carries on for a while on the air inside.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[-1,'Magnesium tears the oxygen out of carbon dioxide and burns on. Dry sand is the only one of these that works.'],water:[-2,'Burning magnesium tears water apart, and the hydrogen explodes. Dry sand, always.'],wait:'It burned away to white ash.'},
-  Na:{name:'Sodium is on fire',col:'#ffb01f',lid:[1,'With no air it dies down. Do not lift the lid.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[-1,'Hot sodium reacts with carbon dioxide too. Dry sand is right for a burning metal.'],water:[-2,'You know what sodium does in water. Dry sand, always.'],wait:'It burned away.'},
-  K:{name:'Potassium is on fire',col:'#c79bff',lid:[1,'With no air it dies down. Do not lift the lid.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[-1,'Hot potassium reacts with carbon dioxide too. Dry sand is right for a burning metal.'],water:[-2,'You know what potassium does in water. Dry sand, always.'],wait:'It burned away.'},
-  Glyc:{name:'The permanganate fire',col:'#d59bff',lid:[0,'Covering does nothing. Permanganate carries its own oxygen.'],sand:[0,'Sand does little. Permanganate carries its own oxygen.'],co2:[0,'Carbon dioxide does nothing. Permanganate carries its own oxygen.'],water:[1,'This is the odd one out: plenty of water cools it and washes the permanganate away.'],wait:'It used up its fuel.'},
+  S:{name:'Sulphur is on fire',col:'#4a6cff',lid:[1,'No air, no fire. The lid also stops the choking gas.'],sand:[1,'It is covered, so the air cannot reach it.'],co2:[0,'It flickers and carries on. Cover it: that stops the flame and the gas together.'],water:[0,'Not this time. Cover it: that stops the flame and the gas together.'],wait:'It burned away. The gas it made is the bigger problem.'},
+  Mg:{name:'Magnesium is on fire',col:'#ffffff',lid:[0,'A lid is no match for a metal this hot. Dry sand.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[-1,'Magnesium keeps burning in carbon dioxide. It tears the oxygen out of it.'],water:[-2,'Burning magnesium tears water apart, and the hydrogen flares up. Dry sand, always.'],wait:'It burned away to white ash.'},
+  Na:{name:'Sodium is on fire',col:'#ffb01f',lid:[0,'A lid or blanket is not for burning metals. Dry sand.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[0,'Not for burning metals. Dry sand.'],water:[-2,'You know what sodium does in water. Dry sand, always.'],wait:'It burned away.'},
+  K:{name:'Potassium is on fire',col:'#c79bff',lid:[0,'A lid or blanket is not for burning metals. Dry sand.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[0,'Not for burning metals. Dry sand.'],water:[-2,'You know what potassium does in water. Dry sand, always.'],wait:'It burned away.'},
 };
 
 // Awards. test gets the save: pages {id:{clean}}, and counts of things done.
 export const AWARDS = [
   {id:'first',name:'Hello, chemistry',line:'Your first clean result.',test:s=>s.clean>=1},
   {id:'bang',name:'Eyebrows optional',line:'Survived three bangs.',test:s=>s.n.bang>=3},
-  {id:'streak',name:'Steady hands',line:'Ten clean results in a row, not a drop spilled.',test:s=>s.streak>=10},
-  {id:'fire',name:'Fire marshal',line:'Put out three fires, each the right way.',test:s=>s.n.fire>=3},
-  {id:'flames',name:'Flame reader',line:'All six flame colours.',test:s=>['f-na','f-li','f-k','f-ca','f-cu','f-iron'].every(p=>s.pages[p]?.clean)},
+  {id:'streak',name:'Quiet bench',line:'Ten clean results in a row, not a drop spilled.',test:s=>s.streak>=10},
+  {id:'fire',name:'Fire marshal',line:'Covered a spirit fire and never touched the water.',test:s=>s.n.covered>=1},
+  {id:'flames',name:'Flame detective',line:'All six flame colours.',test:s=>['f-na','f-li','f-k','f-ca','f-cu','f-iron'].every(p=>s.pages[p]?.clean)},
   {id:'salt',name:'Salt of the earth',line:'Metal and poison gas to salt, salt to baking soda, baking soda to washing soda.',test:s=>['salt-made','solvay','washing-soda'].every(p=>s.pages[p]?.clean)},
   {id:'lime',name:'Full circle',line:'Limestone to quicklime to slaked lime and back to chalk.',test:s=>['quicklime','slaked','milky'].every(p=>s.pages[p]?.clean)},
   {id:'stink',name:'Clear the room',line:'Every bad smell on the shelf.',test:s=>['h2s','so2','ammonia','hcl-gas','smoke'].every(p=>s.pages[p]?.clean)},
-  {id:'crystal',name:'Crystal grower',line:'Four kinds of crystal, all grown by you.',test:s=>['crystals','blue-crystals','golden','soda-crystals'].every(p=>s.pages[p]?.clean)},
-  {id:'drop',name:'The exact drop',line:'Stopped a titration on the very drop.',test:s=>s.pages.endpoint?.clean},
+  {id:'crystal',name:'Crystal keeper',line:'Grew blue crystals and alum crystals, and left them alone.',test:s=>['crystals','blue-crystals'].every(p=>s.pages[p]?.clean)},
+  {id:'chain',name:'Clean chain',line:'Washing soda to chalk, chalk to gas, gas to milky limewater.',test:s=>['chalk','marble','milky'].every(p=>s.pages[p]?.clean)},
+  {id:'drop',name:'Steady hand',line:'Stopped a titration on the very drop.',test:s=>!!s.pages.endpoint?.clean},
   {id:'mystery',name:'Label maker',line:'Named three mystery bottles.',test:s=>s.n.mystery>=3},
-  {id:'worm',name:'Certified bookworm',line:'Every Bookworm page. Please drink some water.',test:s=>Object.values(PAGE).filter(p=>p.rank===4).every(p=>s.pages[p.id]?.clean)},
+  {id:'worm',name:'Certified bookworm',line:'A Bookworm result. Please drink some water.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=5)},
+  {id:'ency',name:'From scratch',line:'Made the ingredients, then made the thing.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=6)},
 ];

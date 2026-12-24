@@ -1,0 +1,535 @@
+# Every reaction row in the game
+Made by tools/table.mjs. NEW = in neither checked content file.
+
+- **na-acid** [NEW] sodium + acid -> sodium + hydrogen (BANG)
+  - "Sodium in acid. Acid hands over hydrogen even faster than water does, so the bang comes sooner." WARNING: A real lab never does this.
+- **na-water** [S02] sodium -> sodium + alkali + hydrogen (with water; BANG)
+  - "Sodium meets water. Sodium rips water apart. The heat sets off the hydrogen it makes." 2Na + 2H₂O → 2NaOH + H₂ WARNING: Behind a screen, with a speck of metal, or not at all.
+- **k-water** [W54] potassium -> potassium + alkali + hydrogen (with water; BANG)
+  - "Potassium meets water. Potassium holds its outer electron more loosely than sodium, so it lights at once, with a lilac flame." 2K + 2H₂O → 2KOH + H₂ WARNING: A real lab never does this.
+- **li-water** [NEW] lithium -> lithium + alkali + hydrogen (with water)
+  - "Lithium meets water. Same family as sodium, calmer: it floats and fizzes but does not catch fire." 2Li + 2H₂O → 2LiOH + H₂
+- **alkali-conc** [NEW] (nothing) -> (nothing) (with concentrated sulphuric acid; with any of sodium, potassium, lithium; BANG)
+  - "Metal in strong acid. The most reactive metals and the strongest acid on the shelf react all at once." WARNING: A real lab never does this.
+- **na-etoh** [O10] sodium -> sodium + hydrogen (with ethanol)
+  - "Sodium in ethanol. Ethanol gives up hydrogen far more slowly than water, so sodium only fizzes."
+- **k-etoh** [NEW] potassium -> potassium + hydrogen (with ethanol)
+  - "Potassium in ethanol. It fizzes faster than sodium does, but ethanol is still much gentler than water."
+- **li-etoh** [NEW] lithium -> lithium + hydrogen (with ethanol)
+  - "Lithium in ethanol. A slow stream of hydrogen bubbles."
+- **na-hot** [NEW] (nothing) -> (nothing) (with sodium; above 120 C; dry)
+  - "Burning sodium. Hot sodium burns in air with the yellow-orange light of a street lamp." WARNING: A real lab never does this.
+- **k-hot** [NEW] (nothing) -> (nothing) (with potassium; above 90 C; dry)
+  - "Burning potassium. Hot potassium burns in air with a lilac flame." WARNING: A real lab never does this.
+- **na-cl2** [S01] sodium + chlorine -> salt + white smoke (above 60 C)
+  - "Metal and poison gas make table salt. Each sodium atom hands one electron to a chlorine atom, and the two cling together as salt." 2Na + Cl₂ → 2NaCl WARNING: Chlorine is a poison gas and burning sodium spits. A teacher does this in a fume cupboard.
+- **k-cl2** [NEW] potassium + chlorine -> potassium chloride + white smoke (above 50 C)
+  - "Potassium burns in chlorine. The same as sodium, only fiercer. The white smoke is potassium chloride." WARNING: A real lab never does this.
+- **na-cl2-lit** [S01] (nothing) -> (nothing) (with sodium + chlorine; flame at the mouth)
+  - "The sodium catches. Now it is warm enough to burn in the chlorine."
+- **fe-cl2** [NEW] iron filings + chlorine -> iron(III) + chloride + brown smoke (above 200 C; dry)
+  - "Iron glows in chlorine. Hot iron burns in chlorine to brown iron(III) chloride." 2Fe + 3Cl₂ → 2FeCl₃ WARNING: Chlorine is a poison gas. Fume cupboard only.
+- **mg-cl2** [NEW] magnesium + chlorine -> magnesium + chloride + white smoke (above 300 C; dry)
+  - "Magnesium burns in chlorine. Hot magnesium gives its electrons to chlorine and leaves white magnesium chloride." WARNING: Chlorine is a poison gas. Fume cupboard only.
+- **cl2-lime** [S09] slaked lime + chlorine -> bleaching powder
+  - "Bleaching powder. Slaked lime soaks up chlorine. The powder it makes whitens cloth and cleans drinking water." 2Cl₂ + 2Ca(OH)₂ → CaCl₂ + Ca(OCl)₂ + 2H₂O WARNING: Chlorine is a poison gas. Fume cupboard only.
+- **cl2-in** [G06] chlorine -> chlorine water (with water)
+  - "Chlorine water. Some chlorine dissolves and makes an acid and a bleach. Try a dye in it." Cl₂ + H₂O ⇌ HCl + HOCl SMELL: swimming pool: chlorine
+- **cl2-dye** [G06] (nothing) -> (nothing) (with chlorine water; with any of litmus, universal indicator, red cabbage juice, phenolphthalein)
+  - "The colour is wiped out. Chlorine water is an acid first and a bleach second: litmus goes red, then white." WARNING: Chlorine is a poison gas. Fume cupboard only.
+- **cl2-i** [W30] chlorine water + iodide -> iodine + chloride
+  - "Iodine is pushed out. Chlorine is more reactive than iodine and takes its electrons." Cl₂ + 2I⁻ → I₂ + 2Cl⁻
+- **cl2-fe2** [NEW] chlorine water + iron(II) -> iron(III) + chloride
+  - "Pale green turns yellow. Chlorine takes an electron from each iron(II)."
+- **cl2-nh3** [NEW] chlorine water + ammonia -> ammonium + chloride + white smoke
+  - "White smoke. Chlorine and ammonia make ammonium chloride smoke, and worse." WARNING: Never let bleach meet ammonia at home. The gas harms your lungs.
+- **cl2-oh** [NEW] chlorine water + alkali -> chloride + bleach
+  - "Household bleach. Alkali soaks up chlorine and holds it as bleach." Cl₂ + 2NaOH → NaCl + NaOCl + H₂O
+- **cl2-perox** [NEW] chlorine water + hydrogen peroxide -> acid + chloride + oxygen [silent]
+- **ocl-h** [NEW] bleach + acid -> chlorine
+  - "The chlorine comes back. Acid lets chlorine out of bleach." WARNING: This is why bleach and acid toilet cleaner must never meet. The gas is poisonous. SMELL: swimming pool: chlorine
+- **ocl-nh3** [NEW] bleach + ammonia -> chloride + ammonia
+  - "A gas you must not make. Bleach and ammonia make chloramine." WARNING: Never let bleach meet ammonia at home. The gas harms your lungs. SMELL: choking: chloramine
+- **bleach-h** [NEW] bleaching powder + acid -> calcium + chlorine
+  - "The chlorine comes back. Acid lets chlorine out of bleaching powder." WARNING: This is why bleach and acid toilet cleaner must never meet. The gas is poisonous. SMELL: swimming pool: chlorine
+- **sugar-acid** [W57] sugar + concentrated sulphuric acid -> carbon + steam + sulphur dioxide
+  - "The black snake. Strong acid pulls the water out of sugar. What is left is carbon, puffed up by steam." C₁₂H₂₂O₁₁ → 12C + 11H₂O WARNING: The fumes sting and the acid burns skin. Teachers do this in a fume cupboard.
+- **salt-acid** [NEW] salt + concentrated sulphuric acid -> sodium + hydrogen chloride
+  - "Steamy, choking fumes. Strong acid drives hydrogen chloride gas out of salt. It smokes in damp air." WARNING: It burns the nose and lungs. Fume cupboard only. SMELL: sharp and choking: hydrogen chloride
+- **blue-dry** [W31] copper sulphate crystals -> dry copper sulphate (with concentrated sulphuric acid)
+  - "Blue crystals go white. The acid takes the water that was locked inside the crystals. Without it the blue is gone."
+- **conc-carb** [NEW] marble + concentrated sulphuric acid -> calcium sulphate + carbon dioxide
+  - "It fizzes, then stops. A skin of calcium sulphate grows over the marble and shuts the acid out."
+- **conc-cuco3** [NEW] copper carbonate + concentrated sulphuric acid -> copper + sulphate + carbon dioxide + water
+  - "Fizz. Acid breaks the carbonate and carbon dioxide comes off."
+- **conc-bicarb** [NEW] baking soda + concentrated sulphuric acid -> sodium + sulphate + carbon dioxide + water
+  - "Furious fizz. Acid breaks the carbonate and carbon dioxide rushes out."
+- **conc-fes** [NEW] iron sulphide + concentrated sulphuric acid -> iron(II) + sulphate + hydrogen sulphide
+  - "Rotten eggs. Acid frees hydrogen sulphide from iron sulphide." WARNING: It is poisonous, and at high levels you stop smelling it. SMELL: rotten eggs: hydrogen sulphide
+- **conc-metal** [NEW] concentrated sulphuric acid -> sulphur dioxide (with (nothing); with any of zinc, iron filings, copper metal, magnesium; above 90 C)
+  - "Hot strong acid and metal. Hot concentrated sulphuric acid gives sulphur dioxide with metals, not hydrogen." WARNING: Choking gas. Fume cupboard only. SMELL: struck matches: sulphur dioxide
+- **dilute** [P01] concentrated sulphuric acid -> water + acid + sulphate (with water)
+  - "Strong acid into water. Mixing gives out a lot of heat. Acid goes into water, never the other way round."
+- **ester** [W65] ethanol + ethanoic acid -> ethyl ethanoate + fruity smell (with concentrated sulphuric acid; above 46 C)
+  - "A smell of pear drops. An acid and an alcohol join into an ester. Esters are why fruit smells of fruit. The strong acid only helps." CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O WARNING: Warm it in a hot bath. Over a flame the ethanol vapour catches fire. SMELL: pear drops: an ester
+- **ester-cold** [W65] (nothing) -> (nothing) (with ethanol + ethanoic acid + concentrated sulphuric acid; below 45 C)
+  - "Nearly there. All three are in. It needs gentle warmth: use the hot bath, not the burner."
+- **hacl-h2o** [NEW] ethanoic acid -> vinegar + water (with water) [silent]
+- **iodoform** [O09] iodate -> iodoform (with ethanol + alkali; above 40 C)
+  - "Yellow crystals that smell of hospitals. Iodine, alkali and ethanol make iodoform. Surgeons once dusted wounds with it." C₂H₅OH + 4I₂ + 6NaOH → CHI₃ + HCOONa + 5NaI + 5H₂O SMELL: old hospital: iodoform
+- **blue-over** [H05] dry copper sulphate -> copper oxide + sulphur dioxide (above 660 C; dry)
+  - "Overheated. The white powder has broken down into black copper oxide. Stop heating as soon as the blue has gone."
+- **n1** [A01] acid + alkali -> (nothing)
+  - "Acid meets alkali. They cancel out and leave salt water, a little warmer than before." H⁺ + OH⁻ → H₂O
+- **n2** [A02] vinegar + alkali -> acetate
+  - "Vinegar meets alkali. They cancel out and leave a salt called sodium acetate."
+- **n3** [NEW] acid + ammonia -> ammonium
+  - "Acid meets ammonia. They cancel out and leave an ammonium salt. The smell goes too."
+- **n4** [NEW] vinegar + ammonia -> ammonium + acetate
+  - "Vinegar meets ammonia. They cancel out and leave an ammonium salt. Both smells go."
+- **n5** [NEW] acid + acetate -> vinegar [silent]
+- **n6** [W18] ammonium + alkali -> ammonia
+  - "Ammonia is set free. A strong alkali pushes ammonia out of its salts." SMELL: sharp and stinging: ammonia
+- **c1** [NEW] hydrogencarbonate + acid -> carbon dioxide
+  - "Fizz. Acid breaks up the carbonate. The bubbles are carbon dioxide." HCO₃⁻ + H⁺ → H₂O + CO₂
+- **c2** [W66] hydrogencarbonate + vinegar -> acetate + carbon dioxide
+  - "Volcano. Vinegar breaks up baking soda and carbon dioxide rushes out. It even gets colder." NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂
+- **c3** [NEW] carbonate + acid -> carbon dioxide
+  - "Fizz. Acid breaks up the carbonate. The bubbles are carbon dioxide."
+- **c4** [O30] carbonate + vinegar -> acetate + carbon dioxide
+  - "Fizz. Acid breaks up the carbonate. The bubbles are carbon dioxide."
+- **c5** [NEW] hydrogencarbonate + alkali -> carbonate [silent]
+- **c6** [NEW] dissolved carbon dioxide + alkali -> carbonate [silent]
+- **c7** [NEW] dissolved carbon dioxide + ammonia -> ammonium + hydrogencarbonate [silent]
+- **c8** [NEW] dissolved carbon dioxide + carbonate -> hydrogencarbonate [silent]
+- **lime-clear** [L05] calcium carbonate + dissolved carbon dioxide -> calcium + hydrogencarbonate
+  - "Milky turns clear again. Extra carbon dioxide turns the chalk into calcium hydrogencarbonate, which dissolves. Hard water is made this way."
+- **fizz-solid** [X02] dissolved carbon dioxide -> carbon dioxide (shaken)
+  - "Shaken fizzy drink. Shaking gives the gas thousands of tiny bubbles to escape into, so it all leaves at once."
+- **fizz-warm** [NEW] dissolved carbon dioxide -> carbon dioxide (above 45 C)
+  - "The gas leaves. Warm water holds less gas than cold water."
+- **fizz-slow** [NEW] dissolved carbon dioxide -> carbon dioxide [silent]
+- **marble-h** [L06] marble + acid -> calcium + carbon dioxide
+  - "Marble fizzes. Acid eats marble and gives off carbon dioxide. Acid rain does this to statues." CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂
+- **marble-a** [O20] marble + vinegar -> calcium + acetate + carbon dioxide
+  - "Marble fizzes slowly. Vinegar is a weak acid, so the same reaction takes its time."
+- **chalk-h** [NEW] calcium carbonate + acid -> calcium + carbon dioxide
+  - "The cloud clears. Acid dissolves the fine chalk."
+- **chalk-a** [NEW] calcium carbonate + vinegar -> calcium + acetate + carbon dioxide
+  - "The cloud clears. Vinegar dissolves the fine chalk."
+- **cuco3-h** [C02] copper carbonate + acid -> copper + carbon dioxide
+  - "Green powder, blue liquid. Acid fizzes the carbonate away and leaves blue copper in the water." CuCO₃ + 2H⁺ → Cu²⁺ + H₂O + CO₂
+- **cuco3-a** [NEW] copper carbonate + vinegar -> copper + acetate + carbon dioxide
+  - "Green powder, blue liquid. Vinegar does it too, only slower."
+- **cuco3p-h** [NEW] copper carbonate + acid -> copper + carbon dioxide
+  - "It fizzes and clears. Acid breaks the carbonate and copper goes back into the water."
+- **cuco3p-a** [NEW] copper carbonate + vinegar -> copper + acetate + carbon dioxide [silent]
+- **pbco3-h** [NEW] lead carbonate + acid -> lead + carbon dioxide [silent]
+- **fes-h** [NEW] iron sulphide + acid -> iron(II) + hydrogen sulphide
+  - "Rotten eggs. Acid frees hydrogen sulphide, the same gas that rotting eggs give off." FeS + 2HCl → FeCl₂ + H₂S WARNING: It is poisonous, and at high levels you stop smelling it. Fume cupboard only. SMELL: rotten eggs: hydrogen sulphide
+- **fes-a** [NEW] iron sulphide + vinegar -> iron(II) + acetate + hydrogen sulphide
+  - "Rotten eggs, slowly. Even vinegar frees some hydrogen sulphide." WARNING: It is poisonous. Fume cupboard only. SMELL: rotten eggs: hydrogen sulphide
+- **mg-h** [M01] magnesium + acid -> magnesium + hydrogen
+  - "Magnesium races. Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen. Try a flame." Mg + 2HCl → MgCl₂ + H₂
+- **zn-h** [M02] zinc + acid -> zinc + hydrogen
+  - "Zinc fizzes. The metal pushes hydrogen out of the acid. Try a flame at the mouth." Zn + 2HCl → ZnCl₂ + H₂
+- **fe-h** [M03] iron filings + acid -> iron(II) + hydrogen
+  - "Iron fizzes slowly. Iron is less eager than zinc, so the bubbles come slowly and the water turns faintly green."
+- **mg-a** [NEW] magnesium + vinegar -> magnesium + acetate + hydrogen
+  - "Magnesium in vinegar. Weak acid, same gas: hydrogen, a little slower."
+- **zn-a** [NEW] zinc + vinegar -> zinc + acetate + hydrogen
+  - "Zinc in vinegar. A few lazy bubbles of hydrogen."
+- **fe-a** [NEW] iron filings + vinegar -> iron(II) + acetate + hydrogen
+  - "Iron in vinegar. Barely a bubble. Leave it for days and the vinegar eats the iron."
+- **mg-cu** [NEW] magnesium + copper -> magnesium + copper metal
+  - "Copper appears. Magnesium pushes copper out of the water. The blue fades as copper leaves."
+- **zn-cu** [M11] zinc + copper -> zinc + copper metal
+  - "Copper appears. Zinc pushes copper out of the water. The blue fades as copper leaves." Zn + CuSO₄ → ZnSO₄ + Cu
+- **fe-cu** [M10] iron filings + copper -> iron(II) + copper metal
+  - "Iron turns to copper colour. Iron goes into the water and copper comes out onto the iron. Blue fades to pale green." Fe + CuSO₄ → FeSO₄ + Cu
+- **mg-pb** [NEW] magnesium + lead -> magnesium + lead metal
+  - "Grey lead appears. Magnesium is more reactive, so lead is pushed out as metal."
+- **zn-pb** [NEW] zinc + lead -> zinc + lead metal
+  - "A lead tree. Zinc is more reactive, so lead grows on it as grey feathers."
+- **mg-fe** [NEW] magnesium + iron(III) -> magnesium + iron(II) [silent]
+- **zn-fe** [NEW] zinc + iron(III) -> zinc + iron(II)
+  - "Yellow fades to pale green. The metal hands electrons to the iron and turns iron(III) into iron(II)."
+- **fe-fe** [NEW] iron filings + iron(III) -> iron(II)
+  - "Yellow fades to pale green. Iron metal turns iron(III) into iron(II), which is pale green."
+- **zn-i2** [NEW] iodine -> iodide (with any of zinc, magnesium, iron filings) [silent]
+- **cu-nh3-a** [W10] copper + ammonia -> copper hydroxide + ammonium
+  - "Pale blue, then watch. A little ammonia makes solid copper hydroxide. Add more."
+- **cu-nh3** [W10] copper hydroxide + ammonia -> copper-ammonia complex + alkali
+  - "Royal blue. Four ammonias wrap round each copper and the pale blue turns deep royal blue." Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺
+- **cunh3-h** [NEW] copper-ammonia complex + acid -> copper + ammonium
+  - "Royal blue fades. Acid steals the ammonia back."
+- **cu-oh** [C03] copper + alkali -> copper hydroxide
+  - "Pale blue jelly. Copper hydroxide does not dissolve, so it falls out as a pale blue solid." Cu²⁺ + 2OH⁻ → Cu(OH)₂
+- **cuoh-hot** [E04] copper hydroxide -> copper oxide (above 78 C)
+  - "Blue turns black. Heat drives water out of copper hydroxide and leaves black copper oxide." Cu(OH)₂ → CuO + H₂O
+- **cuoh-h** [NEW] copper hydroxide + acid -> copper
+  - "It dissolves. Acid turns the solid back into blue copper in water."
+- **cuoh-a** [NEW] copper hydroxide + vinegar -> copper + acetate [silent]
+- **cuo-h** [NEW] copper oxide + acid -> copper (with any of copper oxide)
+  - "Black powder, blue liquid. Acid slowly dissolves copper oxide. Warm it to go faster."
+- **cuos-h** [NEW] copper oxide + acid -> copper
+  - "Black powder, blue liquid. Acid slowly dissolves copper oxide. Warm it to go faster."
+- **cu-co3** [NEW] copper + carbonate -> copper carbonate
+  - "Blue-green cloud. Copper carbonate does not dissolve, so it clouds the water."
+- **cu-hco3** [NEW] copper + hydrogencarbonate -> copper carbonate + carbon dioxide
+  - "Fizz and a blue-green cloud. Copper carbonate falls out and carbon dioxide leaves."
+- **cu-i** [NEW] copper + iodide -> copper(I) iodide + iodine
+  - "Blue turns muddy brown. Copper takes electrons from iodide. That frees brown iodine and leaves a pale solid."
+- **cu-scn** [NEW] copper + thiocyanate -> copper thiocyanate
+  - "A black solid. Copper thiocyanate does not dissolve."
+- **cu-h2s** [NEW] copper + hydrogen sulphide -> copper sulphide + acid
+  - "Black at once. Copper grabs the sulphur and falls out as black copper sulphide." Cu²⁺ + H₂S → CuS + 2H⁺
+- **cu-etoh** [NEW] copper + sulphate -> copper sulphate crystals (with ethanol)
+  - "Blue crystals fall out. Copper sulphate dissolves in water but hardly at all in ethanol."
+- **fe-scn** [C05] iron(III) + thiocyanate -> iron thiocyanate
+  - "Blood red. Iron and thiocyanate make a deep red complex. Films have used it as fake blood." Fe³⁺ + SCN⁻ → [Fe(SCN)]²⁺
+- **fescn-oh** [NEW] iron thiocyanate + alkali -> iron(III) hydroxide + thiocyanate
+  - "The red breaks. Alkali takes the iron away as rust-brown solid."
+- **fescn-nh3** [NEW] iron thiocyanate + ammonia -> iron(III) hydroxide + thiocyanate + ammonium [silent]
+- **fe3-oh** [C04] iron(III) + alkali -> iron(III) hydroxide
+  - "Rust, made in a second. Iron(III) hydroxide does not dissolve. It is close cousin to rust." Fe³⁺ + 3OH⁻ → Fe(OH)₃
+- **fe3-nh3** [NEW] iron(III) + ammonia -> iron(III) hydroxide + ammonium
+  - "Rust, made in a second. Ammonia makes the water alkaline and iron(III) hydroxide falls out."
+- **fe3-hco3** [NEW] iron(III) + hydrogencarbonate -> iron(III) hydroxide + carbon dioxide
+  - "Fizz and rust. Iron(III) is acidic enough to fizz with baking soda, and it falls out rust brown."
+- **fe3-co3** [NEW] iron(III) + carbonate -> iron(III) hydroxide + carbon dioxide [silent]
+- **feoh3-h** [NEW] iron(III) hydroxide + acid -> iron(III)
+  - "The rust dissolves. Acid is how rust removers work."
+- **fe3-i** [NEW] iron(III) + iodide -> iron(II) + iodine
+  - "Iodine is set free. Iron(III) takes an electron from iodide and brown iodine appears."
+- **fe3-h2s** [NEW] iron(III) + hydrogen sulphide -> iron(II) + fine sulphur + acid
+  - "Milky sulphur. Iron(III) turns the gas into fine sulphur."
+- **fe2-perox** [W29] iron(II) + hydrogen peroxide + acid -> iron(III)
+  - "Pale green turns yellow. Peroxide takes an electron from iron(II) and makes iron(III)." 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O
+- **fe2-perox-n** [NEW] iron(II) + hydrogen peroxide -> iron(III) + iron(III) hydroxide
+  - "Pale green turns rusty. Peroxide takes an electron from iron(II). With no acid about, some falls out as brown iron(III) hydroxide."
+- **fe2-oh** [W11] iron(II) + alkali -> iron(II) hydroxide
+  - "Dirty green solid. Iron(II) hydroxide is green. Leave it in air and it goes rusty." Fe²⁺ + 2OH⁻ → Fe(OH)₂
+- **fe2-nh3** [NEW] iron(II) + ammonia -> iron(II) hydroxide + ammonium
+  - "Dirty green solid. Iron(II) hydroxide is green. Leave it in air and it goes rusty."
+- **fe2-co3** [NEW] iron(II) + carbonate -> iron(II) carbonate [silent]
+- **fe2-hco3** [NEW] iron(II) + hydrogencarbonate -> iron(II) carbonate + carbon dioxide [silent]
+- **feoh2-air** [W11] iron(II) hydroxide -> iron(III) hydroxide [silent]
+- **feoh2-h** [NEW] iron(II) hydroxide + acid -> iron(II) [silent]
+- **cr-pb** [NEW] chromate + lead -> chrome yellow
+  - "Chrome yellow. Lead chromate does not dissolve. It once coloured school buses and paintings of sunflowers." WARNING: Lead and chromium are both poisonous. Gloves, and no sink.
+- **cr2-pb** [NEW] dichromate + lead -> chrome yellow + acid
+  - "Chrome yellow. Lead chromate does not dissolve. It once coloured school buses and paintings of sunflowers." WARNING: Lead and chromium are both poisonous. Gloves, and no sink.
+- **cr-ag** [NEW] chromate + silver -> silver chromate
+  - "Brick red solid. Silver chromate does not dissolve."
+- **cr2-ag** [NEW] dichromate + silver -> silver chromate + acid
+  - "Brick red solid. A red silver salt falls out."
+- **cr-oh** [NEW] dichromate + alkali -> chromate
+  - "Orange turns yellow. Alkali splits orange dichromate into yellow chromate. Acid turns it back." Cr₂O₇²⁻ + 2OH⁻ ⇌ 2CrO₄²⁻ + H₂O
+- **cr-h** [NEW] chromate + acid -> dichromate
+  - "Yellow turns orange. Acid joins yellow chromate back into orange dichromate."
+- **cr-fe** [NEW] dichromate + iron(II) + acid -> chromium(III) + iron(III)
+  - "Orange turns green. Iron(II) hands electrons to the chromium, which goes green."
+- **cr-so2** [NEW] dichromate + sulphurous acid -> chromium(III) + sulphate
+  - "Orange turns green. This is a test for sulphur dioxide."
+- **cr-i** [NEW] dichromate + iodide + acid -> chromium(III) + iodine
+  - "Iodine is set free. Dichromate takes electrons from iodide."
+- **cr-perox** [NEW] dichromate + hydrogen peroxide + acid -> chromium(III) + oxygen
+  - "Orange turns green. Peroxide hands electrons to the chromium. A deep blue flashes past on the way."
+- **cr-etoh** [W27] dichromate + acid -> chromium(III) (with ethanol; above 40 C)
+  - "Orange turns green. Alcohol hands electrons to the chromium. The first breath testers worked this way." Cr₂O₇²⁻ → 2Cr³⁺ WARNING: Dichromate is poisonous and can cause cancer. A teacher handles it.
+- **cr3-oh** [NEW] chromium(III) + alkali -> chromium hydroxide
+  - "Grey-green jelly. Chromium hydroxide does not dissolve in water."
+- **cr3-nh3** [NEW] chromium(III) + ammonia -> chromium hydroxide + ammonium
+  - "Grey-green jelly. Chromium hydroxide does not dissolve in water."
+- **croh-ex** [NEW] chromium hydroxide + alkali -> chromite [silent]
+- **croh-h** [NEW] chromium hydroxide + acid -> chromium(III) [silent]
+- **pb-i** [W24] lead + iodide -> lead iodide (below 75 C)
+  - "Sudden yellow. Two clear liquids make bright yellow lead iodide. Heat it until it clears, then let it cool." Pb²⁺ + 2I⁻ → PbI₂ WARNING: Lead is poisonous. Gloves, and no sink.
+- **pbi2-hot** [W24] lead iodide -> lead iodide (with water; above 80 C)
+  - "The yellow vanishes. Lead iodide dissolves in hot water and has no colour there. Now let it cool."
+- **pbi2x-hot** [W24] golden lead iodide -> lead iodide (with water; above 80 C) [silent]
+- **golden** [W24] lead iodide -> golden lead iodide (below 62 C)
+  - "Golden rain. As the water cools it cannot hold the lead iodide, which falls as glittering gold plates." WARNING: Lead is poisonous. Gloves, and no sink.
+- **pb-h2s** [G08] lead + hydrogen sulphide -> lead sulphide + acid
+  - "Black at once. Lead grabs the sulphur. Damp lead paper is the old test for this gas."
+- **pb-so4** [NEW] lead + sulphate -> lead sulphate
+  - "Dense white. Lead sulphate does not dissolve. It is what coats the plates of a flat car battery."
+- **pb-cl** [NEW] lead + chloride -> lead chloride (below 75 C)
+  - "White solid. Lead chloride hardly dissolves in cold water, though it does in hot."
+- **pbcl2-hot** [NEW] lead chloride -> lead + chloride (with water; above 82 C)
+  - "It dissolves when hot. Lead chloride dissolves in hot water and comes back as it cools."
+- **pb-co3** [NEW] lead + carbonate -> lead carbonate
+  - "White solid. Lead carbonate does not dissolve. Painters once used it as white paint."
+- **pb-hco3** [NEW] lead + hydrogencarbonate -> lead carbonate + carbon dioxide
+  - "White solid. Lead carbonate does not dissolve. Painters once used it as white paint."
+- **pb-scn** [NEW] lead + thiocyanate -> lead thiocyanate
+  - "White solid. Lead thiocyanate hardly dissolves."
+- **pboh-ex** [W16] lead hydroxide + alkali -> plumbate
+  - "It dissolves in more alkali. Lead hydroxide reacts with acid and with alkali. Few hydroxides do both."
+- **pb-oh** [W16] lead + alkali -> lead hydroxide
+  - "White solid. Lead hydroxide falls out. More alkali dissolves it again."
+- **pb-nh3** [NEW] lead + ammonia -> lead hydroxide + ammonium
+  - "White solid. Lead hydroxide falls out."
+- **pboh-h** [NEW] lead hydroxide + acid -> lead [silent]
+- **pboh4-h** [NEW] plumbate + acid -> lead hydroxide [silent]
+- **ag-i** [W21] silver + iodide -> silver iodide
+  - "Pale yellow solid. Silver iodide. Silver salts turn dark in light, which is how film photographs began." Ag⁺ + I⁻ → AgI
+- **ag-cl** [S10 W19] silver + chloride -> silver chloride
+  - "White curds. Silver chloride does not dissolve. This finds salt in water, even in tap water." Ag⁺ + Cl⁻ → AgCl
+- **ag-scn** [NEW] silver + thiocyanate -> silver thiocyanate
+  - "White solid. Silver thiocyanate does not dissolve."
+- **ag-h2s** [NEW] silver + hydrogen sulphide -> silver sulphide + acid
+  - "Black at once. Silver sulphide. The same thing tarnishes silver spoons."
+- **ag-oh** [NEW] silver + alkali -> silver oxide
+  - "Brown solid. Silver hydroxide falls apart at once and leaves brown silver oxide." 2Ag⁺ + 2OH⁻ → Ag₂O + H₂O
+- **ag2o-h** [NEW] silver oxide + acid -> silver [silent]
+- **ag-co3** [NEW] silver + carbonate -> silver carbonate
+  - "Pale yellow solid. Silver carbonate does not dissolve."
+- **ag-hco3** [NEW] silver + hydrogencarbonate -> silver carbonate + carbon dioxide
+  - "Pale yellow solid. Silver carbonate does not dissolve."
+- **ag2co3-h** [NEW] silver carbonate + acid -> silver + carbon dioxide [silent]
+- **cu-ag** [M12] copper metal + silver -> copper + silver crystals
+  - "A silver tree. Copper goes into the water, which turns blue. Silver comes out as needles that grow like frost." Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag
+- **zn-ag** [NEW] zinc + silver -> zinc + silver crystals
+  - "Silver appears. Zinc is far more reactive than silver, so it pushes silver out as metal."
+- **mg-ag** [NEW] magnesium + silver -> magnesium + silver crystals
+  - "Silver appears. Magnesium is far more reactive than silver, so it pushes silver out as metal."
+- **fe-ag** [NEW] iron filings + silver -> iron(II) + silver crystals
+  - "Silver appears. Iron is more reactive than silver, so it pushes silver out as metal."
+- **aloh-ex** [W13] aluminium hydroxide + alkali -> aluminate
+  - "The jelly dissolves again. Aluminium hydroxide reacts with acid and with alkali. Few hydroxides do both."
+- **al-oh** [W13] aluminium + alkali -> aluminium hydroxide
+  - "White jelly. Aluminium hydroxide forms. Waterworks use it to drag dirt out of water." Al³⁺ + 3OH⁻ → Al(OH)₃
+- **al-nh3** [NEW] aluminium + ammonia -> aluminium hydroxide + ammonium
+  - "White jelly. Aluminium hydroxide forms. Waterworks use it to drag dirt out of water."
+- **al-hco3** [NEW] aluminium + hydrogencarbonate -> aluminium hydroxide + carbon dioxide
+  - "Fizz and white jelly. Alum is acidic in water, so it fizzes with baking soda. Old fire extinguishers used this foam."
+- **al-co3** [NEW] aluminium + carbonate -> aluminium hydroxide + carbon dioxide [silent]
+- **aloh-h** [NEW] aluminium hydroxide + acid -> aluminium [silent]
+- **aloh4-h** [NEW] aluminate + acid -> aluminium hydroxide [silent]
+- **znoh-ex** [W14] zinc hydroxide + alkali -> zincate
+  - "The solid dissolves again. Zinc hydroxide reacts with acid and with alkali. Few hydroxides do both."
+- **znoh-nh3** [NEW] zinc hydroxide + ammonia -> zincate [silent]
+- **zn-oh** [W14] zinc + alkali -> zinc hydroxide
+  - "White solid. Zinc hydroxide falls out. More alkali dissolves it again."
+- **zn-nh3** [NEW] zinc + ammonia -> zinc hydroxide + ammonium
+  - "White solid. Zinc hydroxide falls out."
+- **zn-co3** [NEW] zinc + carbonate -> zinc carbonate
+  - "White solid. Zinc carbonate does not dissolve."
+- **zn-hco3** [NEW] zinc + hydrogencarbonate -> zinc carbonate + carbon dioxide [silent]
+- **znoh-h** [NEW] zinc hydroxide + acid -> zinc [silent]
+- **znoh4-h** [NEW] zincate + acid -> zinc hydroxide [silent]
+- **znco3-h** [NEW] zinc carbonate + acid -> zinc + carbon dioxide [silent]
+- **mg-oh** [W15] magnesium + alkali -> magnesium hydroxide
+  - "White solid. Magnesium hydroxide: in water it is sold as milk of magnesia."
+- **mg-co3** [NEW] magnesium + carbonate -> magnesium carbonate
+  - "White solid. Magnesium carbonate does not dissolve. Climbers use it as chalk."
+- **mgoh-h** [NEW] magnesium hydroxide + acid -> magnesium [silent]
+- **mgco3-h** [NEW] magnesium carbonate + acid -> magnesium + carbon dioxide [silent]
+- **ca-soda** [S14] calcium + carbonate -> calcium carbonate
+  - "Chalk, from two clear liquids. Calcium meets carbonate and makes chalk, which does not dissolve. Kettle scale is the same stuff." Na₂CO₃ + CaCl₂ → CaCO₃ + 2NaCl
+- **ca-co3** [L04] calcium + carbonate -> calcium carbonate
+  - "Milky. Calcium carbonate does not dissolve. It is chalk, made in front of you. This is the test for carbon dioxide." Ca(OH)₂ + CO₂ → CaCO₃ + H₂O
+- **ca-hco3** [NEW] calcium + hydrogencarbonate -> calcium carbonate + carbon dioxide
+  - "Fizz and a white cloud. Calcium carbonate, which is chalk, falls out and carbon dioxide leaves."
+- **ca-so4** [NEW] calcium + sulphate -> calcium sulphate
+  - "White cloud. Calcium sulphate barely dissolves. Its crystals are gypsum, used for plaster."
+- **ca-oh** [NEW] calcium + alkali -> slaked lime
+  - "White cloud. Slaked lime barely dissolves, so the extra falls out."
+- **i-perox-acid** [NEW] hydrogen peroxide + iodide + acid -> iodine
+  - "Iodine is set free. In acid, peroxide turns iodide into brown iodine. Add starch and see."
+- **i-perox-vin** [NEW] hydrogen peroxide + iodide + vinegar -> iodine + acetate
+  - "Iodine is set free. In acid, peroxide turns iodide into brown iodine. Add starch and see."
+- **paste** [C06] hydrogen peroxide -> oxygen + steam (with iodide + washing-up liquid)
+  - "Elephant toothpaste. Iodide makes peroxide fall apart in seconds. The soap catches the oxygen as foam, and the foam is hot." 2H₂O₂ → 2H₂O + O₂ WARNING: Weak peroxide and goggles in school. The strong kind burns skin.
+- **perox-i** [C06] hydrogen peroxide -> oxygen (with iodide)
+  - "Peroxide falls apart. Iodide speeds it up without being used up. The bubbles are oxygen. Try a glowing splint, or start again with soap." 2H₂O₂ → 2H₂O + O₂
+- **perox-mn** [NEW] hydrogen peroxide -> oxygen (with any of manganese dioxide, manganese dioxide)
+  - "Peroxide falls apart. Manganese dioxide speeds it up and is still there at the end. That is a catalyst."
+- **perox-fe** [NEW] hydrogen peroxide -> oxygen (with iron(III))
+  - "Peroxide falls apart. Iron(III) speeds it up and is still there at the end. That is a catalyst."
+- **perox-hot** [H11] hydrogen peroxide -> oxygen (above 70 C)
+  - "Peroxide falls apart. Heat splits it into water and oxygen."
+- **mn-perox-h** [NEW] permanganate + hydrogen peroxide + acid -> manganese(II) + oxygen
+  - "Purple vanishes. Peroxide hands electrons to the permanganate. Purple turns to nothing, with a rush of oxygen."
+- **mn-perox** [NEW] permanganate + hydrogen peroxide -> manganese dioxide + oxygen + alkali
+  - "Purple turns brown and fizzes. Without acid the permanganate stops at brown manganese dioxide, which then splits the rest of the peroxide."
+- **mn-fe2** [W26] permanganate + iron(II) + acid -> manganese(II) + iron(III)
+  - "Purple vanishes. Iron(II) hands over electrons and the purple is gone. Labs measure iron this way."
+- **mn-so2** [NEW] permanganate + sulphurous acid -> manganese(II) + sulphate + acid
+  - "Purple vanishes. This is the test for sulphur dioxide: it turns purple permanganate colourless."
+- **mn-h2s** [NEW] permanganate + hydrogen sulphide + acid -> manganese(II) + fine sulphur [silent]
+- **mn-i-h** [NEW] permanganate + iodide + acid -> manganese(II) + iodine
+  - "Purple turns brown. Permanganate takes electrons from iodide and sets brown iodine free."
+- **mn-i** [NEW] permanganate + iodide -> manganese dioxide + iodine + alkali
+  - "Purple turns brown. Permanganate takes electrons from iodide and sets brown iodine free."
+- **mn-heat** [NEW] potassium permanganate -> oxygen + manganese dioxide (above 200 C; dry)
+  - "Crackling oxygen. Hot permanganate breaks up, crackles and gives off oxygen. Try a splint." 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂
+- **i2-starch** [W28] iodine -> starch-iodine (with starch; below 72 C)
+  - "Blue-black. Iodine slips inside the coils of the starch. This is how you find starch in a potato."
+- **i2st-hot** [NEW] starch-iodine -> iodine (above 80 C)
+  - "The blue fades when hot. Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back."
+- **i2-oh** [NEW] iodine + alkali -> iodide + iodate
+  - "The brown vanishes. Alkali turns iodine into colourless iodide and iodate."
+- **i2st-oh** [NEW] starch-iodine + alkali -> iodide + iodate [silent]
+- **i2-h2s** [NEW] iodine + hydrogen sulphide -> iodide + acid + fine sulphur [silent]
+- **i2-so2** [NEW] iodine + sulphurous acid -> iodide + acid + sulphate
+  - "The brown vanishes. Sulphur dioxide turns iodine back into colourless iodide."
+- **i2-vapour** [W37] iodine -> iodine vapour (above 70 C)
+  - "Violet vapour. Warm iodine leaves the water as a violet gas." WARNING: Breathe none of it. Fume cupboard only.
+- **el-i** [NEW] iodide -> iodine + hydrogen + alkali (with a battery)
+  - "Brown streams from one rod. The current pulls electrons off iodide and sets iodine free."
+- **el-cu** [NEW] copper -> copper metal + oxygen + acid (with a battery)
+  - "Copper grows on one rod. The current pushes electrons onto copper in the water, and it settles as metal. Copper is purified this way." Cu²⁺ + 2e⁻ → Cu
+- **el-ag** [NEW] silver -> silver crystals + oxygen + acid (with a battery)
+  - "Silver grows on one rod. Silver plating is done this way."
+- **el-salt** [S03] chloride -> chlorine + hydrogen + alkali (with water; with a battery)
+  - "Salt water comes apart. Chlorine leaves at one rod, hydrogen at the other, and caustic soda stays in the water." 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ WARNING: Chlorine is a poison gas and the liquid is caustic. Tiny amounts, windows open. SMELL: swimming pool: chlorine
+- **el-water** [NEW] water -> hydrogen + oxygen (with water; with a battery)
+  - "Water comes apart. With ions in it, water carries current. Hydrogen leaves at one rod and oxygen at the other." 2H₂O → 2H₂ + O₂
+- **el-none** [NEW] (nothing) -> (nothing) (with water; with a battery)
+  - "Hardly any current. Pure water has almost no charged particles to carry it. Add salt. Sweaty skin carries current for the same reason."
+- **benedict** [O14] Benedict's reagent + glucose -> copper(I) oxide (above 58 C)
+  - "Blue, green, yellow, brick red. Glucose hands electrons to the copper and a brick-red copper oxide forms. Labs used this to find sugar in urine." WARNING: Copper salts are harmful. Hot bath, never a flame.
+- **benedict-sugar** [O14] (nothing) -> (nothing) (with Benedict's reagent + sugar; above 62 C)
+  - "Still blue. Table sugar does not give this test. Its reactive end is locked up. Try glucose."
+- **benedict-cold** [O14] (nothing) -> (nothing) (with Benedict's reagent + glucose; below 50 C)
+  - "Nearly there. It needs warmth. Use the hot bath."
+- **bened-h** [NEW] Benedict's reagent + acid -> copper [silent]
+- **biuret-h** [NEW] biuret reagent + acid -> copper [silent]
+- **biuret** [O15] biuret reagent + egg white -> protein-copper complex
+  - "Blue turns violet. Copper holds on to the links that join a protein together. Violet means protein." WARNING: The reagent holds caustic soda.
+- **ferment** [O11] sugar -> ethanol + carbon dioxide (with yeast + water; above 20 C; below 48 C)
+  - "Yeast wakes up. Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up." C₁₂H₂₂O₁₁ + H₂O → 4C₂H₅OH + 4CO₂ SMELL: bread and beer
+- **ferment-g** [NEW] glucose -> ethanol + carbon dioxide (with yeast + water; above 20 C; below 48 C)
+  - "Yeast wakes up. Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up." SMELL: bread and beer
+- **slime** [O28] PVA glue + borax -> slime
+  - "Slime. Borate ties the long chains of the glue into a net that holds water." WARNING: Borax is harmful if swallowed. A teacher handles it.
+- **potato** [O31] hydrogen peroxide -> oxygen (with potato)
+  - "The potato foams. An enzyme in the potato, catalase, breaks peroxide into water and oxygen. Your blood has it too." 2H₂O₂ → 2H₂O + O₂
+- **plaster-set** [L08] plaster of Paris -> set plaster (with water)
+  - "It sets hard. Water goes back into the crystals and they lock together. It warms up as it sets." 2CaSO₄·H₂O + 3H₂O → 2CaSO₄·2H₂O WARNING: Never put your hand in setting plaster. It gets hot enough to burn.
+- **gypsum-heat** [L07] set plaster -> plaster of Paris + steam (above 130 C; dry)
+  - "Back to plaster. Gentle heat drives out part of the water locked in the crystals."
+- **solvay** [S06] sodium + hydrogencarbonate -> baking soda (with ammonium + chloride)
+  - "Baking soda from salt. Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this." NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl
+- **bicarb-heat** [S07 W43] baking soda -> washing soda + carbon dioxide + steam (above 110 C; dry)
+  - "Washing soda. Heat drives water and carbon dioxide out of baking soda. In a cake those bubbles make it rise." 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂
+- **lime-burn** [L01] marble -> quicklime + carbon dioxide (above 800 C; dry)
+  - "Quicklime. Fierce heat shakes carbon dioxide out of limestone and leaves quicklime. Cement works do this in kilns." CaCO₃ → CaO + CO₂ WARNING: White hot, and an ordinary burner barely manages it. Quicklime burns wet skin.
+- **lime-slake** [L02 W41] quicklime -> slaked lime + steam (with water)
+  - "It hisses and steams. Quicklime grabs water and gives out enough heat to boil some of it. Now it is slaked lime." CaO + H₂O → Ca(OH)₂ WARNING: It burns skin and eyes.
+- **caoh-h** [NEW] slaked lime + acid -> calcium [silent]
+- **caoh-a** [NEW] slaked lime + vinegar -> calcium + acetate [silent]
+- **mgo-h** [NEW] magnesium oxide + acid -> magnesium [silent]
+- **cuco3-heat** [C01] copper carbonate -> copper oxide + carbon dioxide (above 200 C; dry)
+  - "Green turns black. Heat drives out carbon dioxide and leaves black copper oxide." CuCO₃ → CuO + CO₂
+- **fe-s** [NEW] iron filings + sulphur -> iron sulphide (above 230 C; dry)
+  - "It glows by itself. Iron and sulphur give out heat as they join, so the glow keeps going. A magnet no longer picks it up. Now add acid." Fe + S → FeS
+- **zn-s** [NEW] zinc + sulphur -> zinc sulphide + white smoke (above 230 C; dry; BANG)
+  - "Zinc and sulphur flash. They join so fast that all the heat comes out in one flash." Zn + S → ZnS WARNING: A real lab never does this.
+- **mg-s** [NEW] magnesium + sulphur -> magnesium sulphide + white smoke (above 230 C; dry; BANG)
+  - "Magnesium and sulphur flash. They join so fast that all the heat comes out in one flash." WARNING: A real lab never does this.
+- **s-melt** [NEW] sulphur -> molten sulphur (above 115 C; dry)
+  - "Sulphur melts. Yellow powder melts to amber liquid at 115 °C."
+- **s-light** [B01 H10] (nothing) -> (nothing) (with molten sulphur; above 240 C; dry)
+  - "Burning sulphur. Sulphur burns with a ghostly blue flame and makes sulphur dioxide." S + O₂ → SO₂ WARNING: The gas chokes, and it can set off asthma. Fume cupboard only. SMELL: struck matches: sulphur dioxide
+- **s-lit** [B01 W64] (nothing) -> (nothing) (with sulphur; dry; flame at the mouth)
+  - "Burning sulphur. Sulphur burns with a ghostly blue flame and makes sulphur dioxide." S + O₂ → SO₂ WARNING: The gas chokes, and it can set off asthma. Fume cupboard only. SMELL: struck matches: sulphur dioxide
+- **s-burn** [W64] sulphur -> sulphur dioxide (while burning) [silent]
+- **s-burn2** [W64] molten sulphur -> sulphur dioxide (while burning) [silent]
+- **mg-lit** [M07 W52] (nothing) -> (nothing) (with magnesium; dry; flame at the mouth)
+  - "Blinding white. Magnesium joins with oxygen so hotly that the ash glows white. Early camera flashes used it." 2Mg + O₂ → 2MgO WARNING: Never look straight at it. The light can harm your eyes.
+- **mg-hot** [M07] (nothing) -> (nothing) (with magnesium; above 560 C; dry)
+  - "Blinding white. Magnesium joins with oxygen so hotly that the ash glows white. Early camera flashes used it." 2Mg + O₂ → 2MgO WARNING: Never look straight at it. The light can harm your eyes.
+- **mg-burn** [M07] magnesium -> magnesium oxide + white smoke (while burning) [silent]
+- **na-burn** [NEW] sodium -> white smoke (while burning) [silent]
+- **k-burn** [NEW] potassium -> white smoke (while burning) [silent]
+- **sugar-melt** [W35] sugar -> caramel + caramel smell (above 160 C; dry)
+  - "Caramel. Heat breaks sugar into hundreds of new molecules. Some are brown, and some smell of toffee." SMELL: toffee
+- **sugar-char** [W35] caramel -> carbon + smoke (above 250 C; dry)
+  - "Burnt to carbon. Too hot. The water is driven out and black carbon is left."
+- **etoh-lit** [O05] (nothing) -> (nothing) (with ethanol; flame at the mouth)
+  - "Blue flame. Ethanol burns clean, so the flame is blue and hard to see." C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O WARNING: You can miss a flame like this in daylight. Never pour ethanol near one.
+- **etoh-hot** [FR01] (nothing) -> (nothing) (with ethanol; above 70 C)
+  - "Whoosh. Hot ethanol gives off vapour. The vapour found the burner." WARNING: This is why a lab warms ethanol in a water bath, never over a flame.
+- **etoh-burn** [O05] ethanol -> (nothing) (while burning) [silent]
+- **lime-nh4** [L09] slaked lime + ammonium chloride -> calcium + chloride + ammonia (above 60 C; dry)
+  - "Sharp and stinging. Lime takes the acid part away from ammonium, so ammonia gas escapes." 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O WARNING: It burns the eyes and throat. Fume cupboard only. SMELL: sharp and stinging: ammonia
+- **nh4cl** [W36] ammonium chloride -> white smoke (above 220 C; dry)
+  - "A solid turns to smoke. Heat splits it into two gases. Higher up, where it is cool, they join again as white dust." NH₄Cl ⇌ NH₃ + HCl WARNING: The fumes sting. Fume cupboard only.
+- **x-nh4cl** [NEW] ammonium + chloride -> ammonium chloride [silent]
+- **cu-hot** [M09] copper metal -> copper oxide (above 320 C; dry)
+  - "Copper goes black. Hot copper takes oxygen from the air and grows a black skin." 2Cu + O₂ → 2CuO
+- **smoke-meet** [G05] hydrogen chloride + ammonia -> ammonium + chloride + white smoke
+  - "Smoke from two clear gases. Ammonia and hydrogen chloride meet in the air and make a solid so fine that it looks like smoke." NH₃ + HCl → NH₄Cl WARNING: Both gases burn the lungs. Fume cupboard only.
+- **hcl-in** [S05] hydrogen chloride -> acid + chloride (with water) [silent]
+- **nh3-warm** [NEW] ammonia -> ammonia (above 48 C)
+  - "Sharp and stinging. Warm water holds less gas, so ammonia leaves it. Old smelling salts worked this way." WARNING: It burns the eyes and throat. Fume cupboard only. SMELL: sharp and stinging: ammonia
+- **blue-heat** [W31] copper sulphate crystals -> dry copper sulphate + steam (above 150 C; dry)
+  - "Blue crystals go white. The blue needs the water locked in the crystal. Drive it out and the crystal turns to white powder." CuSO₄·5H₂O → CuSO₄ + 5H₂O
+- **white-wet** [W32] dry copper sulphate -> copper + sulphate (with water)
+  - "White turns blue. This is a test for water: add a drop and the blue comes back, with some heat."
+- **d-blue** [NEW] copper sulphate crystals -> copper + sulphate (with water) [silent]
+- **d-salt** [S12] salt -> sodium + chloride (with water)
+  - "Salt dissolves. Water pulls the salt apart into sodium and chloride. Nothing new is made."
+- **d-bicarb** [NEW] baking soda -> sodium + hydrogencarbonate (with water)
+  - "Baking soda dissolves. It is now sodium and hydrogencarbonate in water. Give it an acid."
+- **d-soda** [NEW] washing soda -> sodium + carbonate (with water)
+  - "Washing soda dissolves. It makes the water alkaline. Try an indicator."
+- **d-nh4cl** [NEW] ammonium chloride -> ammonium + chloride (with water) [silent]
+- **d-sodax** [NEW] washing soda crystals -> sodium + carbonate (with water; above 40 C) [silent]
+- **d-kcl** [O32] potassium chloride -> potassium + chloride (with water)
+  - "It gets cold. Pulling this salt apart takes in heat from the water, so the glass turns cold." KCl(s) → K⁺ + Cl⁻
+- **d-sugar** [NEW] sugar -> sugar (with water)
+  - "Sugar dissolves. The molecules spread out in the water, but they are still sugar."
+- **d-kmno4** [NEW] potassium permanganate -> potassium + permanganate (with water)
+  - "Purple threads. A few grains colour a whole beaker. Give it peroxide and acid, or sugar and alkali."
+- **d-lime** [L03] slaked lime -> calcium + alkali (with water)
+  - "Limewater. Only a little slaked lime dissolves. That clear liquid is limewater. Blow into it."
+- **d-alum** [X01] alum -> potassium + aluminium + sulphate (with water)
+  - "Alum dissolves. Hot water holds far more of it than cold. Heat it, add more, then let it cool."
+- **d-alumx** [NEW] alum crystals -> potassium + aluminium + sulphate (with water; above 45 C) [silent]
+- **x-alum** [X01] potassium + aluminium + sulphate -> alum crystals
+  - "Crystals grow. Cool water cannot hold the extra alum. The particles stack in order, and that order is the shape you see."
+- **x-soda** [W44] sodium + carbonate -> washing soda crystals
+  - "Washing soda crystals. Cool water holds less of it, so clear crystals grow and lock water inside themselves."
+- **x-blue** [W45] copper + sulphate -> copper sulphate crystals
+  - "Blue crystals grow. There is more copper sulphate than the water can hold, so it stacks up into slanted blue blocks."
+- **x-blue-dry** [W45] copper + sulphate -> copper sulphate crystals
+  - "Blue crystals are left. The water has gone and the copper sulphate stays behind."
+- **x-alum-dry** [NEW] potassium + aluminium + sulphate -> alum crystals [silent]
+- **x-salt** [S12] sodium + chloride -> salt
+  - "Salt is left behind. Water boils away and salt cannot. Salt pans by the sea work the same way."
+- **h2-pop** [G01 W78] (nothing) -> (nothing) (flame at the mouth; gas above: hydrogen)
+  - "Squeaky pop. Hydrogen burns so fast that you hear it. All it makes is water." 2H₂ + O₂ → 2H₂O WARNING: A test tube of it pops. A closed bottle of it is a bomb.
+- **o2-relight** [G02] (nothing) -> (nothing) (flame at the mouth; gas above: oxygen)
+  - "The splint bursts back to life. More oxygen, faster burning. This is the test for oxygen."
+- **h2s-lit** [NEW] (nothing) -> sulphur dioxide (flame at the mouth; gas above: hydrogen sulphide)
+  - "The stink burns blue. Hydrogen sulphide burns and turns into another bad smell, sulphur dioxide." SMELL: struck matches: sulphur dioxide
+- **co2-out** [G03] (nothing) -> (nothing) (flame at the mouth; gas above: carbon dioxide)
+  - "The flame goes out. Carbon dioxide is heavier than air, sits in the glass and keeps oxygen away. Some fire extinguishers use it."
+
+## Flame colours
+- iron filings: "Iron sparks. Tiny specks of iron burn in the air. That is what a sparkler is."
+- sodium, sodium, salt, baking soda, washing soda: "Yellow-orange: sodium. Hot sodium gives off yellow-orange light. Old street lamps used it, and it hides other colours."
+- lithium, lithium: "Crimson: lithium. Heat lifts the electrons in lithium. As they fall back, they give off red light."
+- copper, copper carbonate, copper sulphate crystals, dry copper sulphate, copper-ammonia complex, copper hydroxide, copper carbonate: "Blue-green: copper. Hot copper gives off green and blue light. Fireworks use it."
+- calcium, marble, calcium carbonate, quicklime, slaked lime: "Brick red: calcium. Hot calcium gives off orange-red light. It is duller than the red of lithium."
+- potassium, potassium, potassium permanganate, alum, alum crystals: "Lilac: potassium. Hot potassium gives off pale lilac light. Blue glass helps to see it."
+
+## Refused
+- silver/silver chloride/silver oxide with ammonia: "Silver and ammonia can dry into something that explodes at a touch. Not on this bench."
+- ammonia/copper-ammonia complex with agno3: "Silver and ammonia can dry into something that explodes at a touch. Not on this bench."
+- potassium permanganate/permanganate with magnesium, zinc, iron, sugar, glucose, sulphur, h2so4, potato: "Permanganate feeds a fire, and that is fuel. Not on this bench."
+- magnesium/zinc/iron filings/sugar/sugar/glucose/sulphur/concentrated sulphuric acid with kmno4: "Permanganate feeds a fire, and that is fuel. Not on this bench."
+
+## Fires
+- Ethanol is on fire: lid 1 No air, no fire. Covering is the first thing to try on a small fire in a glass. | sand 1 Sand shuts out the air. | CO2 1 Carbon dioxide pushes the air away and leaves nothing behind. | water -1 The water spread the burning ethanol, so now the bench is on fire too. Cover it instead. | wait: It ran out of fuel. A small fire in a glass, with nothing near it, can be left to burn out.
+- The bench is on fire: lid 1 A fire blanket: no air, no fire. | sand 1 Sand soaks up the liquid and shuts out the air. | CO2 1 Carbon dioxide pushes the air away and leaves nothing behind. | water -1 Burning liquid rides on the water and spreads. Smother it instead. | wait: It ran out of fuel. You were lucky that nothing else was near.
+- Sulphur is on fire: lid 1 No air, no fire. The lid also stops the choking gas. | sand 1 It is covered, so the air cannot reach it. | CO2 0 It flickers and carries on. Cover it: that stops the flame and the gas together. | water 0 Not this time. Cover it: that stops the flame and the gas together. | wait: It burned away. The gas it made is the bigger problem.
+- Magnesium is on fire: lid 0 A lid is no match for a metal this hot. Dry sand. | sand 1 Dry sand is right for a burning metal. | CO2 -1 Magnesium keeps burning in carbon dioxide. It tears the oxygen out of it. | water -2 Burning magnesium tears water apart, and the hydrogen flares up. Dry sand, always. | wait: It burned away to white ash.
+- Sodium is on fire: lid 0 A lid or blanket is not for burning metals. Dry sand. | sand 1 Dry sand is right for a burning metal. | CO2 0 Not for burning metals. Dry sand. | water -2 You know what sodium does in water. Dry sand, always. | wait: It burned away.
+- Potassium is on fire: lid 0 A lid or blanket is not for burning metals. Dry sand. | sand 1 Dry sand is right for a burning metal. | CO2 0 Not for burning metals. Dry sand. | water -2 You know what potassium does in water. Dry sand, always. | wait: It burned away.
+
