@@ -131,7 +131,7 @@ function run(v,r,dt) {
   if (r.rate) x=Math.min(x, r.rate*dt*(r.fire?1:Math.max(.3,1+Math.min(60,v.T-25)/45))*(v.stir>0?2:1));
   if (r.over) for (const s in r.over) x=Math.min(x,(share(v,s)-lerpT(r.over[s],v.T))*vol(v)/r.needs[s]);
   if (r.grow) { v.grown=(v.grown||0)+x; if (v.ice) v.fast=(v.fast||0)+x; }
-  for (const [s,k] of list) { put(v,s,-k*x); if (v.n[s]<EPS*2.5) delete v.n[s]; }
+  for (const [s,k] of list) { put(v,s,-k*x); if (v.n[s]<(SPECIES[s].form==='lump'||SPECIES[s].form==='ribbon'?.03:EPS*2.5)) delete v.n[s]; } // the last speck of a lump goes with the rest
   for (const s in r.makes) put(v,s,r.makes[s]*x);
   if (r.trace) for (const s in r.trace) if (amt(v,s)<r.trace[s]) put(v,s,r.trace[s]*dt);
   if (r.heat) { v.T+=r.heat*x/Math.max(.6,vol(v)*.8); if (r.id==='dilute'||r.id[0]==='n') v.busyHeat=1; }

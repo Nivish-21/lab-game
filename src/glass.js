@@ -116,7 +116,7 @@ const FORM={
 const COUNT={lump:1,chunk:13,grain:120,ribbon:6,octa:15,crystal:24,flake:90,needle:70,pool:22,block:26}; // for one unit
 const MAXC={lump:4,chunk:34,grain:170,ribbon:14,octa:60,crystal:44,flake:110,needle:90,pool:30,block:40};
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
-export const solidMat=S=>new T.MeshPhysicalMaterial({color:S.col,roughness:S.metal?.38:S.form==='octa'||S.form==='crystal'?.08:S.form==='pool'?.15:.8,metalness:S.metal?.85:S.form==='flake'?.55:0,envMapIntensity:S.form==='octa'||S.form==='crystal'?1.8:1,clearcoat:S.form==='crystal'||S.form==='octa'?1:0,flatShading:['octa','crystal','grain'].includes(S.form),side:S.form==='ribbon'?T.DoubleSide:T.FrontSide,transparent:S.form==='octa',opacity:S.form==='octa'?.82:1});
+export const solidMat=S=>new T.MeshPhysicalMaterial({color:S.col,roughness:S.metal?.38:S.form==='octa'||S.form==='crystal'?.08:S.form==='pool'?.15:.8,metalness:S.metal?.85:S.form==='flake'?.55:0,envMapIntensity:S.form==='octa'||S.form==='crystal'?1.8:1,clearcoat:S.form==='crystal'||S.form==='octa'?1:0,flatShading:['octa','crystal','grain'].includes(S.form),side:S.form==='ribbon'?T.DoubleSide:T.FrontSide,transparent:S.form==='octa',opacity:S.form==='octa'?.78:1,...(S.form==='octa'?{specularIntensity:1.4}:{})});
 export const formGeo=f=>geo('f'+f,FORM[f]);
 class Solids {
   constructor(v){this.v=v;this.g=new T.Group();this.m={};this.mx=new T.Matrix4();this.q=new T.Quaternion();this.e=new T.Euler();this.p=new T.Vector3();this.sc=new T.Vector3();this.hot=new T.Color('#ff5a14');}
@@ -133,6 +133,6 @@ class Solids {
         o.sz[i]+=(1-o.sz[i])*Math.min(1,dt*(S.form==='needle'?.9:.45)); const s=o.sz[i]*few*shrink*(.7+.6*rnd(i+21)); const falling=o.y[i]>rest+.01;
         this.e.set(rnd(i+1)*6+(falling?TIME.value*3*(rnd(i)-.3):0),rnd(i+2)*6,S.form==='needle'?(rnd(i+4)-.5)*2.2:S.form==='flake'?(falling?TIME.value*2.5+i:rnd(i)*.5):rnd(i+3)*(S.form==='ribbon'||S.form==='pool'||S.form==='block'?.3:6)); if(S.form==='needle'||S.form==='pool'||S.form==='block'||S.form==='ribbon') this.e.x=(rnd(i+1)-.5)*(S.form==='needle'?2:.3);
         const spread=S.form==='pool'||S.form==='block'?1.6:1; this.p.set(Math.cos(a)*rr,o.y[i]+(S.form==='lump'?.08:0),Math.sin(a)*rr); im.setMatrixAt(i,this.mx.compose(this.p,this.q.setFromEuler(this.e),this.sc.set(s*spread,s,s*spread))); }
-      im.count=o.on; im.instanceMatrix.needsUpdate=true; const T1=lk.T; const gl=Math.max(0,Math.min(1,(T1-480)/420))+(lk.glow||0)*.8; im.material.emissive.copy(this.hot).multiplyScalar(gl*1.6); base+=S.form==='grain'?Math.ceil(o.on/34)*.02:0; }
+      im.count=o.on; im.instanceMatrix.needsUpdate=true; const T1=lk.T; const gl=Math.max(0,Math.min(1,(T1-480)/420))+(lk.glow||0)*.8; if(S.form==='octa')im.material.emissive.setRGB(.10,.17,.20);else im.material.emissive.copy(this.hot).multiplyScalar(gl*1.6); base+=S.form==='grain'?Math.ceil(o.on/34)*.02:0; }
   }
 }

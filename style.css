@@ -37,7 +37,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--haz);outline-
 .strip::-webkit-scrollbar{display:none}
 .t,.b{flex:none;display:flex;flex-direction:column;align-items:center;touch-action:pan-x;position:relative;border-radius:3px;transition:background .15s}
 .t{width:60px;height:62px}.t .th{width:42px;height:42px}
-.b{width:84px;height:104px;background:var(--label);overflow:hidden}.b .pic{position:relative;display:block;width:100%;height:60px;background:#2b4a45;overflow:hidden;padding:0}.b .pic .th{position:absolute;width:66px;height:66px;left:50%;top:-1px;margin-left:-33px}.b .pic b{position:absolute;left:0;right:0;bottom:0;background:var(--label);color:var(--ink);font-size:13.5px;line-height:1;font-weight:700;font-stretch:78%;padding:3px 2px 1px;white-space:nowrap;overflow:hidden}.b .pic b:empty{display:none}.b .pic .dia{position:absolute;right:5px;top:5px;margin:0}
+.b{width:84px;height:104px;background:var(--label);overflow:hidden}.b .pic{position:relative;display:block;width:100%;height:60px;background:#2b4a45;overflow:hidden;padding:0}.b .pic .th{position:absolute;width:66px;height:66px;left:50%;top:-13px;margin-left:-33px}.b .pic b{position:absolute;left:0;right:0;bottom:0;background:var(--label);color:var(--ink);font-size:13.5px;line-height:1;font-weight:700;font-stretch:78%;padding:3px 2px 1px;white-space:nowrap;overflow:hidden}.b .pic b:empty{display:none}.b .pic .dia{position:absolute;right:5px;top:5px;margin:0}
 .t span,.b span{font-size:12.5px;line-height:1.02;font-stretch:78%;text-align:center;max-width:100%;padding:0 3px;font-weight:600}
 .b .nm{display:grid;place-items:center;flex:1;font-size:12.5px;line-height:.98;padding:2px 3px 0}
 .t:active,.t.on{background:#fff}.t.on{box-shadow:inset 0 -4px 0 var(--haz)}
@@ -114,6 +114,6 @@ dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translat
   #wire{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(860px,calc(100vw - 36px));border-radius:4px;grid-template-columns:1fr 1fr;gap:7px 20px;padding:12px 14px}#wire .sw{align-self:stretch}
   dialog{height:min(860px,92vh);border-radius:4px}
 }
-@media (max-height:640px) and (max-width:819px){.t{height:54px}.t .th{width:34px;height:34px}.b{height:90px}.b .pic{height:50px}.b .pic .th{width:56px;height:56px;margin-left:-28px}}
+@media (max-height:640px) and (max-width:819px){.t{height:54px}.t .th{width:34px;height:34px}.b{height:90px}.b .pic{height:50px}.b .pic .th{width:56px;height:56px;margin-left:-28px;top:-12px}}
 @media (max-width:374px){.dare s{max-width:52px;font-size:15px}.chip span{display:none}.sq{width:40px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

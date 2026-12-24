@@ -2,7 +2,7 @@
 // Current needs a loop: out of the live wire, through something, and back to the supply through the neutral wire or the earth.
 export const CHOICES = {
   stand:{name:'Standing in',opts:[['dry','Dry chappals'],['wet','Wet chappals'],['bare','Bare feet, wet floor']]},
-  hand:{name:'Touching',opts:[['cooler','The cooler'],['tap','Cooler and tap'],['live','Live wire'],['both','Live and neutral']]},
+  hand:{name:'Touching',opts:[['cooler','Faulty cooler'],['tap','Cooler and tap'],['live','Live wire'],['both','Live and neutral']]},
   earth:{name:'Cooler earthed',opts:[[false,'No'],[true,'Yes']]},
   guard:{name:'Fuse box',opts:[['none','Nothing'],['fuse','Fuse'],['rccb','RCCB']]},
 };
