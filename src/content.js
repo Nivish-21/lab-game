@@ -49,7 +49,7 @@ export const SPECIES = {
 
 // shelf: metal, powder, liquid, drops. liq/col are the look in the bottle. warn draws the hazard diamond.
 export const CHEMICALS = [
-  {id:'chlorine',name:'Jar of chlorine',f:'Cl₂',shelf:'cupboard',liq:'#c6dc5a',gas:1,warn:1,give:{Cl2:1}},
+  {id:'chlorine',name:'Jar of chlorine',f:'Cl₂',shelf:'cupboard',liq:'#c6dc5a',gas:1,warn:1,give:{Cl2:.6}},
   {id:'water',name:'Water',f:'H₂O',shelf:'liquid',liq:'#cfe6ef',give:{H2O:1.4}},
   {id:'sodium',name:'Sodium',f:'Na',shelf:'cupboard',col:'#c9ccd2',warn:1,give:{NaM:1}},
   {id:'potassium',name:'Potassium',f:'K',shelf:'cupboard',col:'#b9bfcb',warn:1,give:{KM:1}},
@@ -372,7 +372,7 @@ export const ROWS = [
   {id:'gypsum-heat',needs:{Gypsum:1},dry:1,minT:130,makes:{Plaster:1,steam:.8},rate:.12,t:'Back to plaster',eq:'2CaSO₄·2H₂O → 2CaSO₄·½H₂O + 3H₂O',why:'Gentle heat drives out part of the water locked in the crystals.',danger:'A teacher does this.'},
 
   // --- salt to baking soda to washing soda
-  {id:'solvay',needs:{Na:1,HCO3:1},w:{NH4:.2,Cl:.3},conc:.18,makes:{NaHCO3s:1},rate:.12,t:'Baking soda from salt',eq:'NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl',why:'Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this.',danger:'Ammonia burns the eyes and throat. A teacher runs this one.',book:'solvay'},
+  {id:'solvay',needs:{Na:1,HCO3:1},w:{NH4:.2,Cl:.3},conc:.07,makes:{NaHCO3s:1},rate:.12,t:'Baking soda from salt',eq:'NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl',why:'Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this.',danger:'Ammonia burns the eyes and throat. A teacher runs this one.',book:'solvay'},
   {id:'bicarb-heat',needs:{NaHCO3s:2},dry:1,minT:110,makes:{Na2CO3s:1,CO2:1,steam:1},rate:.16,t:'Soda ash',eq:'2NaHCO₃ → Na₂CO₃ + H₂O + CO₂',why:'Heat drives water and carbon dioxide out of baking soda. In a cake those bubbles make it rise.',book:'washing-soda'},
 
   // --- the lime circle

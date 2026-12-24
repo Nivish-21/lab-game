@@ -100,7 +100,7 @@ export function verdict(v,id) {
 const PRODUCT={NaCls:'salt',NaHCO3s:'bicarb',Na2CO3s:'soda',CaO:'quicklime',CaCO3:'marble',CaCO3p:'marble',CuCO3:'cuco3',CuCO3p:'cuco3',KCls:'kcl',NH4Cls:'nh4cl',FeS:'fes',CuM:'copper',alumX:'alum',Plaster:'plaster',S:'sulphur',Smelt:'sulphur'};
 export const productOf = v => { const s=Object.keys(v.n).filter(s=>'sc'.includes(SPECIES[s].p)&&v.n[s]>.03).sort((a,b)=>v.n[b]-v.n[a])[0]; if (s) return PRODUCT[s]||null; if (amt(v,'Ca')>.03&&amt(v,'OH')>.03) return 'limewater'; if (amt(v,'Na')>.2&&amt(v,'OH')>.2) return 'naoh'; if (amt(v,'Cu')>.1&&amt(v,'SO4')>.1) return 'cuso4'; if (amt(v,'EtOH')>.2) return 'ethanol'; return null; };
 // Once only the product is left, it counts as one ingredient that you made yourself.
-export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+[...v.pages].filter(p=>!p.startsWith('f-')).length; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
+export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02&&SPECIES[s].p!=='v'); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+[...v.pages].filter(p=>!p.startsWith('f-')).length; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
 export const refuse = (v,id) => REFUSE.find(r=>!(r.dry&&amt(v,'H2O')>.6)&&(r.b.includes(id)&&r.a.some(s=>amt(v,s)>.01)||r.b2?.includes(id)&&r.a2.some(s=>amt(v,s)>.01)))||null;
 export function found(v,id) { if (v.pages.has(id)) return; v.pages.add(id); v.ev.push({t:'page',id,...verdict(v,id)}); }
 export function slip(v,kind,lose=0) { // something went wrong in the player's hands
@@ -160,7 +160,7 @@ export function add(v,give,scale=1,o={}) {
 export function tick(v,dt) {
   v.flux={}; v.busy=null; v.age+=dt; v.cloudAge+=dt; v.stir=Math.max(0,(v.stir||0)-dt);
   for (const g in v.head) { v.head[g]*=Math.exp(-dt/(g==='H2'?9:14)); if (v.head[g]<1e-5) delete v.head[g]; }
-  if (amt(v,'Cl2')) put(v,'Cl2',-Math.min(v.n.Cl2,.012*dt));
+  if (amt(v,'Cl2')) put(v,'Cl2',-Math.min(v.n.Cl2,(v.T>60?.09:.012)*dt)); // a hot glass drives the gas out
   if (v.n.CO2v) { v.head.CO2=Math.max(v.head.CO2||0,v.n.CO2v); const x=Math.min(v.n.CO2v,(vol(v)>.2?.6:.01)*dt); put(v,'CO2v',-x); if (vol(v)>.2) put(v,'CO2aq',x); } // heavy gas lies in the glass and dissolves when there is water
   // mixing with water is not a reaction: the pure acid just becomes dilute
   if (v.n.HAcL && amt(v,'H2O')>.3) { const x=Math.min(v.n.HAcL,dt*2); put(v,'HAcL',-x); put(v,'HAc',x*1.6); put(v,'H2O',x*.5); }

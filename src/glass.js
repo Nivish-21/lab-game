@@ -10,7 +10,7 @@ export function glassMat(tint='#d8efec',base=.05,edge=.62) {
   m.premultipliedAlpha=true; const u={uTint:{value:new T.Color(tint)},uBase:{value:base},uEdge:{value:edge},uLitG:LIT};
   m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u); s.fragmentShader='uniform vec3 uTint;uniform float uBase,uEdge,uLitG;\n'+s.fragmentShader
     .replace('#include <opaque_fragment>',`vec3 gs=reflectedLight.directSpecular+reflectedLight.indirectSpecular;float gf=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.4);
-      gs=gs/(1.+gs*1.7);gl_FragColor=vec4(gs*.40+uTint*(uBase*.22+gf*uEdge*.30)*uLitG,clamp(uBase*.5+gf*uEdge*.46,0.,1.));`)
+      gs=gs/(1.+gs*1.7);gs*=.22+.78*smoothstep(.0,.55,gf);gl_FragColor=vec4(gs*.46+uTint*(uBase*.22+gf*uEdge*.30)*uLitG,clamp(uBase*.5+gf*uEdge*.46,0.,1.));`)
     .replace('#include <premultiplied_alpha_fragment>',''); };
   m.customProgramCacheKey=()=>'glass'; m.userData.u=u; return m;
 }
@@ -27,7 +27,7 @@ function glassGeo(kind) {
   const s=SHAPES[kind], p=[V(.001,-s.wall)], N=26; for(let i=0;i<=N;i++){const h=s.h*(i/N)**1.25; p.push(V(s.r(h)+s.wall,h-(h<.02?s.wall:0)));}
   const R=s.r(s.h)+s.wall; p.push(V(R+.035,s.h+.012),V(R+.045,s.h+.032),V(R+.02,s.h+.05),V(R-s.wall,s.h+.03));
   for(let i=N;i>=0;i--){const h=s.h*(i/N)**1.25; p.push(V(Math.max(.001,s.r(h)),h+.006));}
-  const g=new T.LatheGeometry(p,kind==='tube'?28:48);
+  const g=new T.LatheGeometry(p,kind==='tube'?28:48); g.rotateY(Math.PI); // the seam goes to the back
   if(kind==='beaker'){ const a=g.attributes.position; for(let i=0;i<a.count;i++){ const x=a.getX(i),y=a.getY(i),z=a.getZ(i),an=Math.atan2(z,x); const d=Math.abs(Math.atan2(Math.sin(an-Math.PI),Math.cos(an-Math.PI))); if(d<.42&&y>s.h-.22){ const k=(1-d/.42)**2*((y-s.h+.22)/.27)**2*.13; a.setX(i,x-k); } } g.computeVertexNormals(); }
   return g;
 }
@@ -113,7 +113,7 @@ const FORM={
   needle:()=>{const g=new T.ConeGeometry(.012,.2,5);g.translate(0,.1,0);return g;},
   pool:()=>new T.CylinderGeometry(.06,.07,.035,12), block:()=>new T.CylinderGeometry(.09,.1,.09,10),
 };
-const COUNT={lump:1,chunk:13,grain:120,ribbon:6,octa:26,crystal:24,flake:90,needle:70,pool:22,block:26}; // for one unit
+const COUNT={lump:1,chunk:13,grain:120,ribbon:6,octa:15,crystal:24,flake:90,needle:70,pool:22,block:26}; // for one unit
 const MAXC={lump:4,chunk:34,grain:170,ribbon:14,octa:60,crystal:44,flake:110,needle:90,pool:30,block:40};
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 export const solidMat=S=>new T.MeshPhysicalMaterial({color:S.col,roughness:S.metal?.38:S.form==='octa'||S.form==='crystal'?.08:S.form==='pool'?.15:.8,metalness:S.metal?.85:S.form==='flake'?.55:0,envMapIntensity:S.form==='octa'||S.form==='crystal'?1.8:1,clearcoat:S.form==='crystal'||S.form==='octa'?1:0,flatShading:['octa','crystal','grain'].includes(S.form),side:S.form==='ribbon'?T.DoubleSide:T.FrontSide,transparent:S.form==='octa',opacity:S.form==='octa'?.82:1});
@@ -127,7 +127,7 @@ class Solids {
     for(const [sp,x] of lk.solids){ const S=SPECIES[sp]; if(this.skip===sp) continue; const o=this.get(sp); o.want=Math.min(MAXC[S.form],Math.max(1,Math.round(COUNT[S.form]*Math.min(1.6,x)))); o.x=x; }
     for(const k in this.m){ const o=this.m[k],S=o.S,im=o.im; if(!o.want&&!o.on){im.count=0;continue;}
       while(o.on<o.want){ const i=o.on++; const grown=S.form==='octa'||S.form==='crystal'||S.form==='needle'; o.y[i]=grown||lk.instant?0:sh.h*.9+rnd(i)*.25; if(S.form==='flake') o.y[i]=v.level*(.3+.7*rnd(i+3)); o.vy[i]=0; o.sz[i]=grown?.02:1; } if(o.on>o.want) o.on=Math.max(o.want,o.on-Math.ceil(dt*60));
-      const few=S.form==='octa'?(lk.fast>.5?.42:1.25):S.form==='crystal'?1:1; const shrink=S.form==='lump'?Math.max(.35,Math.cbrt(Math.min(1,o.x))):1;
+      const few=S.form==='octa'?(lk.fast>.5?.45:1.75):S.form==='crystal'?1:1; const shrink=S.form==='lump'?Math.max(.35,Math.cbrt(Math.min(1,o.x))):1;
       for(let i=0;i<o.on;i++){ const a=rnd(i+o.id*50)*6.283, layer=Math.floor(i/(S.form==='grain'?34:S.form==='octa'||S.form==='crystal'?9:S.form==='flake'?40:S.form==='lump'?2:8)); const rest=.03+base+layer*(S.form==='grain'?.03:S.form==='chunk'?.10:S.form==='lump'?.17:S.form==='flake'?.012:S.form==='needle'?.05:.085); const R=Math.max(.02,(sh.r(rest+.03)-({lump:.17,chunk:.09,ribbon:.16,octa:.11,crystal:.11,pool:.07,block:.1}[S.form]||.04))); const rr=Math.sqrt(rnd(i*3+7+o.id))*R;
         if(o.y[i]>rest){ const wet=o.y[i]<v.level; o.vy[i]=wet?(S.form==='flake'?-.16-.1*rnd(i):-.9):o.vy[i]-9*dt; if(S.form==='flake'&&(lk.boil>.1||v.wave>.02)) o.vy[i]=.1*(rnd(i+9)-.4); o.y[i]=Math.max(rest,o.y[i]+o.vy[i]*dt); } else o.y[i]+=(rest-o.y[i])*Math.min(1,dt*6);
         o.sz[i]+=(1-o.sz[i])*Math.min(1,dt*(S.form==='needle'?.9:.45)); const s=o.sz[i]*few*shrink*(.7+.6*rnd(i+21)); const falling=o.y[i]>rest+.01;

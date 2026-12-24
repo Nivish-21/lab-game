@@ -94,12 +94,12 @@ export class Lab {
     // bench: black stone on white cupboards
     const noise=canvas(256,256,(g,w)=>{const d=g.createImageData(w,w);for(let i=0;i<w*w;i++){const v=150+Math.random()*50+(Math.random()>.985?60:0);d.data.set([v,v,v,255],i*4);}g.putImageData(d,0,0);}); const nt=tex(noise,false);nt.wrapS=nt.wrapT=T.RepeatWrapping;nt.repeat.set(9,3);
     const top=mesh(box(15,.18,3.9,.05,3),new T.MeshStandardMaterial({color:'#262d2f',roughness:.42,roughnessMap:nt,metalness:.05,envMapIntensity:.9}),0,-.09,.45); s.add(top);
-    s.add(mesh(new T.BoxGeometry(14.7,5,3.6),std('#dfe4e1',.6),0,-2.68,.4)); for(let i=-4;i<4;i++){s.add(mesh(box(1.7,2.5,.06,.03),std('#eef1ef',.45),i*1.8+.9,-1.6,2.22));s.add(mesh(box(.5,.05,.06,.02),MAT.steel,i*1.8+.9,-.55,2.28));}
+    const cup=this.cup=[std('#dfe4e1',.6),std('#eef1ef',.45)]; cup.forEach(m=>m.userData.c=m.color.clone()); s.add(mesh(new T.BoxGeometry(14.7,5,3.6),cup[0],0,-2.68,.4)); for(let i=-4;i<4;i++){s.add(mesh(box(1.7,2.5,.06,.03),cup[1],i*1.8+.9,-1.6,2.22));s.add(mesh(box(.5,.05,.06,.02),MAT.steel,i*1.8+.9,-.55,2.28));}
     // shelves with a light strip under each
     this.strips=[]; for(let k=0;k<4;k++){const y=1.78+k*.92;s.add(mesh(box(10.6,.07,.62,.02),std('#f2f4f2',.5),0,y-.035,-2.62));const l=mesh(new T.BoxGeometry(10.2,.02,.04),new T.MeshBasicMaterial({color:'#000'}),0,y-.08,-2.36,false);l.receiveShadow=false;s.add(l);this.strips.push(l);} for(const x of [-5.3,5.3])s.add(mesh(box(.08,4,.62,.02),std('#f2f4f2',.5),x,3.4,-2.62));
     const tube=this.tube=mesh(cyl(.06,.06,5,12),new T.MeshBasicMaterial({color:'#101312'}),0,6.35,-2.6,false);tube.rotation.z=Math.PI/2;s.add(tube);s.add(mesh(box(5.3,.12,.3,.03),MAT.white,0,6.48,-2.72,false));
     this.board(s);
-    model('skull').then(o=>{ if(!o) return; const g=new T.Group(); g.add(mesh(o.bone,std('#e9dfc6',.62)),mesh(o.goggles,std('#f3b61f',.35))); g.scale.setScalar(1.05); g.position.set(-2.55,0,-.72); g.rotation.y=.42; s.add(g); this.skull=g; });
+    model('skull').then(o=>{ if(!o) return; const g=new T.Group(); g.add(mesh(o.bone,std('#e9dfc6',.62)),mesh(o.goggles,std('#f3b61f',.35))); g.scale.setScalar(1.05); g.position.set(-2.12,0,-1.08); g.rotation.y=.5; g.scale.setScalar(.92); s.add(g); this.skull=g; });
   }
   board(s){ const c=canvas(768,512,()=>{}); this.bc=c; this.bt=tex(c); const g=new T.Group(); g.add(mesh(box(3.5,2.36,.08,.03),MAT.wood,0,0,0,false)); g.add(mesh(new T.PlaneGeometry(3.3,2.16),std('#fff',.95,0,{map:this.bt}),0,0,.045,false)); g.position.set(-7.25,3.1,-2.9); s.add(g); this.chalk('DO NOT MIX',['anything']); }
   chalk(title,lines){ const g=this.bc.getContext('2d'),w=768,h=512; g.fillStyle='#1f3b33';g.fillRect(0,0,w,h); g.globalAlpha=.05;g.fillStyle='#fff';for(let i=0;i<9;i++){g.save();g.translate(w*((i*.37)%1),h*((i*.61)%1));g.rotate(-.3);g.fillRect(-150,-18,300,36);g.restore();}g.globalAlpha=1; g.fillStyle='#f3f6ef';g.textAlign='left'; let z=74;do{g.font=`700 ${z}px Anek`;z-=3;}while(g.measureText(title).width>w-90);g.fillText(title,44,120);g.fillStyle='#f6d65a';let y=205;for(const l of lines){let k=50;do{g.font=`500 ${k}px Anek`;k-=2;}while(g.measureText(l).width>w-90&&k>20);g.fillText(l,44,y);y+=70;g.fillStyle='#d8e3da';} this.bt.needsUpdate=true; }
@@ -123,7 +123,7 @@ export class Lab {
     this.focus.lerp(this.focusTo,1-Math.exp(-dt*3.2)); this.zoom+=(this.zoomTo-this.zoom)*(1-Math.exp(-dt*2.6)); this.shake*=Math.exp(-dt*4.2);
     const d=this.dist*this.zoom,a=.235,s=this.shake,t=TIME.value; this.cam.position.set(this.focus.x*.75+Math.sin(t*.21)*.05+Math.sin(t*71)*s*.16,this.focus.y+Math.sin(a)*d+Math.sin(t*83+1)*s*.16,this.focus.z+Math.cos(a)*d); this.cam.lookAt(this.focus.x+Math.sin(t*61)*s*.10,this.focus.y+Math.cos(t*67)*s*.10,this.focus.z);
     const L=this.on; LIT.value=.26+.66*L; this.scene.environmentIntensity=.07+.36*L; this.hemi.intensity=.78*L; this.key.intensity=230-142*L; this.key.angle=.25+.26*L; this.key.target.position.set(.45*(1-L),.2,.85-.65*L); this.key.color.setRGB(1,.82+.14*L,.62+.32*L); this.flash.intensity*=Math.exp(-dt*7);
-    const g=.05+L*1.5; this.tube.material.color.setRGB(g,g*1.02,g); for(const l of this.strips) l.material.color.setRGB(L*1.4,L*1.32,L*1.1);
+    for(const m of this.cup)m.color.copy(m.userData.c).multiplyScalar(.10+.90*L); const g=.05+L*1.5; this.tube.material.color.setRGB(g,g*1.02,g); for(const l of this.strips) l.material.color.setRGB(L*1.4,L*1.32,L*1.1);
   }
   render(){this.r.render(this.scene,this.cam);}
   // one picture of every bottle and tool, cut up by the tray
