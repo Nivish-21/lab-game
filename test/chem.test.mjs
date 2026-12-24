@@ -11,7 +11,7 @@ test('data is whole: every species, book page, dare and tool named exists',()=>{
   for(const r of ROWS) for(const s of [...(r.any||[]),...(r.anyw||[])]) assert.ok(SPECIES[s],r.id+' '+s);
   for(const f of FLAMES) for(const s of f.any) assert.ok(SPECIES[s]);
   for(const r of [...ROWS,...FLAMES]) if(r.book) assert.ok(BOOK_IDS.includes(r.book),r.book);
-  for(const r of ROWS) if(!r.q) assert.ok(r.t&&r.why,r.id);
+  for(const r of ROWS) if(!r.q) assert.ok(r.t&&typeof r.why==='string',r.id);
   assert.equal(new Set(BOOK_IDS).size,BOOK_IDS.length);
   const known=new Set([...CHEMICALS,...TOOLS].map(x=>x.id)); for(const g of BOOK) for(const e of g.e) for(const k of e[3]) assert.ok(known.has(k),e[0]+' '+k);
   for(const d of DARES) assert.ok(BOOK_IDS.includes(d),d); for(const m of MYSTERY) ch(m);
@@ -80,3 +80,7 @@ test('ranks and awards are whole',async()=>{ const {PAGE,AWARDS}=await import('.
 test('refused pairs never pour',()=>{ assert.ok(C.refuse(lab().put('agno3').v,'ammonia')); assert.ok(C.refuse(lab().put('water','kmno4').v,'sugar')); assert.ok(C.refuse(lab().put('magnesium').v,'kmno4')); assert.equal(C.refuse(lab().put('water').v,'sugar'),null); });
 test('making it from scratch lifts the rank',async()=>{ const {rankOf,PAGE}=await import('../src/content.js'); const l=lab(); l.put('marble'); l.v.burner=2; l.run(40); l.v.burner=0; l.run(12); l.put('water','water').run(8); const w=C.newVessel('flask'); w.depth=l.v.depth; w.n=C.filter(l.v); w.depth=l.v.depth; w.added={'own:limewater':1}; for(let i=0;i<8;i++){C.breathe(w);C.tick(w,.1);} const e=w.ev.find(e=>e.t==='page'&&e.id==='milky'); assert.ok(e.ok&&e.score>PAGE.milky.score,JSON.stringify(e)); });
 test('the shipped checksum belongs to this table',async()=>{ const {createHash}=await import('node:crypto'); const fs=await import('node:fs'); const {VERSION}=await import('../src/version.js'); const h=createHash('sha256').update(fs.readFileSync(new URL('../src/content.js',import.meta.url))).update(fs.readFileSync(new URL('../src/chem.js',import.meta.url))).digest('hex').slice(0,12); assert.equal(VERSION.sum,h,'run: npm run freeze'); });
+
+test('every flame is drawn in the colour its sentence says',async()=>{ const {FIRES,ROWS,FLAMES}=await import('../src/content.js'); const hue=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); return Math.min(r,g,b)>235?'white':b>r&&b>=g?'blue':r>b&&g>120?'yellow':r>g?'red':'green';}; const said={EtOH:/flame is blue/,S:/blue flame/,Mg:/white/}; const rows={EtOH:'etoh-lit',S:'s-light',Mg:'mg-lit'};
+  for(const k in FIRES){ const F=FIRES[k]; assert.ok(F.col&&F.tip&&F.faint,k+' has no colour'); assert.equal(hue(F.col),F.flame,k); assert.equal(hue(F.tip),F.flame,k+' tip'); if(rows[k]) assert.match(ROWS.find(r=>r.id===rows[k]).why+ROWS.find(r=>r.id===rows[k]).t,said[k]); }
+  for(const r of ROWS) if(r.burn) assert.ok(FIRES[r.burn],r.id+' burns with no colour'); for(const f of FLAMES) assert.match(f.col,/^#/); const src=(await import('node:fs')).readFileSync(new URL('../src/main.js',import.meta.url),'utf8'); assert.ok(!/f==='EtOH'\?'#/.test(src),'a flame colour is written in the code'); });

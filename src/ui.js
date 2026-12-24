@@ -1,6 +1,7 @@
 // Everything that is not 3D: tray, captions, notebook, sheets, what is saved.
 import {CHEMICALS,TOOLS,BOOK,BOOK_IDS,PAGE,RANKS,rankOf,AWARDS,DARES,MYSTERY} from './content.js';
 import * as snd from './sound.js';
+import {HOLD} from './hold.js';
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='do-not-mix-1';
 const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0},streak:0,clean:0,awards:[],mute:false,days:{},seen:false});
@@ -33,11 +34,11 @@ let dareId=null;
 export function dare(){ const next=DARES.find(d=>PAGE[d]&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,innerWidth<400?2:innerWidth<820?3:4);
   b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+th(x)).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
 const nameOf=id=>[...CHEMICALS,...TOOLS].find(c=>c.id===id)?.name||id;
-$('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);}});
+$('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);if(!save.dared){save.dared=1;store();note({t:'Dare you',why:'It says do not mix. Their bottles are lit up in yellow below.',p:3});}}});
 
 // ---------- captions
 let cur=null,q=[],tm=0;
-export function note(n){ // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
+export function note(n){ if(!n.t) return; // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
   n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
 function pump(){const n=q.shift();if(n)show(n);else hide();}
 function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp;
@@ -49,7 +50,7 @@ let st=0; export function stink(text,nice){const e=$('#stink');e.textContent=tex
 
 // ---------- finding a page
 const WHY={crowd:e=>`Found by accident: more went in than it needs. The clean way takes ${e.need===1?'one thing':e.need+' things'}.`,much:()=>'Found by accident: too much of something. Start again with less.',messy:e=>({splash:'Found by accident: poured too fast.',boil:'Found by accident: too hot, too full.',bump:'Found by accident: too hot at the end.',shake:'Found by accident: shaken too hard.',over:'Found by accident: too full.',fire:'Found by accident: it caught fire on the way.',strong:'Found by accident: too much indicator.',muddy:'Found by accident: two indicators at once.'}[e.slip]||'Found by accident, after a mess.')+' Empty the glass and try it cleanly.'};
-export function foundPage(e){ const P=PAGE[e.id], had=save.pages[e.id]||(save.pages[e.id]={seen:1}); let s;
+export function foundPage(e){ if(!PAGE[e.id]||HOLD.has('page-'+e.id)) return null; const P=PAGE[e.id], had=save.pages[e.id]||(save.pages[e.id]={seen:1}); let s;
   if(e.ok){ const first=!had.clean, up=had.clean&&e.score>had.score; if(first){save.clean++;} if(!e.id.startsWith('w-')) save.streak++; had.clean=1; had.score=Math.max(had.score||0,e.score); const rk=rankOf(e.score); if(first||up) s={ok:1,rank:rk,label:RANKS[rk].name,line:first?`Page ${save.clean} of ${BOOK_IDS.length}: ${P.name}`:'Made from scratch, so the rank goes up'}; }
   else if(!had.clean) s={ok:0,label:'Seen',line:WHY[e.why](e)};
   store(); badge(); if(e.ok) dare(); return s; }
@@ -64,7 +65,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 export const closeSheet=()=>dlg.close();
 let onWire=()=>{}; export const wireRoom=f=>onWire=f;
 export function book(version){ const tot=BOOK_IDS.length, aw=save.awards.length;
-  const pg=id=>{const P=PAGE[id],s=save.pages[id],c=s?.clean,rk=c?rankOf(s.score):0;return `<button class="pg${s?'':' no'}" data-pg="${id}"><span class="ths">${P.mix.slice(0,3).map(th).join('')}</span><span><b>${s?esc(P.name):'?'}</b><small>${esc(s&&!c?'Seen by accident. Do it cleanly for the rank.':P.hint)}</small></span>${c?`<span class="rk r${rk}">${RANKS[rk].name}</span>`:s?'<span class="rk luck">Seen</span>':''}</button>`;};
+  const pg=id=>{const P=PAGE[id],s=save.pages[id],c=s?.clean,rk=c?rankOf(s.score):0;return `<button class="pg${s?'':' no'}" data-pg="${id}"><span class="ths">${P.mix.slice(0,3).map(th).join('')}</span><span><b>${s?esc(P.name):'?'}</b><small>${esc(s&&!c?'Seen by accident. Do it cleanly for the rank.':P.hint)}</small>${P.warn?`<small class="wn">${esc(P.warn)}</small>`:''}</span>${c?`<span class="rk r${rk}">${RANKS[rk].name}</span>`:s?'<span class="rk luck">Seen</span>':''}</button>`;};
   sheet('Lab notebook',`<div class="stats"><div><b>${save.clean}/${tot}</b><span>clean pages</span></div><div><b>${save.streak}</b><span>in a row</span></div><div><b>${aw}/${AWARDS.length}</b><span>awards</span></div></div>
    <div class="pad"><p>A page counts when you make it cleanly: only what it needs, sensible amounts, nothing spilled. Tap a page and its bottles light up.</p><div class="row"><button class="big" data-share>Share my notebook</button><button class="big alt" data-about>About this lab</button></div></div>
    ${BOOK.map(g=>`<div class="grp"><h2>${esc(g.g)}<span>${g.e.filter(e=>save.pages[e[0]]?.clean).length}/${g.e.length}</span></h2>${g.e.map(e=>pg(e[0])).join('')}</div>`).join('')}
