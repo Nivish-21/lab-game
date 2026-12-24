@@ -1,7 +1,9 @@
 // Everything that is not 3D: tray, captions, notebook, sheets, what is saved.
-import {CHEMICALS,TOOLS,BOOK,BOOK_IDS,PAGE,RANKS,rankOf,AWARDS,DARES,MYSTERY} from './content.js';
+import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS,DARES,MYSTERY} from './content.js';
 import * as snd from './sound.js';
 import {HOLD} from './hold.js';
+// the notebook shows and counts only the pages that reviewers have passed
+const BOOK=ALL_BOOK.map(g=>({...g,e:g.e.filter(e=>!HOLD.has('page-'+e[0]))})).filter(g=>g.e.length), BOOK_IDS=BOOK.flatMap(g=>g.e.map(e=>e[0]));
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='do-not-mix-1';
 const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0},streak:0,clean:0,awards:[],mute:false,days:{},seen:false});
@@ -31,7 +33,7 @@ export function unhint(id){if(!hints.delete(id))return;for(const b of document.q
 
 // ---------- the DO NOT MIX card
 let dareId=null;
-export function dare(){ const next=DARES.find(d=>PAGE[d]&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,2);
+export function dare(){ const next=DARES.find(d=>BOOK_IDS.includes(d)&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,2);
   b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+`<s>${esc(tag(x))}</s>`).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
 const tag=id=>{const c=CHEMICALS.find(c=>c.id===id);return !c?nameOf(id):/^[A-Z][A-Za-z₀-₉()]{0,6}$/.test(c.f)?c.f:c.name.replace(/ solution| \(.*|Concentrated |Dilute /g,'');};
 const nameOf=id=>[...CHEMICALS,...TOOLS].find(c=>c.id===id)?.name||id;

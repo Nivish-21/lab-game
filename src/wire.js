@@ -6,7 +6,7 @@ export const CHOICES = {
   earth:{name:'Cooler earthed',opts:[[false,'No'],[true,'Yes']]},
   guard:{name:'Fuse box',opts:[['none','Nothing'],['fuse','Fuse'],['rccb','RCCB']]},
 };
-const FUSE='A fuse melts, and an MCB trips, only when the current stays well above its rating, several amps on a house circuit. What goes through a person is a fraction of an amp, far below that, and more than enough to kill.';
+const FUSE='A fuse melts, and an MCB trips, when the current stays above its rating for long enough, or jumps far above it. What goes through a person is a fraction of an amp, far below any fuse or MCB rating, and more than enough to kill.';
 const RCCB='The RCCB saw that some current was not coming back and switched off in a blink.';
 const R=(id,harm,path,trip,page,title,why)=>({id,harm,path,trip,page,title,why});
 // The cooler has a fault: inside it, a live wire has come loose and touches the metal body.
@@ -20,17 +20,17 @@ export function trace(s) {
   }
   // 2. is there a loop through the body?
   if (s.hand==='both') return s.guard==='rccb'
-    ? R('wire-9',3,['wire','handhand','neutral'],false,'w-both','A shock, and nothing trips','In through one hand and out through the other. All of it goes back down the neutral wire, so the RCCB sees nothing wrong. Chappals do not matter here. An RCCB cannot stop this, and a fuse will not either. Only keeping hands off live and neutral does.')
+    ? R('wire-9',3,['wire','handhand','neutral'],false,'w-both','A shock, and nothing trips','In through one hand and out through the other. All of it goes back down the neutral wire, so the RCCB sees nothing wrong. Chappals do not matter here. An RCCB cannot stop this, and a fuse will not either. Keeping hands off live and neutral is what protects you.')
     : R('wire-8',3,['wire','handhand','neutral'],false,'w-both','A shock, and nothing trips','In through one hand and out through the other, across the chest and through the heart. That can stop the heart.');
   if (s.hand==='tap') return loop(s,['wire-5','wire-6','wire-7'],3,['wire','handhand','tap'],'w-tap','Chappals did not help','In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing.',' That current can stop the heart.');
-  if (s.stand==='dry') return R('wire-1',0,['wire'],false,'w-dry','No shock this time','Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber is not protection: a wet floor, a metal tap or a second wire changes that.');
+  if (s.stand==='dry') return R('wire-1',0,['wire'],false,'w-dry','No shock this time','Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a metal tap or a second wire changes that.');
   if (s.stand==='wet') return loop(s,['wire-10','wire-11','wire-12'],2,['wire','handfeet','floor'],'w-wetsole','Wet chappals, and you still get a shock','Tap water has salts in it and conducts. It makes a film round the edge of the sole, from your foot to the floor, and the current walks round the rubber.');
-  return loop(s,['wire-16','wire-17','wire-18'],3,['wire','handfeet','floor'],'w-barewet','A very dangerous way to stand','Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. Down one arm, through the chest, out of both feet.');
+  return loop(s,['wire-16','wire-17','wire-18'],3,['wire','handfeet','floor'],'w-barewet','A very dangerous way to stand','Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. In through one hand, up the arm, across the chest, and out through both feet.');
 }
 function loop(s,ids,harm,path,page,title,why,end='') {
-  if (s.guard==='rccb') return R(ids[2],1,path,true,'w-rccb','A jolt, then the RCCB cut it',why+' '+RCCB);
+  if (s.guard==='rccb') return R(ids[2],1,path,true,'w-rccb',s.hand==='tap'?'A jolt, then the RCCB cut it, if that pipe runs to earth':'A jolt, then the RCCB cut it',(s.hand==='tap'?why.replace(', if that pipe runs to earth',''):s.stand==='bare'?why.replace('In through one hand, up the arm, across the chest, and out through both feet.','Down one arm, through the chest, out of both feet.'):why)+' '+RCCB);
   if (s.guard==='fuse') return R(ids[1],harm,path,false,'w-fuse','The fuse did nothing',why+' '+FUSE);
   return R(ids[0],harm,path,false,page,title,why+end);
 }
 export const BIRD={page:'w-bird',title:'The bird is fine',why:'Both feet are on the same wire, so they are at the same voltage and nothing pushes current through the bird. If it touched a second wire or the pole, that would change.'};
-export const RESCUE='If someone is still touching the live wire or appliance, do not touch them. Switch off the power at the main switch, or pull the plug. If you cannot, push the wire away with something dry, wooden or plastic. Call an ambulance at once (112 or 108 in India). If they are not breathing, start CPR. Even if they seem fine, they need a doctor.';
+export const RESCUE='If someone is still touching the live wire or appliance, do not touch them. Switch off the power at the main switch or the MCB. If you cannot, push the wire or appliance away from them with something dry, wooden or plastic. Call 112 at once, or your state\'s ambulance number. If they are not breathing, start CPR. Even if they seem fine, they need a doctor.';

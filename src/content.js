@@ -1,4 +1,3 @@
-import {HOLD} from './hold.js';
 // Data only. A new chemical, reaction or notebook line is added here; the engine and the picture read it.
 // Amounts are game units ("one pour" is about 1). They are not a recipe and are never shown.
 
@@ -15,7 +14,7 @@ export const SPECIES = {
   CuNH3:{p:'a',name:'copper-ammonia complex',abs:[9.5,5.6,.15]}, FeSCN:{p:'a',name:'iron thiocyanate',abs:[.5,9,11]}, I2:{p:'a',name:'iodine',abs:[.6,3.4,9]}, I2st:{p:'a',name:'starch-iodine',abs:[20,18,12]},
   MnO4:{p:'a',name:'permanganate',abs:[3,14,3.4]}, PbI2aq:{p:'a',name:'lead iodide'},
   Ag:{p:'a',name:'silver(I) ions'}, cabbage:{p:'a',name:'red cabbage juice',ind:1},
-  Cl2:{p:'v',name:'chlorine',col:'#b9d64a'}, CO2v:{p:'v',name:'carbon dioxide'}, Cl2aq:{p:'a',name:'chlorine water',abs:[.25,.05,.55]}, OCl:{p:'a',name:'bleach'}, HClaq:{p:'a',name:'hydrogen chloride'},
+  Cl2:{p:'v',name:'chlorine',col:'#b9d64a'}, syrup:{p:'a',name:'flavouring',abs:[.02,.6,2.6]}, CO2v:{p:'v',name:'carbon dioxide'}, Cl2aq:{p:'a',name:'chlorine water',abs:[.25,.05,.55]}, OCl:{p:'a',name:'bleach'}, HClaq:{p:'a',name:'hydrogen chloride'},
   ZnNH3:{p:'a',name:'tetraamminezinc(II) complex'}, Cr2O7:{p:'a',name:'dichromate',abs:[.1,2,9]}, CrO4:{p:'a',name:'chromate',abs:[.03,.25,4]}, Cr3:{p:'a',name:'chromium(III) ions',abs:[3.2,.9,2.4]}, CrOH4:{p:'a',name:'chromite',abs:[3,.8,2.2]},
   Bened:{p:'a',name:"Benedict's reagent",abs:[2.3,.6,.05]}, Biuret:{p:'a',name:'biuret reagent',abs:[1.1,.35,.03]}, BiuP:{p:'a',name:'protein-copper complex',abs:[1.5,3.2,.45]}, protein:{p:'a',name:'egg white'}, glucose:{p:'a',name:'glucose'}, borax:{p:'a',name:'borax'},
   phph:{p:'a',name:'phenolphthalein',ind:1}, litmus:{p:'a',name:'litmus',ind:1}, univ:{p:'a',name:'universal indicator',ind:1}, starch:{p:'a',name:'starch'}, soap:{p:'a',name:'washing-up liquid',abs:[.03,.02,.12]},
@@ -97,7 +96,7 @@ export const CHEMICALS = [
   {id:'cacl2',name:'Calcium chloride solution',f:'CaCl₂',shelf:'liquid',liq:'#dfe8ea',give:{H2O:1,Ca:.5,Cl:1}},
   {id:'ethanol',name:'Ethanol',f:'C₂H₅OH',shelf:'liquid',liq:'#e2ebee',warn:1,give:{EtOH:1.2}},
   {id:'ethanoic',name:'Ethanoic acid',f:'CH₃COOH',shelf:'cupboard',liq:'#e6ebe8',warn:1,give:{HAcL:1}},
-  {id:'fizzy',name:'Fizzy drink',f:'CO₂ + H₂O',shelf:'liquid',liq:'#f0b52a',give:{H2O:1.4,CO2aq:1,sugarAq:.2}},
+  {id:'fizzy',name:'Fizzy drink',f:'CO₂ + H₂O',shelf:'liquid',liq:'#f0b52a',give:{H2O:1.4,CO2aq:1,syrup:.2}},
   {id:'egg',name:'Egg white',f:'protein',shelf:'liquid',liq:'#ece9d8',give:{H2O:.8,protein:1}},
   {id:'pva',name:'PVA glue',f:'(C₂H₄O)ₙ',shelf:'liquid',liq:'#fafaf6',give:{H2O:.8,PVA:.6}},
   {id:'borax',name:'Borax solution',f:'Na₂B₄O₇',shelf:'cupboard',liq:'#e2eaea',warn:1,give:{H2O:.8,borax:.4}},
@@ -183,11 +182,10 @@ export const ROWS = [
   {id:'chalk-a',needs:{CaCO3p:1,HAc:2},makes:{Ca:1,Ac:2,CO2:1},rate:.3,t:'The cloud clears',why:'Vinegar dissolves the fine chalk.'},
   {id:'cuco3-h',needs:{CuCO3:1,H:2},makes:{Cu:1,CO2:1},rate:.3,t:'Green powder, blue liquid',eq:'Cu₂(OH)₂CO₃ + 4HCl → 2CuCl₂ + 3H₂O + CO₂',why:'Acid fizzes the carbonate away and leaves copper(II) ions in the water.',book:'cuco3-acid',also:{CuCO3:'CuCO3p'}},
   {id:'cuco3-a',needs:{CuCO3:1,HAc:2},makes:{Cu:1,Ac:2,CO2:1},rate:.08,t:'Green powder, blue liquid',why:'Vinegar does it too, only slower.',book:'cuco3-acid',also:{CuCO3:'CuCO3p'}},
-  {id:'pbco3-h',needs:{PbCO3:1,H:2},makes:{Pb:1,CO2:1},rate:.4,eq:'PbCO₃ + 2H⁺ → Pb²⁺ + H₂O + CO₂',danger:'Lead is poisonous. Gloves, and no sink.',t:'White solid fizzes and dissolves in acid',why:'',dull:1},
   {id:'fes-h',needs:{FeS:1,H:2},makes:{Fe2:1,H2S:1},rate:.13,t:'Rotten eggs',eq:'FeS + 2HCl → FeCl₂ + H₂S',why:'Acid frees hydrogen sulphide, the same gas that rotting eggs give off.',danger:'It is poisonous, and at high levels you stop smelling it. Fume cupboard only.',stink:'rotten eggs: hydrogen sulphide',book:'h2s'},
 
   // --- metals and acid
-  {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen. Try a flame.',book:'metal-acid',danger:'Hydrogen burns. A teacher lights it, a little at a time.'},
+  {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen.',book:'metal-acid',danger:'Hydrogen burns. A teacher lights it, a little at a time.'},
   {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid. Try a flame at the mouth.',danger:'Hydrogen burns. A teacher lights it, a little at a time.',book:'metal-acid'},
   {id:'fe-h',needs:{FeM:1,H:2},makes:{Fe2:1,H2:1},rate:.05,t:'Iron fizzes slowly',eq:'Fe + 2HCl → FeCl₂ + H₂',why:'Iron is less eager than zinc, so the bubbles come slowly and the water turns faintly green.',book:'metal-acid'},
   {id:'mg-a',needs:{MgM:1,HAc:2},makes:{Mg:1,Ac:2,H2:1},rate:.12,t:'Magnesium in vinegar',why:'Weak acid, same gas: hydrogen, a little slower.',book:'metal-acid'},
@@ -265,7 +263,7 @@ export const ROWS = [
   {id:'golden',needs:{PbI2aq:1},maxT:62,makes:{PbI2X:1},rate:.05,t:'Golden rain',why:'As the water cools it cannot hold the lead iodide, which falls as glittering gold plates.',danger:'Lead is poisonous. Gloves, and no sink.',book:'golden'},
   {id:'pb-h2s',needs:{Pb:1,H2Saq:1},makes:{PbS:1,H:2},t:'Black at once',why:'Lead grabs the sulphur. Damp lead paper is the old test for this gas.',danger:'Lead is poisonous. Gloves, and no sink.',book:'black-sulphide',eq:'Pb²⁺ + H₂S → PbS + 2H⁺'},
   {id:'pb-so4',needs:{Pb:1,SO4:1},makes:{PbSO4:1},t:'Dense white',why:'Lead sulphate does not dissolve. It is what coats the plates of a flat car battery.',danger:'Lead is poisonous. Gloves, and no sink.',eq:'Pb²⁺ + SO₄²⁻ → PbSO₄'},
-  {id:'pb-cl',needs:{Pb:1,Cl:2},makes:{PbCl2:1},t:'White solid',why:'Lead chloride hardly dissolves in cold water, though it does in hot.',danger:'Lead is poisonous. Gloves, and no sink.',eq:'Pb²⁺ + 2Cl⁻ → PbCl₂'},
+  {id:'pb-cl',needs:{Pb:1,Cl:2},makes:{PbCl2:1},t:'White solid',why:'Lead chloride dissolves only a little in cold water, much more in hot.',danger:'Lead is poisonous. Gloves, and no sink.',eq:'Pb²⁺ + 2Cl⁻ → PbCl₂'},
   {id:'pbcl2-i',needs:{PbCl2:1,I:2},makes:{PbI2:1,Cl:2},rate:.4,t:'White turns yellow',why:'Lead iodide dissolves even less than lead chloride, so the lead changes partner.',danger:'Lead is poisonous. Gloves, and no sink.',book:'yellow',eq:'PbCl₂ + 2I⁻ → PbI₂ + 2Cl⁻'},
   {id:'pbcl2-hot',needs:{PbCl2:1},minT:82,w:{H2O:1.5},makes:{Pb:1,Cl:2},rate:.15,t:'It dissolves when hot',why:'Lead chloride dissolves in hot water and comes back as it cools.',eq:'PbCl₂ → Pb²⁺ + 2Cl⁻'},
   {id:'pb-co3',needs:{Pb:1,CO3:1},makes:{PbCO3:1},t:'White solid',why:'Lead carbonate does not dissolve. Painters once used basic lead carbonate, called white lead, as paint.',danger:'Lead is poisonous. Gloves, and no sink.'},
@@ -278,7 +276,7 @@ export const ROWS = [
   {id:'feoh2-a',needs:{FeOH2:1,HAc:2},makes:{Fe2:1,Ac:2},rate:.5,t:'Pale green solid dissolves in vinegar to give iron(II) acetate',why:'',dull:1,eq:'Fe(OH)₂ + 2CH₃COOH → Fe(CH₃COO)₂ + 2H₂O'},
   {id:'cr-a',needs:{CrO4:2,HAc:2},makes:{Cr2O7:1,Ac:2},t:'Yellow turns orange',why:'Vinegar is acid enough, but slowly.',eq:'2CrO₄²⁻ + 2CH₃COOH → Cr₂O₇²⁻ + 2CH₃COO⁻ + H₂O',rate:.12},
   {id:'pboh-h',needs:{PbOH2:1,H:2},makes:{Pb:1},eq:'Pb(OH)₂ + 2H⁺ → Pb²⁺ + 2H₂O',t:'White solid dissolves in acid to give colourless lead(II) ions',why:'',dull:1,danger:'Lead is poisonous.'},
-  {id:'pboh4-h',needs:{PbOH4:1,H:1},makes:{PbOH2:1},t:'Clear liquid clouds white as acid goes in: lead hydroxide falls out',why:'',dull:1},
+  {id:'pboh4-h',needs:{PbOH4:1,H:1},makes:{PbOH2:1},t:'Clear liquid clouds white as acid goes in: lead hydroxide falls out',why:'',dull:1,danger:'Lead is poisonous. Gloves, and no sink.'},
 
   // --- silver
   {id:'ag-i',needs:{Ag:1,I:1},makes:{AgI:1},t:'Pale yellow solid',eq:'Ag⁺ + I⁻ → AgI',why:'Silver iodide. Silver salts turn dark in light, which is how film photographs began.'},
@@ -373,7 +371,7 @@ export const ROWS = [
 
   // --- salt to baking soda to washing soda
   {id:'solvay',needs:{Na:1,HCO3:1},w:{NH4:.2,Cl:.3},conc:.07,makes:{NaHCO3s:1},rate:.12,t:'Baking soda from salt',eq:'NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl',why:'Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this.',danger:'Ammonia burns the eyes and throat. A teacher runs this one.',book:'solvay'},
-  {id:'bicarb-heat',needs:{NaHCO3s:2},dry:1,minT:110,makes:{Na2CO3s:1,CO2:1,steam:1},rate:.16,t:'Soda ash',eq:'2NaHCO₃ → Na₂CO₃ + H₂O + CO₂',why:'Heat drives water and carbon dioxide out of baking soda. In a cake those bubbles make it rise.',book:'washing-soda'},
+  {id:'bicarb-heat',needs:{NaHCO3s:2},dry:1,minT:110,makes:{Na2CO3s:1,CO2:1,steam:1},rate:.16,t:'Soda ash',eq:'2NaHCO₃ → Na₂CO₃ + H₂O + CO₂',why:'Heat drives water and carbon dioxide out of baking soda.',book:'washing-soda'},
 
   // --- the lime circle
   {id:'lime-burn',needs:{CaCO3:1},dry:1,minT:800,makes:{CaO:1,CO2:1},rate:.05,t:'Quicklime',eq:'CaCO₃ → CaO + CO₂',why:'Fierce heat shakes carbon dioxide out of limestone and leaves quicklime. Cement works do this in kilns.',danger:'Very hot; quicklime burns wet skin.',book:'quicklime'},
@@ -436,7 +434,7 @@ export const FLAMES = [
   {id:'fl-iron',any:['FeM'],col:'#ffc46b',sparks:1,book:'f-iron',t:'Iron sparks',why:'Tiny specks of iron burn in the air. That is what a sparkler is.'},
   {id:'fl-sodium',any:['Na','NaM','NaCls','NaHCO3s','Na2CO3s'],col:'#ffb01f',book:'f-na',t:'Yellow-orange: sodium',why:'Hot sodium gives off yellow-orange light. Old street lamps used it, and it hides other colours.'},
   {id:'fl-lithium',any:['Li','LiM'],col:'#ff1f3d',book:'f-li',t:'Crimson: lithium',why:'Heat lifts the electrons in lithium. As they fall back, they give off red light.'},
-  {id:'fl-copper',any:['Cu','CuCO3','CuSO4X','CuSO4A','CuNH3','CuOH2','CuCO3p'],col:'#1fe0a4',book:'f-cu',t:'Blue-green: copper',why:'Hot copper gives off green and blue light. Fireworks use it.'},
+  {id:'fl-copper',any:['Cu','CuCO3','CuSO4X','CuSO4A','CuNH3','CuOH2','CuCO3p'],col:'#1fe0a4',book:'f-cu',t:'Blue-green: copper',why:'Copper compounds in a flame give green and blue light. Fireworks use them.'},
   {id:'fl-calcium',any:['Ca','CaCO3','CaCO3p','CaO','CaOH2'],min:.04,col:'#ff5a2a',book:'f-ca',t:'Brick red: calcium',why:'Hot calcium gives off orange-red light. It is duller than the red of lithium.'},
   {id:'fl-potassium',any:['K','KM','KCls','KMnO4s','alum','alumX'],col:'#c79bff',book:'f-k',t:'Lilac: potassium',why:'Hot potassium gives off pale lilac light. Blue glass helps to see it.'},
 ];
@@ -444,18 +442,18 @@ export const FLAMES = [
 // The notebook, in page order. hint is what a locked line says; mix is the pair on the DO NOT MIX card.
 export const BOOK = [
   {g:'Bang and burn',e:[
-    ['na-water','Sodium meets water','A soft grey metal hates water',['sodium','water'],'Behind a screen, with a speck of metal, or not at all.'],
-    ['k-water','Potassium meets water','Its bigger cousin is worse',['potassium','water'],'A real lab never does this. Behind a screen.'],
+    ['na-water','Sodium meets water','A soft grey metal hates water',['sodium','water'],'Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection.'],
+    ['k-water','Potassium meets water','Its bigger cousin is worse',['potassium','water'],'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen.'],
     ['li-water','Lithium meets water','The calm one of the family',['lithium','water']],
     ['pop','Squeaky pop','Metal in acid, then a flame at the mouth',['zinc','hcl','splint'],'Hydrogen burns. A teacher lights it, a little at a time.'],
     ['mg','Blinding white','A shiny ribbon and a flame',['magnesium','splint'],'Burning magnesium is very bright. Teacher only, with eye protection; do not look straight at it.'],
     ['blue-flame','The flame you can miss','A flame you can barely see',['ethanol','splint'],'Ethanol burns with a nearly invisible flame. A teacher only, a small amount in a glass.'],
-    ['spit','The spit','Acid goes into water, never the other way round',['h2so4','water']]]},
+    ['spit','The spit','Acid goes into water, never the other way round.',['h2so4','water'],'Concentrated acid gets very hot and spits. Teacher only, with goggles.']]},
   {g:'Stinks',e:[
-    ['h2s','Rotten eggs','A black lump and any acid',['fes','hcl'],'Rotten-egg gas is poisonous. Fume cupboard only.'],
+    ['h2s','Rotten eggs','A black lump and a dilute acid.',['fes','hcl'],'Rotten-egg gas is poisonous. Fume cupboard only.'],
     ['so2','Struck matches','Something yellow that burns with a blue flame',['sulphur','splint'],'Sulphur dioxide chokes. Fume cupboard only.'],
     ['ammonia','Sharp and stinging','Warm an ammonia solution gently',['ammonia','burner'],'Ammonia burns the eyes and throat. Fume cupboard only.'],
-    ['hcl-gas','Choking fumes','Table salt and the strongest acid',['salt','h2so4'],'Hydrogen chloride burns the nose and lungs. Fume cupboard only.'],
+    ['hcl-gas','Choking fumes','Table salt and a strong acid that does not evaporate easily.',['salt','h2so4'],'Hydrogen chloride burns the nose and lungs. Fume cupboard only.'],
     ['white-smoke','Smoke from two clear gases','Where do two clear gases meet?',['salt','h2so4','ammonia','tube'],'Both gases choke. Fume cupboard only.'],
     ['smoke','The solid that turns to smoke','Heat a white powder that never melts',['nh4cl','burner'],'The fumes sting. Fume cupboard only.'],
     ['ester','Pear drops','An alcohol, an acid, a helper and gentle warmth',['ethanol','ethanoic','h2so4','bath']],
@@ -463,13 +461,13 @@ export const BOOK = [
   {g:'Colour',e:[
     ['pink','Hot pink','A clear dye and an alkali',['phph','naoh']],
     ['litmus','Red and blue','Show one dye an acid, then an alkali',['litmus','vinegar','naoh']],
-    ['rainbow','The rainbow','One dye, six colours',['univ','hcl','naoh']],
+    ['rainbow','The rainbow','One dye, six colours.',['univ','hcl','naoh']],
     ['cabbage','Kitchen rainbow','Cabbage juice, an acid, an alkali',['cabbage','vinegar','naoh']],
     ['iron-yellow','Green iron goes yellow','Pale green iron, acid, peroxide',['feso4','hcl','peroxide']],
     ['bleached','The colour is wiped out','A dye and a green gas',['water','litmus','chlorine'],'Chlorine is a poison gas. Fume cupboard only.'],
-    ['orange-green','Orange turns green','How the first breath testers worked',['dichromate','hcl','ethanol'],'Dichromate is poisonous and can cause cancer. A teacher handles it.'],
+    ['orange-green','Orange turns green','How the first breath testers worked',['dichromate','h2so4d','ethanol'],'Dichromate is poisonous and can cause cancer. A teacher handles it.'],
     ['benedict','Is there sugar?','A blue reagent, a sugar, a hot bath',['benedict','glucose','bath'],'Copper salts are harmful. Hot bath, never a flame.'],
-    ['biuret','Is there protein?','A pale blue reagent and an egg',['biuret','egg']],
+    ['biuret','Is there protein?','A pale blue reagent and an egg.',['biuret','egg'],'The reagent is a strong alkali with a copper salt in it. Goggles on.'],
     ['iodoform','The hospital smell','Free the iodine, then alkali and alcohol',['ki','hcl','peroxide','naoh','ethanol','bath']],
     ['blood','Blood red','Yellow iron and a clear liquid',['fecl3','kscn']],
     ['royal-blue','Royal blue','Keep adding ammonia to blue',['cuso4','ammonia']],
@@ -477,19 +475,19 @@ export const BOOK = [
     ['yellow','Sudden yellow','Two clear liquids',['pbno3','ki'],'Lead is poisonous. Gloves, and no sink.'],
     ['purple-gone','Purple vanishes','Purple, acid and pale green iron',['kmno4','water','h2so4d','feso4']],
     ['cu-iodide','Blue turns muddy','Blue copper meets an iodide',['cuso4','ki']],
-    ['endpoint','The exact drop','Stop at the first faint pink that stays after swirling',['hcl','naoh','phph','burette']]]},
+    ['endpoint','The exact drop','Stop at the first faint pink that stays after swirling.',['hcl','naoh','phph','burette']]]},
   {g:'Fizz and foam',e:[
     ['paste','Elephant toothpaste','Peroxide, soap, iodide',['peroxide','soap','ki'],'Use weak peroxide and wear goggles. The strong kind burns skin.'],
     ['volcano','Volcano','From the kitchen: a powder and a sour liquid',['bicarb','vinegar']],
     ['shake','Shaken fizzy drink','You already know this one',['fizzy','shake']],
-    ['snake','The black snake','Sugar and the strongest acid',['sugar','h2so4'],'The fumes sting and the acid burns skin. Fume cupboard only.'],
+    ['snake','The black snake','Sugar and a strong dehydrating acid.',['sugar','h2so4'],'The fumes sting and the acid burns skin. Fume cupboard only.'],
     ['marble','Marble fizzes','Acid rain on a statue',['marble','hcl']],
-    ['metal-acid','Metal in acid','A reactive metal, like magnesium or zinc',['magnesium','hcl']],
+    ['metal-acid','Metal in acid','A reactive metal, like magnesium or zinc.',['magnesium','hcl']],
     ['catalyst','Helper that is never used up','Make peroxide fall apart',['peroxide','ki']],
     ['ferment','Yeast wakes up','Something alive, something sweet',['yeast','sugar','water']],
     ['catalase','The potato foams','A vegetable and a weak bleach',['potato','peroxide']],
     ['co2-out','The flame goes out','A flame above fizzing marble',['marble','hcl','splint']],
-    ['relight','The splint bursts to life','A glowing splint above fizzing peroxide',['peroxide','ki','splint']],
+    ['relight','The splint bursts to life','A glowing splint above fizzing peroxide.',['peroxide','ki','splint']],
     ['o2-made','Crackling oxygen','Heat the purple powder dry',['kmno4','burner'],'Never heat permanganate with anything that burns. A teacher heats it behind a screen.']]},
   {g:'Solids from nowhere',e:[
     ['cu-jelly','Pale blue jelly','Blue copper and an alkali',['cuso4','naoh']],
@@ -500,7 +498,7 @@ export const BOOK = [
     ['green-black','Green turns black','Heat a green powder',['cuco3','burner']],
     ['curds','White curds','Salt meets silver',['salt','water','agno3']],
     ['silver-tree','The silver tree','Leave copper in silver nitrate',['copper','agno3']],
-    ['plating','Copper from the blue','Put iron in the blue',['iron','cuso4']],
+    ['plating','Copper from the blue','Put iron in the blue.',['iron','cuso4']],
     ['slime','Slime','Glue and a borate',['pva','borax']],
     ['plaster','Plaster sets','A white powder and water, then wait',['plaster','water']],
     ['bleaching','Bleaching powder','Slaked lime soaks up a green gas',['quicklime','water','chlorine'],'Chlorine is a poison gas. Fume cupboard only.'],
@@ -518,8 +516,8 @@ export const BOOK = [
   {g:'What one thing becomes',e:[
     ['fes','Iron takes sulphur','Heat a grey powder with a yellow one',['iron','sulphur','burner'],'Sulphur burns to choking gas. Fume cupboard only.'],
     ['salt-made','Table salt, the hard way','A metal that burns bright, and a poison gas',['sodium','chlorine','burner'],'Chlorine is a poison gas. Fume cupboard only.'],
-    ['electro','Salt water comes apart','Put a battery across it',['salt','water','battery'],'Chlorine forms at one rod. Fume cupboard only.'],
-    ['solvay','Baking soda from salt','Salt water, ammonia, and gas from marble',['salt','water','ammonia','co2gas'],'Ammonia burns the eyes and throat. A teacher runs this one.'],
+    ['electro','Salt water comes apart','Put a battery across it.',['salt','water','battery'],'Chlorine forms at one rod and hydrogen at the other. Fume cupboard only.'],
+    ['solvay','Baking soda from salt','Salt water, ammonia, and gas from marble',['salt','water','ammonia','co2gas','tube'],'Ammonia burns the eyes and throat. A teacher runs this one.'],
     ['washing-soda','Soda ash','Heat baking soda dry',['bicarb','burner']],
     ['quicklime','Quicklime','Roast marble, very hot',['marble','burner'],'Very hot; quicklime burns wet skin.'],
     ['slaked','Slaked lime','Give quicklime a drink',['quicklime','water']],
@@ -536,9 +534,8 @@ export const BOOK = [
     ['f-iron','Iron sparks','Loop: a grey powder',['iron','loop']]]},
 ];
 BOOK.push({g:'The wet floor',e:[
-    ['w-dry','Rubber soles are not protection','Chappals on, everything dry',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','A very dangerous way to stand','No chappals, one puddle',[]],
-    ['w-tap','Chappals did not help','A metal tap is another road to earth',[]],['w-both','Nothing trips','A breaker cannot stop this one',[]],['w-fuse','The fuse did nothing','A fuse guards the wire, not you',[]],['w-rccb','A jolt, then off','Fit the box that counts what comes back',[]],['w-earth','You felt little or nothing, because the fault took the earth wire','Give the fault an easier road than you',[]]]});
-for(const g of BOOK) g.e=g.e.filter(e=>!HOLD.has('page-'+e[0])); // only pages that reviewers have passed
+    ['w-dry','Rubber only helps while everything stays dry: a wet floor, a metal tap or a second wire changes that','Chappals on, everything dry.',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','A very dangerous way to stand','No chappals, one puddle',[]],
+    ['w-tap','Chappals did not help','A metal tap can be another road to earth, if its pipes are earthed.',[]],['w-both','Nothing trips','A breaker cannot stop this one.',[]],['w-fuse','The fuse did nothing','A fuse guards the wire, not you.',[]],['w-rccb','A jolt, then off','Fit the box that counts what comes back',[]],['w-earth','You felt little or nothing, because the fault took the earth wire','Give the fault an easier road to earth than your body is.',[]]]});
 export const BOOK_IDS = BOOK.flatMap(g=>g.e.map(e=>e[0]));
 
 // What the DO NOT MIX card dares you to do, in order. Every one ends in something worth seeing.
@@ -568,15 +565,15 @@ export const PAGE = Object.fromEntries(BOOK.flatMap(g=>g.e.map(([id,name,hint,mi
 // Pairs this bench refuses. has: what is in the glass; the bottle never gets to pour.
 // a glass holding any of a refuses the bottles in b; a2 and b2 are the same pair the other way round.
 export const REFUSE = [
-  {id:'x-alkali-acid',a:['H2SO4c'],b:['sodium','potassium','lithium'],a2:['NaM','KM','LiM'],b2:['h2so4'],why:'Concentrated sulphuric acid and sodium, potassium or lithium react violently, and the hydrogen can ignite.'},
+  {id:'x-alkali-acid',a:['H2SO4c'],b:['sodium','potassium','lithium'],a2:['NaM','KM','LiM'],b2:['h2so4'],why:'Concentrated sulphuric acid and sodium, potassium or lithium react violently and give off poisonous gases.'},
   {id:'x-k-cl2',a:['Cl2'],b:['potassium','lithium'],a2:['KM','LiM'],b2:['chlorine'],why:'Potassium and lithium burn fiercely in chlorine, which is a poison gas.'},
-  {id:'x-cl2-nh3',a:['Cl2','Cl2aq'],b:['ammonia'],a2:['NH3'],b2:['chlorine'],why:'Chlorine and ammonia make chloramine, and in excess nitrogen trichloride, which can explode.'},
+  {id:'x-cl2-nh3',a:['Cl2','Cl2aq'],b:['ammonia'],a2:['NH3'],b2:['chlorine'],why:'Chlorine and ammonia make chloramine. With excess chlorine, nitrogen trichloride forms, which can explode.'},
   {id:'ocl-nh3',a:['OCl'],b:['ammonia'],why:'Not on this bench: bleach and ammonia make chloramine, a choking gas.'},
-  {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Strong acid on metal gives off choking gas and spits. Water it down first: water in the glass, then the acid.'},
+  {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on a metal or iron sulphide gives off choking gas and spits. Water it down first: water in the glass, then the acid.'},
   {id:'x-zn-s',dry:1,a:['ZnM','MgM'],b:['sulphur'],a2:['S','Smelt'],b2:['zinc','magnesium'],why:'Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns.'},
   {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O'],b:['ammonia'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
   {id:'x-nh3-ag',a:['NH3','CuNH3'],b:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
-  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','potato','ethanol','ethanoic','fizzy'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','Potato','EtOH','HAcL'],b2:['kmno4'],why:'Permanganate is an oxidiser. Dry, with fuel or strong acid, it can catch fire or explode.'},
+  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','potato','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','Potato','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. Dry, with fuel or strong acid, it can catch fire or explode.'},
 ];
 
 // What happens when you push it. why is what the caption says; the engine decides when.
@@ -602,7 +599,7 @@ export const SLIPS = {
 export const FIRES = {
   EtOH:{name:'Ethanol is on fire',flame:'blue',col:'#4f8dff',tip:'#a9ccff',faint:.62,lid:[1,'No air, no fire. Covering is the first thing to try on a small fire in a glass.'],sand:[1,'Sand shuts out the air.'],co2:[1,'Carbon dioxide pushes the air away and leaves nothing behind.'],water:[-1,'The water spread the burning ethanol, so now the bench is on fire too. Cover it instead.'],wait:'It has nearly run out of fuel. Do not leave it: cover the glass, and keep everyone back.'},
   Pool:{name:'The bench is on fire',flame:'blue',col:'#4f8dff',tip:'#a9ccff',faint:.8,lid:[1,'A fire blanket: no air, no fire.'],lidName:'fire blanket',sand:[1,'Sand soaks up the liquid and shuts out the air.'],co2:[1,'Carbon dioxide pushes the air away and leaves nothing behind.'],water:[-1,'Burning liquid rides on the water and spreads. Smother it instead.'],wait:'A bench fire does not stop by itself. Cover it and keep back.'},
-  S:{name:'Sulphur is on fire',flame:'blue',col:'#3f5cff',tip:'#7f8dff',faint:.85,lid:[1,'No air, no fire. The lid also stops the choking gas.'],sand:[1,'It is covered, so the air cannot reach it.'],co2:[1,'Carbon dioxide pushes the air away. The choking gas is still about, so keep back.'],water:[0,'Water does not put it out. A splash only scatters burning sulphur. Cover it instead.'],wait:'It burned away. The gas it made is the bigger problem.'},
+  S:{name:'Sulphur is on fire',flame:'blue',col:'#3f5cff',tip:'#7f8dff',faint:.85,lid:[1,'No air, no fire. The lid also stops the choking gas.'],sand:[1,'It is covered, so the air cannot reach it.'],co2:[1,'Carbon dioxide pushes the air away. The choking gas is still about, so keep back.'],water:[-1,'A hard jet of water scatters burning sulphur and spreads it. Cover it instead.'],wait:'It burned away. The gas it made is the bigger problem.'},
   Mg:{name:'Magnesium is on fire',flame:'white',col:'#ffffff',tip:'#ffffff',faint:1,lid:[0,'A lid is no match for a metal this hot. Dry sand.'],sand:[1,'Dry sand is right for a burning metal.'],co2:[-1,'Magnesium keeps burning in carbon dioxide. It tears the oxygen out of it.'],water:[-2,'Burning magnesium tears water apart, and the hydrogen flares up. Dry sand, always.'],wait:'It burned away to white ash.'},
 };
 
@@ -640,4 +637,4 @@ export const SAYS = {
   alkali:{t:'Not on this bench',why:'Heated in open air, this metal catches fire.'},
 };
 // What gives each mystery bottle away. Shown after three wrong guesses, and with the answer.
-export const CLUES = {water:'Clear and colourless. Indicators stay the same, and no salt or alkali changes it.',hcl:'Universal indicator goes red, and marble fizzes hard.',naoh:'Pink with phenolphthalein, and a yellow-orange flame.',ammonia:'Pink with phenolphthalein, and plenty of it turns copper sulphate royal blue.',vinegar:'An acid, but a weak one: marble fizzes slowly.',limewater:'An alkali that goes milky when you blow into it.',peroxide:'Potassium iodide makes it fizz.',ki:'Lead nitrate turns it bright yellow.',licl:'The flame is crimson.',agno3:'A pinch of salt turns it into white curds.',cacl2:'The flame is brick red, and soda ash turns it white.',pbno3:'Potassium iodide turns it bright yellow.'};
+export const CLUES = {water:'Clear and colourless. Neutral: universal indicator stays green.',hcl:'Universal indicator goes red, and marble fizzes hard.',naoh:'Pink with phenolphthalein, and a yellow-orange flame.',ammonia:'Pink with phenolphthalein, and plenty of it turns copper sulphate royal blue.',vinegar:'An acid, but a weak one: marble fizzes slowly.',limewater:'An alkali that goes milky when you blow into it.',peroxide:'Potassium iodide makes it fizz.',ki:'Lead nitrate turns it bright yellow.',licl:'The flame is crimson.',agno3:'A pinch of salt turns it into white curds.',cacl2:'The flame is brick red, and soda ash turns it white.',pbno3:'Potassium iodide turns it bright yellow.'};

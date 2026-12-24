@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
+Made by tools/table.mjs. frozen-ok: 473, fixed-in-round-3: 42.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | k-etoh | frozen-ok | reaction | potassium + ethanol -> potassium ethoxide + hydrogen (with ethanol) · 2K + 2C₂H₅OH → 2C₂H₅OK + H₂ | Potassium in ethanol. It fizzes faster than sodium does, but ethanol is still much gentler than water. WARNING: Potassium can light its own hydrogen. Dry sand if it does, never water. |  |
 | li-etoh | frozen-ok | reaction | lithium + ethanol -> lithium ethoxide + hydrogen (with ethanol) · 2Li + 2C₂H₅OH → 2C₂H₅OLi + H₂ | Lithium in ethanol. A slow stream of hydrogen bubbles. |  |
 | na-cl2 | frozen-ok | reaction | sodium + chlorine -> salt + white smoke (when heated) · 2Na + Cl₂ → 2NaCl | Metal and poison gas make table salt. Each sodium atom hands one electron to a chlorine atom, and the two cling together as salt. WARNING: Chlorine is a poison gas and burning sodium spits. A teacher does this in a fume cupboard. | S01 |
-| na-cl2-lit | fixed-in-round-2 | reaction | sodium + chlorine -> sodium chloride (lit; burns) · 2Na + Cl₂ → 2NaCl | The sodium catches. Now it is warm enough to burn in the chlorine. WARNING: Chlorine is a poison gas. Fume cupboard only. | S01 |
+| na-cl2-lit | frozen-ok | reaction | sodium + chlorine -> sodium chloride (lit; burns) · 2Na + Cl₂ → 2NaCl | The sodium catches. Now it is warm enough to burn in the chlorine. WARNING: Chlorine is a poison gas. Fume cupboard only. | S01 |
 | fe-cl2 | frozen-ok | reaction | iron filings + chlorine -> iron(III) ions + chloride + brown smoke (above 200 C; dry) · 2Fe + 3Cl₂ → 2FeCl₃ | Iron glows in chlorine. Hot iron burns in chlorine to brown iron(III) chloride. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
 | mg-cl2 | frozen-ok | reaction | magnesium + chlorine -> magnesium chloride + white smoke (dry; when heated) · Mg + Cl₂ → MgCl₂ | Magnesium burns in chlorine. Hot magnesium gives its electrons to chlorine and leaves white magnesium chloride. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
 | cl2-lime | frozen-ok | reaction | slaked lime + chlorine -> bleaching powder · 2Cl₂ + 2Ca(OH)₂ → CaCl₂ + Ca(OCl)₂ + 2H₂O | Bleaching powder. Slaked lime soaks up chlorine. The powder it makes whitens cloth and cleans drinking water. WARNING: Chlorine is a poison gas. Fume cupboard only. | S09 |
@@ -27,13 +27,13 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | salt-acid | frozen-ok | reaction | salt + concentrated sulphuric acid -> sodium hydrogensulphate + hydrogen chloride · NaCl + H₂SO₄ → NaHSO₄ + HCl | Steamy, choking fumes. Strong acid drives hydrogen chloride gas out of salt. It smokes in damp air. WARNING: It burns the nose and lungs. Fume cupboard only. SMELL: sharp and choking: hydrogen chloride |  |
 | blue-dry | frozen-ok | reaction | copper sulphate crystals -> dry copper sulphate (with concentrated sulphuric acid) | Blue crystals go white. The acid takes the water that was locked inside the crystals. Without it the blue is gone. | W31 |
 | conc-carb | frozen-ok | reaction | marble + concentrated sulphuric acid -> calcium sulphate + carbon dioxide | It fizzes, then stops. A skin of calcium sulphate grows over the marble and shuts the acid out. |  |
-| conc-cuco3 | fixed-in-round-2 | reaction | basic copper carbonate + concentrated sulphuric acid -> copper(II) sulphate + carbon dioxide + water · Cu₂(OH)₂CO₃ + 2H₂SO₄ → 2CuSO₄ + 3H₂O + CO₂ | Fizz. Acid breaks the carbonate and carbon dioxide comes off. |  |
-| conc-bicarb | fixed-in-round-2 | reaction | baking soda + concentrated sulphuric acid -> sodium sulphate + carbon dioxide + water · 2NaHCO₃ + H₂SO₄ → Na₂SO₄ + 2H₂O + 2CO₂ | Furious fizz. Acid breaks the bicarbonate and carbon dioxide rushes out. |  |
-| conc-metal | fixed-in-round-2 | reaction | copper metal + concentrated sulphuric acid -> copper sulphate + sulphur dioxide + water (hot) · Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O | Hot strong acid and copper give copper sulphate and choking sulphur dioxide. WARNING: Choking gas. Fume cupboard only. SMELL: struck matches: sulphur dioxide |  |
+| conc-cuco3 | frozen-ok | reaction | basic copper carbonate + concentrated sulphuric acid -> copper(II) sulphate + carbon dioxide + water · Cu₂(OH)₂CO₃ + 2H₂SO₄ → 2CuSO₄ + 3H₂O + CO₂ | Fizz. Acid breaks the carbonate and carbon dioxide comes off. |  |
+| conc-bicarb | frozen-ok | reaction | baking soda + concentrated sulphuric acid -> sodium sulphate + carbon dioxide + water · 2NaHCO₃ + H₂SO₄ → Na₂SO₄ + 2H₂O + 2CO₂ | Furious fizz. Acid breaks the bicarbonate and carbon dioxide rushes out. |  |
+| conc-metal | frozen-ok | reaction | copper metal + concentrated sulphuric acid -> copper sulphate + sulphur dioxide + water (hot) · Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O | Hot strong acid and copper give copper sulphate and choking sulphur dioxide. WARNING: Choking gas. Fume cupboard only. SMELL: struck matches: sulphur dioxide |  |
 | dilute | frozen-ok | reaction | concentrated sulphuric acid -> hydrogen ions + sulphate ions (heat) (with water) · H₂SO₄ → 2H⁺ + SO₄²⁻ | Strong acid into water. Mixing gives out a lot of heat. Acid goes into water, never the other way round. | P01 |
 | ester | frozen-ok | reaction | ethanol + ethanoic acid -> ethyl ethanoate + water (with concentrated sulphuric acid; warmed in a hot bath) · CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O | A smell of pear drops. An acid and an alcohol join into an ester. Esters are why fruit smells of fruit. The strong acid only helps. WARNING: Warm it in a hot bath. Over a flame the ethanol vapour catches fire. SMELL: pear drops: an ester | W65 |
 | iodoform | frozen-ok | reaction | ethanol + iodine + alkali -> iodoform (warmed) · C₂H₅OH + 4I₂ + 6NaOH → CHI₃ + HCOONa + 5NaI + 5H₂O | Yellow crystals that smell of hospitals. Iodine, alkali and ethanol make iodoform. Surgeons once dusted wounds with it. SMELL: old hospital: iodoform | O09 |
-| blue-over | fixed-in-round-2 | reaction | dry copper sulphate -> copper(II) oxide + sulphur trioxide (dry; strongly heated) · CuSO₄ → CuO + SO₃ | Overheated. The white powder has broken down into black copper oxide. | H05 |
+| blue-over | frozen-ok | reaction | dry copper sulphate -> copper(II) oxide + sulphur trioxide (dry; strongly heated) · CuSO₄ → CuO + SO₃ | Overheated. The white powder has broken down into black copper oxide. | H05 |
 | n1 | frozen-ok | reaction | acid + alkali -> salt + water · H⁺ + OH⁻ → H₂O | Acid meets alkali. They cancel out and leave a salt and water, a little warmer than before. | A01 |
 | n2 | frozen-ok | reaction | vinegar + alkali -> acetate + water | Vinegar meets alkali. They cancel out and leave a salt called an acetate, and water. | A02 |
 | n3 | frozen-ok | reaction | hydrogen ions + ammonia -> ammonium ions | Acid meets ammonia. They cancel out and leave an ammonium salt. The smell goes too. |  |
@@ -56,11 +56,10 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | marble-a | frozen-ok | reaction | marble + vinegar -> calcium acetate + carbon dioxide · CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + H₂O + CO₂ | Marble fizzes slowly. Vinegar is a weak acid, so the same reaction takes its time. | O20 |
 | chalk-h | frozen-ok | reaction | calcium carbonate + hydrochloric acid -> calcium chloride + carbon dioxide | The cloud clears. Acid dissolves the fine chalk. |  |
 | chalk-a | frozen-ok | reaction | calcium carbonate + vinegar -> calcium acetate + carbon dioxide | The cloud clears. Vinegar dissolves the fine chalk. |  |
-| cuco3-h | fixed-in-round-2 | reaction | basic copper carbonate + hydrogen ions -> copper(II) ions + carbon dioxide · Cu₂(OH)₂CO₃ + 4HCl → 2CuCl₂ + 3H₂O + CO₂ | Green powder, blue liquid. Acid fizzes the carbonate away and leaves copper(II) ions in the water. | C02 |
-| cuco3-a | fixed-in-round-2 | reaction | basic copper carbonate + vinegar -> copper(II) acetate + carbon dioxide | Green powder, blue liquid. Vinegar does it too, only slower. |  |
-| pbco3-h | fixed-in-round-2 | reaction | lead carbonate + dilute acid -> lead(II) ions + carbon dioxide · PbCO₃ + 2H⁺ → Pb²⁺ + H₂O + CO₂ | White solid fizzes and dissolves in acid. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| cuco3-h | frozen-ok | reaction | basic copper carbonate + hydrogen ions -> copper(II) ions + carbon dioxide · Cu₂(OH)₂CO₃ + 4HCl → 2CuCl₂ + 3H₂O + CO₂ | Green powder, blue liquid. Acid fizzes the carbonate away and leaves copper(II) ions in the water. | C02 |
+| cuco3-a | frozen-ok | reaction | basic copper carbonate + vinegar -> copper(II) acetate + carbon dioxide | Green powder, blue liquid. Vinegar does it too, only slower. |  |
 | fes-h | frozen-ok | reaction | iron sulphide + hydrogen ions -> iron(II) ions + hydrogen sulphide · FeS + 2HCl → FeCl₂ + H₂S | Rotten eggs. Acid frees hydrogen sulphide, the same gas that rotting eggs give off. WARNING: It is poisonous, and at high levels you stop smelling it. Fume cupboard only. SMELL: rotten eggs: hydrogen sulphide |  |
-| mg-h | fixed-in-round-2 | reaction | magnesium + hydrogen ions -> magnesium chloride + hydrogen · Mg + 2HCl → MgCl₂ + H₂ | Magnesium races. Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen. Try a flame. WARNING: Hydrogen burns. A teacher lights it, a little at a time. | M01 |
+| mg-h | fixed-in-round-3 | reaction | magnesium + hydrogen ions -> magnesium chloride + hydrogen · Mg + 2HCl → MgCl₂ + H₂ | Magnesium races. Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen. WARNING: Hydrogen burns. A teacher lights it, a little at a time. | M01 |
 | zn-h | frozen-ok | reaction | zinc + hydrogen ions -> zinc chloride + hydrogen · Zn + 2HCl → ZnCl₂ + H₂ | Zinc fizzes. The metal pushes hydrogen out of the acid. Try a flame at the mouth. WARNING: Hydrogen burns. A teacher lights it, a little at a time. | M02 |
 | fe-h | frozen-ok | reaction | iron filings + hydrogen ions -> iron(II) ions + hydrogen · Fe + 2HCl → FeCl₂ + H₂ | Iron fizzes slowly. Iron is less eager than zinc, so the bubbles come slowly and the water turns faintly green. | M03 |
 | mg-a | frozen-ok | reaction | magnesium + vinegar -> magnesium acetate + hydrogen | Magnesium in vinegar. Weak acid, same gas: hydrogen, a little slower. |  |
@@ -71,7 +70,7 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | fe-cu | frozen-ok | reaction | iron filings + copper(II) ions -> iron(II) ions + copper metal · Fe + CuSO₄ → FeSO₄ + Cu | Iron turns to copper colour. Iron goes into the water and copper comes out onto the iron. Blue fades to pale green. | M10 |
 | mg-pb | frozen-ok | reaction | magnesium + lead(II) ions -> magnesium(II) ions + lead metal | Grey lead appears. Magnesium is more reactive, so lead is pushed out as metal. |  |
 | zn-pb | frozen-ok | reaction | zinc + lead(II) ions -> zinc(II) ions + lead metal | A lead tree. Zinc is more reactive, so lead grows on it as grey feathers. |  |
-| mg-fe | fixed-in-round-2 | reaction | magnesium + iron(III) ions -> magnesium(II) ions + iron(II) ions · Mg + 2Fe³⁺ → Mg²⁺ + 2Fe²⁺ | Yellow fades to pale green. Magnesium gives electrons to iron(III), which becomes iron(II). |  |
+| mg-fe | frozen-ok | reaction | magnesium + iron(III) ions -> magnesium(II) ions + iron(II) ions · Mg + 2Fe³⁺ → Mg²⁺ + 2Fe²⁺ | Yellow fades to pale green. Magnesium gives electrons to iron(III), which becomes iron(II). |  |
 | zn-fe | frozen-ok | reaction | zinc + iron(III) ions -> zinc(II) ions + iron(II) ions · Zn + 2Fe³⁺ → Zn²⁺ + 2Fe²⁺ | Yellow fades to pale green. The metal hands electrons to the iron and turns iron(III) into iron(II). |  |
 | fe-fe | frozen-ok | reaction | iron filings + iron(III) ions -> iron(II) ions | Yellow fades to pale green. Iron metal turns iron(III) into iron(II), which is pale green. |  |
 | zn-i2 | frozen-ok | reaction | iodine -> iodide (with any of zinc, magnesium, iron filings) | (silent) |  |
@@ -81,11 +80,11 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | cu-oh | frozen-ok | reaction | copper(II) ions + hydroxide ions -> copper hydroxide · Cu²⁺ + 2OH⁻ → Cu(OH)₂ | Pale blue jelly. Copper hydroxide does not dissolve, so it falls out as a pale blue solid. | C03 |
 | cuoh-hot | frozen-ok | reaction | copper hydroxide -> copper oxide (above 78 C) · Cu(OH)₂ → CuO + H₂O | Blue turns black. Heat drives water out of copper hydroxide and leaves black copper oxide. | E04 |
 | cuoh-h | frozen-ok | reaction | copper hydroxide + hydrogen ions -> copper(II) ions | It dissolves. Acid turns the solid back into blue copper(II) ions in the water. |  |
-| cuoh-a | fixed-in-round-2 | reaction | copper hydroxide + vinegar -> copper(II) acetate | Pale blue solid dissolves in vinegar to give blue copper(II) acetate. |  |
+| cuoh-a | frozen-ok | reaction | copper hydroxide + vinegar -> copper(II) acetate | Pale blue solid dissolves in vinegar to give blue copper(II) acetate. |  |
 | cuo-h | frozen-ok | reaction | copper oxide + hydrogen ions -> copper(II) ions · CuO + 2H⁺ → Cu²⁺ + H₂O | Black powder, blue liquid. Acid slowly dissolves copper oxide. Warm it to go faster. |  |
-| cu-co3 | fixed-in-round-2 | reaction | copper(II) ions + carbonate -> basic copper carbonate · 2Cu²⁺ + CO₃²⁻ + 2OH⁻ → Cu₂(OH)₂CO₃ | Blue-green cloud. Basic copper carbonate does not dissolve, so it clouds the water. |  |
-| cu-hco3 | fixed-in-round-2 | reaction | copper(II) ions + hydrogencarbonate -> basic copper carbonate + carbon dioxide · 2Cu²⁺ + 2HCO₃⁻ + H₂O → Cu₂(OH)₂CO₃ + CO₂ + 2H⁺ | Fizz and a blue-green cloud. Basic copper carbonate falls out and carbon dioxide leaves. |  |
-| cu-i | fixed-in-round-2 | reaction | copper(II) ions + iodide -> copper(I) iodide + iodine · 2Cu²⁺ + 4I⁻ → 2CuI + I₂ | Blue turns muddy brown. Iodide gives electrons to the copper. That frees brown iodine and leaves a pale solid. |  |
+| cu-co3 | frozen-ok | reaction | copper(II) ions + carbonate -> basic copper carbonate · 2Cu²⁺ + CO₃²⁻ + 2OH⁻ → Cu₂(OH)₂CO₃ | Blue-green cloud. Basic copper carbonate does not dissolve, so it clouds the water. |  |
+| cu-hco3 | frozen-ok | reaction | copper(II) ions + hydrogencarbonate -> basic copper carbonate + carbon dioxide · 2Cu²⁺ + 2HCO₃⁻ + H₂O → Cu₂(OH)₂CO₃ + CO₂ + 2H⁺ | Fizz and a blue-green cloud. Basic copper carbonate falls out and carbon dioxide leaves. |  |
+| cu-i | frozen-ok | reaction | copper(II) ions + iodide -> copper(I) iodide + iodine · 2Cu²⁺ + 4I⁻ → 2CuI + I₂ | Blue turns muddy brown. Iodide gives electrons to the copper. That frees brown iodine and leaves a pale solid. |  |
 | cu-scn | frozen-ok | reaction | copper(II) ions + thiocyanate -> copper(I) thiocyanate · 2Cu²⁺ + 4SCN⁻ → 2CuSCN + (SCN)₂ | A white solid. Copper(II) and thiocyanate give white copper(I) thiocyanate. |  |
 | cu-h2s | frozen-ok | reaction | copper(II) ions + hydrogen sulphide -> copper sulphide + hydrogen ions · Cu²⁺ + H₂S → CuS + 2H⁺ | Black at once. Copper grabs the sulphur and falls out as black copper sulphide. |  |
 | cu-etoh | frozen-ok | reaction | copper(II) sulphate solution -> copper sulphate crystals (with ethanol) | Blue crystals fall out. Copper sulphate dissolves in water but hardly at all in ethanol. |  |
@@ -122,37 +121,37 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | cr3-nh3 | frozen-ok | reaction | chromium(III) ions + ammonia -> chromium hydroxide + ammonium ions | Grey-green jelly. Chromium hydroxide does not dissolve in water. |  |
 | croh-ex | frozen-ok | reaction | chromium hydroxide + hydroxide ions -> chromite | (silent) |  |
 | croh-h | frozen-ok | reaction | chromium hydroxide + hydrogen ions -> chromium(III) ions | (silent) |  |
-| pb-i | fixed-in-round-2 | reaction | lead(II) ions + iodide -> lead iodide · Pb²⁺ + 2I⁻ → PbI₂ | Sudden yellow. Two clear liquids make bright yellow lead iodide. Heat it until it clears, then let it cool. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
-| pbi2-hot | fixed-in-round-2 | reaction | lead iodide (solid, yellow) -> lead iodide (dissolved, colourless) (with water; hot) | The yellow vanishes. Lead iodide dissolves in hot water and has no colour there. Now let it cool. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
-| pbi2x-hot | fixed-in-round-2 | reaction | golden lead iodide -> lead iodide (dissolved) (with water; hot) | The gold plates vanish. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
-| golden | fixed-in-round-2 | reaction | lead iodide (dissolved) -> golden lead iodide (on cooling) | Golden rain. As the water cools it cannot hold the lead iodide, which falls as glittering gold plates. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
+| pb-i | fixed-in-round-3 | reaction | lead(II) ions + iodide -> lead iodide · Pb²⁺ + 2I⁻ → PbI₂ (reactant lead nitrate) | Sudden yellow. Two clear liquids make bright yellow lead iodide. Heat it until it clears, then let it cool. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
+| pbi2-hot | frozen-ok | reaction | lead iodide (solid, yellow) -> lead iodide (dissolved, colourless) (with water; hot) | The yellow vanishes. Lead iodide dissolves in hot water and has no colour there. Now let it cool. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
+| pbi2x-hot | frozen-ok | reaction | golden lead iodide -> lead iodide (dissolved) (with water; hot) | The gold plates vanish. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
+| golden | frozen-ok | reaction | lead iodide (dissolved) -> golden lead iodide (on cooling) | Golden rain. As the water cools it cannot hold the lead iodide, which falls as glittering gold plates. WARNING: Lead is poisonous. Gloves, and no sink. | W24 |
 | pb-h2s | frozen-ok | reaction | lead(II) ions + hydrogen sulphide -> lead sulphide + hydrogen ions · Pb²⁺ + H₂S → PbS + 2H⁺ | Black at once. Lead grabs the sulphur. Damp lead paper is the old test for this gas. WARNING: Lead is poisonous. Gloves, and no sink. | G08 |
 | pb-so4 | frozen-ok | reaction | lead(II) ions + sulphate -> lead sulphate · Pb²⁺ + SO₄²⁻ → PbSO₄ | Dense white. Lead sulphate does not dissolve. It is what coats the plates of a flat car battery. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| pb-cl | fixed-in-round-2 | reaction | lead(II) ions + chloride -> lead chloride · Pb²⁺ + 2Cl⁻ → PbCl₂ | White solid. Lead chloride hardly dissolves in cold water, though it does in hot. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| pbcl2-i | fixed-in-round-2 | reaction | lead chloride + iodide -> lead iodide + chloride · PbCl₂ + 2I⁻ → PbI₂ + 2Cl⁻ | White turns yellow. Lead iodide dissolves even less than lead chloride, so the lead changes partner. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| pbcl2-hot | fixed-in-round-2 | reaction | lead chloride -> lead(II) ions + chloride (with water; hot) · PbCl₂ → Pb²⁺ + 2Cl⁻ | It dissolves when hot. Lead chloride dissolves in hot water and comes back as it cools. |  |
-| pb-co3 | fixed-in-round-2 | reaction | lead(II) ions + carbonate -> lead carbonate | White solid. Lead carbonate does not dissolve. Painters once used basic lead carbonate, called white lead, as paint. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| pb-hco3 | fixed-in-round-2 | reaction | lead(II) ions + hydrogencarbonate -> lead carbonate + carbon dioxide · Pb²⁺ + 2HCO₃⁻ → PbCO₃ + CO₂ + H₂O | White solid. Lead carbonate does not dissolve. Painters once used basic lead carbonate, called white lead, as paint. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| pb-cl | fixed-in-round-3 | reaction | lead(II) ions + chloride -> lead chloride · Pb²⁺ + 2Cl⁻ → PbCl₂ | White solid. Lead chloride dissolves only a little in cold water, much more in hot. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| pbcl2-i | frozen-ok | reaction | lead chloride + iodide -> lead iodide + chloride · PbCl₂ + 2I⁻ → PbI₂ + 2Cl⁻ | White turns yellow. Lead iodide dissolves even less than lead chloride, so the lead changes partner. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| pbcl2-hot | frozen-ok | reaction | lead chloride -> lead(II) ions + chloride (with water; hot) · PbCl₂ → Pb²⁺ + 2Cl⁻ | It dissolves when hot. Lead chloride dissolves in hot water and comes back as it cools. |  |
+| pb-co3 | frozen-ok | reaction | lead(II) ions + carbonate -> lead carbonate | White solid. Lead carbonate does not dissolve. Painters once used basic lead carbonate, called white lead, as paint. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| pb-hco3 | frozen-ok | reaction | lead(II) ions + hydrogencarbonate -> lead carbonate + carbon dioxide · Pb²⁺ + 2HCO₃⁻ → PbCO₃ + CO₂ + H₂O | White solid. Lead carbonate does not dissolve. Painters once used basic lead carbonate, called white lead, as paint. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | pb-scn | frozen-ok | reaction | lead(II) ions + thiocyanate -> lead thiocyanate · Pb²⁺ + 2SCN⁻ → Pb(SCN)₂ | White solid. Lead thiocyanate hardly dissolves. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | pboh-ex | frozen-ok | reaction | lead hydroxide + hydroxide ions -> plumbite · Pb(OH)₂ + OH⁻ → [Pb(OH)₃]⁻ | It dissolves in more alkali. Lead hydroxide reacts with acid and with alkali. Few hydroxides do both. WARNING: Lead is poisonous. Gloves, and no sink. | W16 |
 | pb-oh | frozen-ok | reaction | lead(II) ions + hydroxide ions -> lead hydroxide · Pb²⁺ + 2OH⁻ → Pb(OH)₂ | White solid. Lead hydroxide falls out. More alkali dissolves it again. WARNING: Lead is poisonous. Gloves, and no sink. | W16 |
 | pb-nh3 | frozen-ok | reaction | lead(II) ions + ammonia -> lead hydroxide + ammonium ions · Pb²⁺ + 2NH₃ + 2H₂O → Pb(OH)₂ + 2NH₄⁺ | White solid. Lead hydroxide falls out. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| pboh-a | fixed-in-round-2 | reaction | lead hydroxide + vinegar -> lead(II) acetate · Pb(OH)₂ + 2CH₃COOH → Pb(CH₃COO)₂ + 2H₂O | White solid dissolves in vinegar, giving colourless lead acetate. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| feoh2-a | fixed-in-round-2 | reaction | iron(II) hydroxide + vinegar -> iron(II) acetate · Fe(OH)₂ + 2CH₃COOH → Fe(CH₃COO)₂ + 2H₂O | Pale green solid dissolves in vinegar to give iron(II) acetate. |  |
-| cr-a | fixed-in-round-2 | reaction | chromate + vinegar -> dichromate + acetate · 2CrO₄²⁻ + 2CH₃COOH → Cr₂O₇²⁻ + 2CH₃COO⁻ + H₂O | Yellow turns orange. Vinegar is acid enough, but slowly. |  |
-| pboh-h | fixed-in-round-2 | reaction | lead hydroxide + hydrogen ions -> lead(II) ions · Pb(OH)₂ + 2H⁺ → Pb²⁺ + 2H₂O | White solid dissolves in acid to give colourless lead(II) ions. WARNING: Lead is poisonous. |  |
-| pboh4-h | fixed-in-round-2 | reaction | plumbite + hydrogen ions -> lead hydroxide | Clear liquid clouds white as acid goes in: lead hydroxide falls out. |  |
+| pboh-a | frozen-ok | reaction | lead hydroxide + vinegar -> lead(II) acetate · Pb(OH)₂ + 2CH₃COOH → Pb(CH₃COO)₂ + 2H₂O | White solid dissolves in vinegar, giving colourless lead acetate. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| feoh2-a | frozen-ok | reaction | iron(II) hydroxide + vinegar -> iron(II) acetate · Fe(OH)₂ + 2CH₃COOH → Fe(CH₃COO)₂ + 2H₂O | Pale green solid dissolves in vinegar to give iron(II) acetate. |  |
+| cr-a | frozen-ok | reaction | chromate + vinegar -> dichromate + acetate · 2CrO₄²⁻ + 2CH₃COOH → Cr₂O₇²⁻ + 2CH₃COO⁻ + H₂O | Yellow turns orange. Vinegar is acid enough, but slowly. |  |
+| pboh-h | frozen-ok | reaction | lead hydroxide + hydrogen ions -> lead(II) ions · Pb(OH)₂ + 2H⁺ → Pb²⁺ + 2H₂O | White solid dissolves in acid to give colourless lead(II) ions. WARNING: Lead is poisonous. |  |
+| pboh4-h | fixed-in-round-3 | reaction | plumbite + hydrogen ions -> lead hydroxide | Clear liquid clouds white as acid goes in: lead hydroxide falls out. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | ag-i | frozen-ok | reaction | silver(I) ions + iodide -> silver iodide · Ag⁺ + I⁻ → AgI | Pale yellow solid. Silver iodide. Silver salts turn dark in light, which is how film photographs began. | W21 |
 | ag-cl | frozen-ok | reaction | silver(I) ions + chloride -> silver chloride · Ag⁺ + Cl⁻ → AgCl | White curds. Silver chloride does not dissolve. This finds salt in water, even in tap water. | S10 W19 |
 | agcl-i | frozen-ok | reaction | silver chloride + iodide -> silver iodide + chloride | White turns pale yellow. Silver iodide dissolves even less than silver chloride, so the silver changes partner. |  |
-| agscn-i | fixed-in-round-2 | reaction | silver thiocyanate + iodide -> silver iodide + thiocyanate · AgSCN + I⁻ → AgI + SCN⁻ | White turns pale yellow. Silver iodide dissolves even less than silver thiocyanate, so the silver changes partner. |  |
+| agscn-i | frozen-ok | reaction | silver thiocyanate + iodide -> silver iodide + thiocyanate · AgSCN + I⁻ → AgI + SCN⁻ | White turns pale yellow. Silver iodide dissolves even less than silver thiocyanate, so the silver changes partner. |  |
 | ag-scn | frozen-ok | reaction | silver(I) ions + thiocyanate -> silver thiocyanate | White solid. Silver thiocyanate does not dissolve. |  |
 | ag-h2s | frozen-ok | reaction | silver(I) ions + hydrogen sulphide -> silver sulphide + hydrogen ions · 2Ag⁺ + H₂S → Ag₂S + 2H⁺ | Black at once. Silver sulphide. The same thing tarnishes silver spoons. |  |
 | ag-oh | frozen-ok | reaction | silver(I) ions + hydroxide ions -> silver oxide · 2Ag⁺ + 2OH⁻ → Ag₂O + H₂O | Brown solid. Silver hydroxide falls apart at once and leaves brown silver oxide. |  |
-| ag2o-h | fixed-in-round-2 | reaction | silver oxide + hydrogen ions -> silver(I) ions · Ag₂O + 2H⁺ → 2Ag⁺ + H₂O | Brown solid dissolves in acid to give silver(I) ions. |  |
+| ag2o-h | frozen-ok | reaction | silver oxide + hydrogen ions -> silver(I) ions · Ag₂O + 2H⁺ → 2Ag⁺ + H₂O | Brown solid dissolves in acid to give silver(I) ions. |  |
 | ag-co3 | frozen-ok | reaction | silver(I) ions + carbonate -> silver carbonate · 2Ag⁺ + CO₃²⁻ → Ag₂CO₃ | Pale yellow solid. Silver carbonate does not dissolve. |  |
 | ag-hco3 | frozen-ok | reaction | silver(I) ions + hydrogencarbonate -> silver carbonate + carbon dioxide · 2Ag⁺ + 2HCO₃⁻ → Ag₂CO₃ + CO₂ + H₂O | Pale yellow solid. Silver carbonate does not dissolve. |  |
-| ag2co3-h | fixed-in-round-2 | reaction | silver carbonate + hydrogen ions -> silver(I) ions + carbon dioxide · Ag₂CO₃ + 2H⁺ → 2Ag⁺ + H₂O + CO₂ | Pale yellow solid dissolves in acid and fizzes. |  |
+| ag2co3-h | frozen-ok | reaction | silver carbonate + hydrogen ions -> silver(I) ions + carbon dioxide · Ag₂CO₃ + 2H⁺ → 2Ag⁺ + H₂O + CO₂ | Pale yellow solid dissolves in acid and fizzes. |  |
 | cu-ag | frozen-ok | reaction | copper metal + silver(I) ions -> copper(II) ions + silver crystals · Cu + 2Ag⁺ → Cu²⁺ + 2Ag | A silver tree. Copper goes into the water, which turns blue. Silver comes out as needles that grow like frost. | M12 |
 | zn-ag | frozen-ok | reaction | zinc + silver(I) ions -> zinc(II) ions + silver crystals | Silver appears. Zinc is far more reactive than silver, so it pushes silver out as metal. |  |
 | mg-ag | frozen-ok | reaction | magnesium + silver(I) ions -> magnesium(II) ions + silver crystals | Silver appears. Magnesium is far more reactive than silver, so it pushes silver out as metal. |  |
@@ -161,22 +160,22 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | al-oh | frozen-ok | reaction | aluminium(III) ions + hydroxide ions -> aluminium hydroxide · Al³⁺ + 3OH⁻ → Al(OH)₃ | White jelly. Aluminium hydroxide forms. Waterworks use it to drag dirt out of water. | W13 |
 | al-nh3 | frozen-ok | reaction | aluminium(III) ions + ammonia -> aluminium hydroxide + ammonium ions · Al³⁺ + 3NH₃ + 3H₂O → Al(OH)₃ + 3NH₄⁺ | White jelly. Aluminium hydroxide forms. Waterworks use it to drag dirt out of water. |  |
 | al-hco3 | frozen-ok | reaction | aluminium(III) ions + hydrogencarbonate -> aluminium hydroxide + carbon dioxide · Al³⁺ + 3HCO₃⁻ → Al(OH)₃ + 3CO₂ | Fizz and white jelly. Alum is acidic in water, so it fizzes with baking soda. Old fire extinguishers used this foam. |  |
-| al-co3 | fixed-in-round-2 | reaction | aluminium(III) ions + carbonate -> aluminium hydroxide + carbon dioxide · 2Al³⁺ + 3CO₃²⁻ + 3H₂O → 2Al(OH)₃ + 3CO₂ | White jelly and fizz: aluminium hydroxide forms and carbon dioxide leaves. |  |
-| aloh-h | fixed-in-round-2 | reaction | aluminium hydroxide + hydrogen ions -> aluminium(III) ions · Al(OH)₃ + 3H⁺ → Al³⁺ + 3H₂O | White jelly dissolves in acid to give colourless aluminium ions. |  |
+| al-co3 | frozen-ok | reaction | aluminium(III) ions + carbonate -> aluminium hydroxide + carbon dioxide · 2Al³⁺ + 3CO₃²⁻ + 3H₂O → 2Al(OH)₃ + 3CO₂ | White jelly and fizz: aluminium hydroxide forms and carbon dioxide leaves. |  |
+| aloh-h | frozen-ok | reaction | aluminium hydroxide + hydrogen ions -> aluminium(III) ions · Al(OH)₃ + 3H⁺ → Al³⁺ + 3H₂O | White jelly dissolves in acid to give colourless aluminium ions. |  |
 | aloh4-h | frozen-ok | reaction | aluminate + hydrogen ions -> aluminium hydroxide | (silent) |  |
 | znoh-ex | frozen-ok | reaction | zinc hydroxide + hydroxide ions -> zincate · Zn(OH)₂ + 2OH⁻ → [Zn(OH)₄]²⁻ | The solid dissolves again. Zinc hydroxide reacts with acid and with alkali. Few hydroxides do both. | W14 |
-| znoh-nh3 | fixed-in-round-2 | reaction | zinc hydroxide + ammonia -> tetraamminezinc(II) complex + hydroxide ions (excess ammonia) · Zn(OH)₂ + 4NH₃ → [Zn(NH₃)₄]²⁺ + 2OH⁻ | White solid dissolves in excess ammonia to form a colourless complex. |  |
+| znoh-nh3 | frozen-ok | reaction | zinc hydroxide + ammonia -> tetraamminezinc(II) complex + hydroxide ions (excess ammonia) · Zn(OH)₂ + 4NH₃ → [Zn(NH₃)₄]²⁺ + 2OH⁻ | White solid dissolves in excess ammonia to form a colourless complex. |  |
 | zn-oh | frozen-ok | reaction | zinc(II) ions + hydroxide ions -> zinc hydroxide · Zn²⁺ + 2OH⁻ → Zn(OH)₂ | White solid. Zinc hydroxide falls out. More alkali dissolves it again. | W14 |
 | zn-nh3 | frozen-ok | reaction | zinc(II) ions + a little ammonia -> zinc hydroxide + ammonium ions · Zn²⁺ + 2NH₃ + 2H₂O → Zn(OH)₂ + 2NH₄⁺ | White solid. Zinc hydroxide falls out. |  |
 | zn-co3 | frozen-ok | reaction | zinc(II) ions + carbonate -> zinc carbonate · Zn²⁺ + CO₃²⁻ → ZnCO₃ | White solid. Zinc carbonate does not dissolve. |  |
-| zn-hco3 | fixed-in-round-2 | reaction | zinc(II) ions + hydrogencarbonate -> zinc carbonate + carbon dioxide · Zn²⁺ + 2HCO₃⁻ → ZnCO₃ + CO₂ + H₂O | White solid fizzes as zinc carbonate forms. |  |
-| znoh-h | fixed-in-round-2 | reaction | zinc hydroxide + hydrogen ions -> zinc(II) ions · Zn(OH)₂ + 2H⁺ → Zn²⁺ + 2H₂O | White solid dissolves in acid to give colourless zinc ions. |  |
+| zn-hco3 | frozen-ok | reaction | zinc(II) ions + hydrogencarbonate -> zinc carbonate + carbon dioxide · Zn²⁺ + 2HCO₃⁻ → ZnCO₃ + CO₂ + H₂O | White solid fizzes as zinc carbonate forms. |  |
+| znoh-h | frozen-ok | reaction | zinc hydroxide + hydrogen ions -> zinc(II) ions · Zn(OH)₂ + 2H⁺ → Zn²⁺ + 2H₂O | White solid dissolves in acid to give colourless zinc ions. |  |
 | znoh4-h | frozen-ok | reaction | zincate + hydrogen ions -> zinc hydroxide | (silent) |  |
-| znco3-h | fixed-in-round-2 | reaction | zinc carbonate + hydrogen ions -> zinc(II) ions + carbon dioxide · ZnCO₃ + 2H⁺ → Zn²⁺ + H₂O + CO₂ | White solid fizzes and dissolves in acid. |  |
+| znco3-h | frozen-ok | reaction | zinc carbonate + hydrogen ions -> zinc(II) ions + carbon dioxide · ZnCO₃ + 2H⁺ → Zn²⁺ + H₂O + CO₂ | White solid fizzes and dissolves in acid. |  |
 | mg-oh | frozen-ok | reaction | magnesium(II) ions + hydroxide ions -> magnesium hydroxide · Mg²⁺ + 2OH⁻ → Mg(OH)₂ | White solid. Magnesium hydroxide: in water it is sold as milk of magnesia. | W15 |
 | mg-co3 | frozen-ok | reaction | magnesium(II) ions + carbonate -> magnesium carbonate · Mg²⁺ + CO₃²⁻ → MgCO₃ | White solid. Magnesium carbonate does not dissolve. Climbers use it as chalk. |  |
-| mgoh-h | fixed-in-round-2 | reaction | magnesium hydroxide + hydrogen ions -> magnesium(II) ions · Mg(OH)₂ + 2H⁺ → Mg²⁺ + 2H₂O | White solid dissolves in acid, with no colour. |  |
-| mgco3-h | fixed-in-round-2 | reaction | magnesium carbonate + hydrogen ions -> magnesium(II) ions + carbon dioxide · MgCO₃ + 2H⁺ → Mg²⁺ + H₂O + CO₂ | White solid fizzes and dissolves in acid. |  |
+| mgoh-h | frozen-ok | reaction | magnesium hydroxide + hydrogen ions -> magnesium(II) ions · Mg(OH)₂ + 2H⁺ → Mg²⁺ + 2H₂O | White solid dissolves in acid, with no colour. |  |
+| mgco3-h | frozen-ok | reaction | magnesium carbonate + hydrogen ions -> magnesium(II) ions + carbon dioxide · MgCO₃ + 2H⁺ → Mg²⁺ + H₂O + CO₂ | White solid fizzes and dissolves in acid. |  |
 | ca-soda | frozen-ok | reaction | calcium chloride + sodium carbonate -> calcium carbonate · CaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl | Chalk, from two clear liquids. Calcium meets carbonate and makes chalk, which does not dissolve. Kettle scale is the same stuff. | S14 |
 | ca-co3 | frozen-ok | reaction | limewater (calcium hydroxide) + carbon dioxide -> calcium carbonate · Ca(OH)₂ + CO₂ → CaCO₃ + H₂O | Milky. Calcium carbonate does not dissolve. It is chalk, made in front of you. This is the test for carbon dioxide. | L04 |
 | ca-hco3 | frozen-ok | reaction | calcium(II) ions + hydrogencarbonate -> calcium carbonate + carbon dioxide (not with dissolved carbon dioxide) · Ca²⁺ + 2HCO₃⁻ → CaCO₃ + CO₂ + H₂O | Fizz and a white cloud. Calcium carbonate, which is chalk, falls out and carbon dioxide leaves. |  |
@@ -184,8 +183,8 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | ca-oh | frozen-ok | reaction | calcium(II) ions + hydroxide ions -> calcium hydroxide (slaked lime) · Ca²⁺ + 2OH⁻ → Ca(OH)₂ | White cloud. Slaked lime barely dissolves, so the extra falls out. |  |
 | i-perox-acid | frozen-ok | reaction | hydrogen peroxide + iodide + hydrogen ions -> iodine | Iodine is set free. In acid, peroxide turns iodide into brown iodine. Add starch and see. |  |
 | i-perox-vin | frozen-ok | reaction | hydrogen peroxide + iodide + vinegar -> iodine + acetate | Iodine is set free. In acid, peroxide turns iodide into brown iodine. Add starch and see. |  |
-| paste | fixed-in-round-2 | reaction | hydrogen peroxide -> oxygen + water (warm foam) (with iodide + washing-up liquid) · 2H₂O₂ → 2H₂O + O₂ | Elephant toothpaste. Iodide makes peroxide fall apart in seconds. The soap catches the oxygen as foam, and the foam is warm. WARNING: Use weak peroxide and wear goggles. The strong kind burns skin. | C06 |
-| perox-i | fixed-in-round-2 | reaction | hydrogen peroxide -> oxygen (with iodide, no acid, no soap) · 2H₂O₂ → 2H₂O + O₂ | Peroxide falls apart. Iodide speeds it up without being used up. The bubbles are oxygen. Try a glowing splint. | C06 |
+| paste | frozen-ok | reaction | hydrogen peroxide -> oxygen + water (warm foam) (with iodide + washing-up liquid) · 2H₂O₂ → 2H₂O + O₂ | Elephant toothpaste. Iodide makes peroxide fall apart in seconds. The soap catches the oxygen as foam, and the foam is warm. WARNING: Use weak peroxide and wear goggles. The strong kind burns skin. | C06 |
+| perox-i | frozen-ok | reaction | hydrogen peroxide -> oxygen (with iodide, no acid, no soap) · 2H₂O₂ → 2H₂O + O₂ | Peroxide falls apart. Iodide speeds it up without being used up. The bubbles are oxygen. Try a glowing splint. | C06 |
 | perox-mn | frozen-ok | reaction | hydrogen peroxide -> oxygen (with any of manganese dioxide, manganese dioxide) | Peroxide falls apart. Manganese dioxide speeds it up and is still there at the end. That is a catalyst. |  |
 | perox-fe | frozen-ok | reaction | hydrogen peroxide -> oxygen (with iron(III) ions) | Peroxide falls apart. Iron(III) speeds it up and is still there at the end. That is a catalyst. |  |
 | perox-hot | frozen-ok | reaction | hydrogen peroxide -> oxygen (warmed) | Peroxide falls apart. Heat splits it into water and oxygen. | H11 |
@@ -196,10 +195,10 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | mn-h2s | frozen-ok | reaction | permanganate + hydrogen sulphide + hydrogen ions -> manganese(II) ions + fine sulphur | (silent) |  |
 | mn-i-h | frozen-ok | reaction | permanganate + iodide + hydrogen ions -> manganese(II) ions + iodine | Purple turns brown. Permanganate takes electrons from iodide and sets brown iodine free. |  |
 | mn-i | frozen-ok | reaction | permanganate + iodide -> manganese dioxide + iodine + hydroxide ions | Purple turns brown. Permanganate takes electrons from iodide and sets brown iodine free. |  |
-| mn-heat | fixed-in-round-2 | reaction | potassium permanganate -> oxygen + manganese dioxide + potassium manganate (dry; strongly heated) · 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂ | Crackling oxygen. Hot permanganate breaks up, crackles and gives off oxygen. Try a splint. WARNING: Hot permanganate can set fire to anything that burns. A teacher heats it behind a screen. |  |
-| i2-starch | fixed-in-round-2 | reaction | iodine -> starch-iodine (with starch; cold) | Blue-black. Iodine slips inside the coils of the starch. This is how you find starch in a potato. | W28 |
-| i2st-hot | fixed-in-round-2 | reaction | starch-iodine -> iodine (warmed) | The blue fades when hot. Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back. |  |
-| i2-oh | fixed-in-round-2 | reaction | iodine + warm hydroxide ions -> iodide + iodate (not with ethanol) · 3I₂ + 6OH⁻ → 5I⁻ + IO₃⁻ + 3H₂O | The brown vanishes. Alkali turns iodine into colourless iodide and iodate. |  |
+| mn-heat | frozen-ok | reaction | potassium permanganate -> oxygen + manganese dioxide + potassium manganate (dry; strongly heated) · 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂ | Crackling oxygen. Hot permanganate breaks up, crackles and gives off oxygen. Try a splint. WARNING: Hot permanganate can set fire to anything that burns. A teacher heats it behind a screen. |  |
+| i2-starch | frozen-ok | reaction | iodine -> starch-iodine (with starch; cold) | Blue-black. Iodine slips inside the coils of the starch. This is how you find starch in a potato. | W28 |
+| i2st-hot | frozen-ok | reaction | starch-iodine -> iodine (warmed) | The blue fades when hot. Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back. |  |
+| i2-oh | frozen-ok | reaction | iodine + warm hydroxide ions -> iodide + iodate (not with ethanol) · 3I₂ + 6OH⁻ → 5I⁻ + IO₃⁻ + 3H₂O | The brown vanishes. Alkali turns iodine into colourless iodide and iodate. |  |
 | i2st-oh | frozen-ok | reaction | starch-iodine + hydroxide ions -> iodide + iodate | (silent) |  |
 | i2-h2s | frozen-ok | reaction | iodine + hydrogen sulphide -> iodide + hydrogen ions + fine sulphur | (silent) |  |
 | i2-so2 | frozen-ok | reaction | iodine + sulphurous acid -> iodide + hydrogen ions + sulphate | The brown vanishes. Sulphur dioxide turns iodine back into colourless iodide. |  |
@@ -212,23 +211,23 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | el-none | frozen-ok | reaction | water -> (nothing new) (with water; with a battery) | Hardly any current. Pure water has almost no charged particles to carry it. Add salt. Sweaty skin carries current for the same reason. |  |
 | benedict | frozen-ok | reaction | Benedict's reagent + glucose -> copper(I) oxide (in a hot water bath, near boiling) | Blue, green, yellow, brick red. Glucose hands electrons to the copper and a brick-red copper oxide forms. Labs used this to find sugar in urine. WARNING: Copper salts are harmful. Hot bath, never a flame. | O14 |
 | benedict-sugar | frozen-ok | reaction | Benedict's reagent + sugar -> (nothing new) (in a hot water bath) | Still blue. Table sugar does not give this test. Its reactive end is locked up. Try glucose. | O14 |
-| bened-h | fixed-in-round-2 | reaction | Benedict's reagent + hydrogen ions -> copper(II) ions | Blue reagent gives blue copper(II) ions in acid. |  |
-| biuret-h | fixed-in-round-2 | reaction | biuret reagent + hydrogen ions -> copper(II) ions | Blue reagent gives blue copper(II) ions in acid. |  |
+| bened-h | frozen-ok | reaction | Benedict's reagent + hydrogen ions -> copper(II) ions | Blue reagent gives blue copper(II) ions in acid. |  |
+| biuret-h | frozen-ok | reaction | biuret reagent + hydrogen ions -> copper(II) ions | Blue reagent gives blue copper(II) ions in acid. |  |
 | biuret | frozen-ok | reaction | biuret reagent + egg white -> protein-copper complex | Blue turns violet. Copper holds on to the links that join a protein together. Violet means protein. WARNING: The reagent holds caustic soda. | O15 |
 | ferment | frozen-ok | reaction | sugar -> ethanol + carbon dioxide (with yeast + water; above 20 C; below 48 C) · C₁₂H₂₂O₁₁ + H₂O → 4C₂H₅OH + 4CO₂ | Yeast wakes up. Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up. SMELL: bread and beer | O11 |
 | ferment-g | frozen-ok | reaction | glucose -> ethanol + carbon dioxide (with yeast + water; above 20 C; below 48 C) | Yeast wakes up. Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up. SMELL: bread and beer |  |
 | slime | frozen-ok | reaction | PVA glue + borax -> slime | Slime. Borate ties the long chains of the glue into a net that holds water. WARNING: Borax is harmful if swallowed. A teacher handles it. | O28 |
 | potato | frozen-ok | reaction | hydrogen peroxide -> oxygen (with potato) · 2H₂O₂ → 2H₂O + O₂ | The potato foams. An enzyme in the potato, catalase, breaks peroxide into water and oxygen. Your blood has it too. | O31 |
-| plaster-set | fixed-in-round-2 | reaction | plaster of Paris -> set plaster (with water) · 2CaSO₄·½H₂O + 3H₂O → 2CaSO₄·2H₂O | It sets hard. Water goes back into the crystals and they lock together. It warms a little as it sets. WARNING: Never put your hand in setting plaster. | L08 |
-| gypsum-heat | fixed-in-round-2 | reaction | set plaster -> plaster of Paris + steam (heated gently; dry) · 2CaSO₄·2H₂O → 2CaSO₄·½H₂O + 3H₂O | Back to plaster. Gentle heat drives out part of the water locked in the crystals. WARNING: A teacher does this. | L07 |
+| plaster-set | frozen-ok | reaction | plaster of Paris -> set plaster (with water) · 2CaSO₄·½H₂O + 3H₂O → 2CaSO₄·2H₂O | It sets hard. Water goes back into the crystals and they lock together. It warms a little as it sets. WARNING: Never put your hand in setting plaster. | L08 |
+| gypsum-heat | frozen-ok | reaction | set plaster -> plaster of Paris + steam (heated gently; dry) · 2CaSO₄·2H₂O → 2CaSO₄·½H₂O + 3H₂O | Back to plaster. Gentle heat drives out part of the water locked in the crystals. WARNING: A teacher does this. | L07 |
 | solvay | frozen-ok | reaction | sodium chloride + ammonia + carbon dioxide (with water) -> baking soda + ammonium chloride · NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl | Baking soda from salt. Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this. WARNING: Ammonia burns the eyes and throat. A teacher runs this one. | S06 |
-| bicarb-heat | fixed-in-round-2 | reaction | baking soda -> soda ash + carbon dioxide + steam (heated; dry) · 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ | Soda ash. Heat drives water and carbon dioxide out of baking soda. In a cake those bubbles make it rise. | S07 W43 |
+| bicarb-heat | fixed-in-round-3 | reaction | baking soda -> soda ash + carbon dioxide + steam (heated; dry) · 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ | Soda ash. Heat drives water and carbon dioxide out of baking soda. | S07 W43 |
 | lime-burn | frozen-ok | reaction | marble -> quicklime + carbon dioxide (dry; very strongly heated) · CaCO₃ → CaO + CO₂ | Quicklime. Fierce heat shakes carbon dioxide out of limestone and leaves quicklime. Cement works do this in kilns. WARNING: Very hot; quicklime burns wet skin. | L01 |
 | lime-slake | frozen-ok | reaction | quicklime -> slaked lime + steam (with water) · CaO + H₂O → Ca(OH)₂ | It hisses and steams. Quicklime grabs water and gives out enough heat to boil some of it. Now it is slaked lime. WARNING: It burns skin and eyes. | L02 W41 |
-| caoh-h | fixed-in-round-2 | reaction | slaked lime + hydrogen ions -> calcium(II) ions | White solid dissolves in acid to give colourless calcium ions. |  |
-| caoh-a | fixed-in-round-2 | reaction | slaked lime + vinegar -> calcium acetate | White solid dissolves in vinegar to give calcium acetate. |  |
-| mgo-h | fixed-in-round-2 | reaction | magnesium oxide + hydrogen ions -> magnesium(II) ions · MgO + 2H⁺ → Mg²⁺ + H₂O | White powder dissolves in acid. |  |
-| cuco3-heat | fixed-in-round-2 | reaction | basic copper carbonate -> copper oxide + carbon dioxide (above 200 C; dry) · Cu₂(OH)₂CO₃ → 2CuO + H₂O + CO₂ | Green turns black. Heat drives out carbon dioxide and leaves black copper oxide. | C01 |
+| caoh-h | frozen-ok | reaction | slaked lime + hydrogen ions -> calcium(II) ions | White solid dissolves in acid to give colourless calcium ions. |  |
+| caoh-a | frozen-ok | reaction | slaked lime + vinegar -> calcium acetate | White solid dissolves in vinegar to give calcium acetate. |  |
+| mgo-h | frozen-ok | reaction | magnesium oxide + hydrogen ions -> magnesium(II) ions · MgO + 2H⁺ → Mg²⁺ + H₂O | White powder dissolves in acid. |  |
+| cuco3-heat | fixed-in-round-3 | reaction | basic copper carbonate -> copper oxide + carbon dioxide (heated; dry) · Cu₂(OH)₂CO₃ → 2CuO + H₂O + CO₂ | Green turns black. Heat drives out carbon dioxide and leaves black copper oxide. | C01 |
 | fe-s | frozen-ok | reaction | iron filings + sulphur -> iron sulphide (above 230 C; dry) · Fe + S → FeS | It glows by itself. Iron and sulphur give out heat as they join, so the glow keeps going. A magnet no longer picks it up. Now add acid. |  |
 | s-melt | frozen-ok | reaction | sulphur -> molten sulphur (not with iron filings + zinc + magnesium; above 115 C; dry) | Sulphur melts. Yellow powder melts to amber liquid at 115 °C. |  |
 | s-light | frozen-ok | reaction | molten sulphur -> fire (lit; dry) · S + O₂ → SO₂ | Burning sulphur. Sulphur burns with a ghostly blue flame and makes sulphur dioxide. WARNING: The gas chokes, and it can set off asthma. Fume cupboard only. SMELL: struck matches: sulphur dioxide | B01 H10 |
@@ -237,30 +236,30 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | mg-lit | frozen-ok | reaction | magnesium -> magnesium oxide + white smoke (lit or held in a flame; dry) · 2Mg + O₂ → 2MgO | Blinding white. Magnesium joins with oxygen so hotly that the ash glows white. Early camera flashes used it. WARNING: Never look straight at it. The light can harm your eyes. | M07 W52 |
 | mg-burn | frozen-ok | reaction | magnesium -> magnesium oxide + white smoke (while burning) | (silent) | M07 |
 | sugar-melt | frozen-ok | reaction | sugar -> caramel + caramel smell (above 160 C; dry) | Caramel. Heat breaks sugar into hundreds of new molecules. Some are brown, and some smell of toffee. SMELL: toffee | W35 |
-| sugar-char | fixed-in-round-2 | reaction | sugar (sucrose) -> carbon + water (strongly heated; dry) · C₁₂H₂₂O₁₁ → 12C + 11H₂O | Burnt to carbon. Too hot. The water is driven out and black carbon is left. | W35 |
+| sugar-char | frozen-ok | reaction | sugar (sucrose) -> carbon + water (strongly heated; dry) · C₁₂H₂₂O₁₁ → 12C + 11H₂O | Burnt to carbon. Too hot. The water is driven out and black carbon is left. | W35 |
 | etoh-lit | frozen-ok | reaction | ethanol -> fire (with ethanol; lit) · C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O | Blue flame. Ethanol burns clean, so the flame is blue and hard to see. WARNING: You can miss a flame like this in daylight. Never pour ethanol near one. | O05 |
 | etoh-hot | frozen-ok | reaction | ethanol -> fire (with ethanol; above its flash point, about 13 C; a burner beneath) | Whoosh. Hot ethanol gives off vapour. The vapour found the burner. WARNING: This is why a lab warms ethanol in a water bath, never over a flame. | FR01 |
-| etoh-burn | fixed-in-round-2 | reaction | ethanol -> carbon dioxide + water (while burning) · C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O | Blue flame. Ethanol burns to carbon dioxide and water. | O05 |
+| etoh-burn | frozen-ok | reaction | ethanol -> carbon dioxide + water (while burning) · C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O | Blue flame. Ethanol burns to carbon dioxide and water. | O05 |
 | lime-nh4 | frozen-ok | reaction | slaked lime + ammonium chloride -> calcium(II) ions + chloride + ammonia (above 60 C; dry) · 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O | Sharp and stinging. Lime takes the acid part away from ammonium, so ammonia gas escapes. WARNING: It burns the eyes and throat. Fume cupboard only. SMELL: sharp and stinging: ammonia | L09 |
 | nh4cl | frozen-ok | reaction | ammonium chloride -> white smoke (above 338 C; dry) · NH₄Cl ⇌ NH₃ + HCl | A solid turns to smoke. Heat splits it into two gases. Higher up, where it is cool, they join again as white dust. WARNING: The fumes sting. Fume cupboard only. | W36 |
 | x-nh4cl | frozen-ok | reaction | ammonium ions + chloride -> ammonium chloride | (silent) |  |
 | cu-hot | frozen-ok | reaction | copper metal -> copper oxide (above 320 C; dry) · 2Cu + O₂ → 2CuO | Copper goes black. Hot copper takes oxygen from the air and grows a black skin. | M09 |
 | smoke-meet | frozen-ok | reaction | hydrogen chloride + ammonia -> ammonium ions + chloride + white smoke · NH₃ + HCl → NH₄Cl | Smoke from two clear gases. Ammonia and hydrogen chloride meet in the air and make a solid so fine that it looks like smoke. WARNING: Both gases burn the lungs. Fume cupboard only. | G05 |
 | hcl-in | frozen-ok | reaction | hydrogen chloride -> hydrogen ions + chloride (with water) | (silent) | S05 |
-| nh3-warm | fixed-in-round-2 | reaction | ammonia solution -> ammonia gas (warmed) | Sharp and stinging. Warm ammonia water holds less gas, so ammonia leaves it. WARNING: It burns the eyes and throat. Fume cupboard only. SMELL: sharp and stinging: ammonia |  |
+| nh3-warm | frozen-ok | reaction | ammonia solution -> ammonia gas (warmed) | Sharp and stinging. Warm ammonia water holds less gas, so ammonia leaves it. WARNING: It burns the eyes and throat. Fume cupboard only. SMELL: sharp and stinging: ammonia |  |
 | blue-heat | frozen-ok | reaction | copper sulphate crystals -> dry copper sulphate + steam (above 250 C; dry) · CuSO₄·5H₂O → CuSO₄ + 5H₂O | Blue crystals go white. The blue needs the water locked in the crystal. Drive it out and the crystal turns to white powder. | W31 |
 | white-wet | frozen-ok | reaction | dry copper sulphate -> hydrated copper sulphate (blue) (with water) · CuSO₄ + 5H₂O → CuSO₄·5H₂O | White turns blue. This is a test for water: add a drop and the blue comes back, with some heat. | W32 |
-| d-blue | fixed-in-round-2 | reaction | copper sulphate crystals -> copper(II) ions + sulphate (with water) | Blue crystals dissolve in water to give blue copper(II) ions. |  |
+| d-blue | frozen-ok | reaction | copper sulphate crystals -> copper(II) ions + sulphate (with water) | Blue crystals dissolve in water to give blue copper(II) ions. |  |
 | d-salt | frozen-ok | reaction | salt -> sodium ions + chloride (with water) | Salt dissolves. Water pulls the salt apart into sodium and chloride. Nothing new is made. | S12 |
 | d-bicarb | frozen-ok | reaction | baking soda -> sodium ions + hydrogencarbonate (with water; not with ammonium ions) | Baking soda dissolves. It is now sodium and hydrogencarbonate in water. Give it an acid. |  |
 | d-soda | frozen-ok | reaction | soda ash -> sodium ions + carbonate (with water) | Soda ash dissolves. It makes the water alkaline. Try an indicator. |  |
 | d-nh4cl | frozen-ok | reaction | ammonium chloride -> ammonium ions + chloride (with water) | (silent) |  |
 | d-kcl | frozen-ok | reaction | potassium chloride -> potassium ions + chloride (with water) · KCl(s) → K⁺ + Cl⁻ | It gets cold. Pulling this salt apart takes in heat from the water, so the glass turns cold. | O32 |
 | d-sugar | frozen-ok | reaction | sugar -> sugar (with water) | Sugar dissolves. The molecules spread out in the water, but they are still sugar. |  |
-| d-kmno4 | fixed-in-round-2 | reaction | potassium permanganate -> potassium ions + permanganate (with water) | Purple threads. A few grains colour a whole beaker. Give it peroxide. |  |
+| d-kmno4 | frozen-ok | reaction | potassium permanganate -> potassium ions + permanganate (with water) | Purple threads. A few grains colour a whole beaker. Give it peroxide. |  |
 | d-lime | frozen-ok | reaction | slaked lime -> calcium(II) ions + hydroxide ions (with water) · Ca(OH)₂ ⇌ Ca²⁺ + 2OH⁻ | Limewater. Only a little slaked lime dissolves. That clear liquid is limewater. Blow into it. | L03 |
 | d-alum | frozen-ok | reaction | alum -> potassium ions + aluminium(III) ions + sulphate (with water) | Alum dissolves. Hot water holds far more of it than cold. Heat it, add more, then let it cool. | X01 |
-| d-alumx | fixed-in-round-2 | reaction | alum crystals -> potassium ions + aluminium(III) ions + sulphate (with water; warm) | Alum crystals dissolve in warm water to give a clear solution. |  |
+| d-alumx | frozen-ok | reaction | alum crystals -> potassium ions + aluminium(III) ions + sulphate (with water; warm) | Alum crystals dissolve in warm water to give a clear solution. |  |
 | x-alum | frozen-ok | reaction | potassium ions + aluminium(III) ions + sulphate -> alum crystals | Crystals grow. Cool water cannot hold the extra alum. The particles stack in order, and that order is the shape you see. | X01 |
 | x-soda | frozen-ok | reaction | sodium ions + carbonate -> washing soda crystals · Na₂CO₃ + 10H₂O → Na₂CO₃·10H₂O | Washing soda crystals. Cool water holds less of it, so clear crystals grow and lock water inside themselves. | W44 |
 | x-blue | frozen-ok | reaction | copper(II) sulphate solution (cooling) -> copper sulphate crystals · CuSO₄ + 5H₂O → CuSO₄·5H₂O | Blue crystals grow. There is more copper sulphate than the water can hold, so it stacks up into slanted blue blocks. | W45 |
@@ -273,39 +272,39 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | fl-iron | frozen-ok | flame colour | iron filings | Iron sparks. Tiny specks of iron burn in the air. That is what a sparkler is. |  |
 | fl-sodium | frozen-ok | flame colour | sodium ions + sodium + salt + baking soda + soda ash | Yellow-orange: sodium. Hot sodium gives off yellow-orange light. Old street lamps used it, and it hides other colours. |  |
 | fl-lithium | frozen-ok | flame colour | lithium ions + lithium | Crimson: lithium. Heat lifts the electrons in lithium. As they fall back, they give off red light. |  |
-| fl-copper | fixed-in-round-2 | flame colour | copper(II) ions + basic copper carbonate + copper sulphate crystals + dry copper sulphate + copper-ammonia complex + copper hydroxide + basic copper carbonate | Blue-green: copper. Hot copper gives off green and blue light. Fireworks use it. |  |
+| fl-copper | fixed-in-round-3 | flame colour | copper(II) ions + basic copper carbonate + copper sulphate crystals + dry copper sulphate + copper-ammonia complex + copper hydroxide | Blue-green: copper. Copper compounds in a flame give green and blue light. Fireworks use them. |  |
 | fl-calcium | frozen-ok | flame colour | calcium(II) ions + marble + calcium carbonate + quicklime + slaked lime | Brick red: calcium. Hot calcium gives off orange-red light. It is duller than the red of lithium. |  |
 | fl-potassium | frozen-ok | flame colour | potassium ions + potassium + potassium chloride + potassium permanganate + alum + alum crystals | Lilac: potassium. Hot potassium gives off pale lilac light. Blue glass helps to see it. |  |
-| x-alkali-acid | fixed-in-round-2 | refused pair | concentrated sulphuric acid with sodium, potassium, lithium | Concentrated sulphuric acid and sodium, potassium or lithium react violently, and the hydrogen can ignite. |  |
-| x-k-cl2 | fixed-in-round-2 | refused pair | chlorine with potassium, lithium | Potassium and lithium burn fiercely in chlorine, which is a poison gas. |  |
-| x-cl2-nh3 | fixed-in-round-2 | refused pair | chlorine, chlorine water with ammonia | Chlorine and ammonia make chloramine, and in excess nitrogen trichloride, which can explode. |  |
-| ocl-nh3 | fixed-in-round-2 | refused pair | bleach with ammonia | Not on this bench: bleach and ammonia make chloramine, a choking gas. |  |
-| x-metal-conc | fixed-in-round-2 | refused pair | concentrated sulphuric acid with zinc, magnesium, iron, fes (no water) | Strong acid on metal gives off choking gas and spits. Water it down first: water in the glass, then the acid. |  |
-| x-zn-s | fixed-in-round-2 | refused pair | zinc, magnesium with sulphur (no water) | Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns. |  |
+| x-alkali-acid | fixed-in-round-3 | refused pair | concentrated sulphuric acid with sodium, potassium, lithium | Concentrated sulphuric acid and sodium, potassium or lithium react violently and give off poisonous gases. |  |
+| x-k-cl2 | frozen-ok | refused pair | chlorine with potassium, lithium | Potassium and lithium burn fiercely in chlorine, which is a poison gas. |  |
+| x-cl2-nh3 | fixed-in-round-3 | refused pair | chlorine, chlorine water with ammonia | Chlorine and ammonia make chloramine. With excess chlorine, nitrogen trichloride forms, which can explode. |  |
+| ocl-nh3 | frozen-ok | refused pair | bleach with ammonia | Not on this bench: bleach and ammonia make chloramine, a choking gas. |  |
+| x-metal-conc | fixed-in-round-3 | refused pair | concentrated sulphuric acid with zinc, magnesium, iron, iron sulphide (no water) | Concentrated sulphuric acid on a metal or iron sulphide gives off choking gas and spits. Water it down first: water in the glass, then the acid. |  |
+| x-zn-s | frozen-ok | refused pair | zinc, magnesium with sulphur (no water) | Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns. |  |
 | x-ag-nh3 | frozen-ok | refused pair | silver(I) ions, silver chloride, silver oxide with ammonia | Silver and ammonia can dry into something that explodes at a touch. Not on this bench. |  |
 | x-nh3-ag | frozen-ok | refused pair | ammonia, copper-ammonia complex with agno3 | Silver and ammonia can dry into something that explodes at a touch. Not on this bench. |  |
-| x-mn-fuel | fixed-in-round-2 | refused pair | potassium permanganate, permanganate with magnesium, zinc, iron, sugar, glucose, sulphur, concentrated sulphuric acid, potato, ethanol, ethanoic, fizzy (dry) | Permanganate is an oxidiser. Dry, with fuel or strong acid, it can catch fire or explode. |  |
+| x-mn-fuel | fixed-in-round-3 | refused pair | potassium permanganate, permanganate with magnesium, zinc, iron, sugar, glucose, sulphur, concentrated sulphuric acid, potato, ethanol (dry) | Permanganate is an oxidiser. Dry, with fuel or strong acid, it can catch fire or explode. |  |
 | fire-EtOH-lid | frozen-ok | fire | Ethanol is on fire: lid -> puts it out | No air, no fire. Covering is the first thing to try on a small fire in a glass. |  |
 | fire-EtOH-sand | frozen-ok | fire | Ethanol is on fire: sand -> puts it out | Sand shuts out the air. |  |
 | fire-EtOH-co2 | frozen-ok | fire | Ethanol is on fire: co2 -> puts it out | Carbon dioxide pushes the air away and leaves nothing behind. |  |
 | fire-EtOH-water | frozen-ok | fire | Ethanol is on fire: water -> makes it worse | The water spread the burning ethanol, so now the bench is on fire too. Cover it instead. |  |
-| fire-Pool-lid | fixed-in-round-2 | fire | The bench is on fire: fire blanket -> puts it out | A fire blanket: no air, no fire. |  |
+| fire-Pool-lid | frozen-ok | fire | The bench is on fire: fire blanket -> puts it out | A fire blanket: no air, no fire. |  |
 | fire-Pool-sand | frozen-ok | fire | The bench is on fire: sand -> puts it out | Sand soaks up the liquid and shuts out the air. |  |
 | fire-Pool-co2 | frozen-ok | fire | The bench is on fire: co2 -> puts it out | Carbon dioxide pushes the air away and leaves nothing behind. |  |
 | fire-Pool-water | frozen-ok | fire | The bench is on fire: water -> makes it worse | Burning liquid rides on the water and spreads. Smother it instead. |  |
 | fire-S-lid | frozen-ok | fire | Sulphur is on fire: lid -> puts it out | No air, no fire. The lid also stops the choking gas. |  |
 | fire-S-sand | frozen-ok | fire | Sulphur is on fire: sand -> puts it out | It is covered, so the air cannot reach it. |  |
 | fire-S-co2 | frozen-ok | fire | Sulphur is on fire: co2 -> puts it out | Carbon dioxide pushes the air away. The choking gas is still about, so keep back. |  |
-| fire-S-water | fixed-in-round-2 | fire | Sulphur is on fire: water -> does not put it out | Water does not put it out. A splash only scatters burning sulphur. Cover it instead. |  |
+| fire-S-water | fixed-in-round-3 | fire | Sulphur is on fire: water jet -> scatters it | A hard jet of water scatters burning sulphur and spreads it. Cover it instead. |  |
 | fire-Mg-lid | frozen-ok | fire | Magnesium is on fire: lid -> does not put it out | A lid is no match for a metal this hot. Dry sand. |  |
 | fire-Mg-sand | frozen-ok | fire | Magnesium is on fire: sand -> puts it out | Dry sand is right for a burning metal. |  |
 | fire-Mg-co2 | frozen-ok | fire | Magnesium is on fire: co2 -> makes it worse | Magnesium keeps burning in carbon dioxide. It tears the oxygen out of it. |  |
 | fire-Mg-water | frozen-ok | fire | Magnesium is on fire: water -> flares or bangs | Burning magnesium tears water apart, and the hydrogen flares up. Dry sand, always. |  |
-| fire-EtOH-wait | fixed-in-round-2 | fire | Ethanol is on fire: left alone | It has nearly run out of fuel. Do not leave it: cover the glass, and keep everyone back. |  |
-| fire-Pool-wait | fixed-in-round-2 | fire | The bench is on fire: left alone | A bench fire does not stop by itself. Cover it and keep back. |  |
+| fire-EtOH-wait | frozen-ok | fire | Ethanol is on fire: left alone | It has nearly run out of fuel. Do not leave it: cover the glass, and keep everyone back. |  |
+| fire-Pool-wait | frozen-ok | fire | The bench is on fire: left alone | A bench fire does not stop by itself. Cover it and keep back. |  |
 | fire-S-wait | frozen-ok | fire | Sulphur is on fire: left alone | It burned away. The gas it made is the bigger problem. |  |
 | fire-Mg-wait | frozen-ok | fire | Magnesium is on fire: left alone | It burned away to white ash. |  |
-| slip-over | fixed-in-round-2 | mishap | over | It overflowed. A glass filled to the brim has no room for the bubbles. Stop at half. |  |
+| slip-over | frozen-ok | mishap | over | It overflowed. A glass filled to the brim has no room for the bubbles. Stop at half. |  |
 | slip-splash | frozen-ok | mishap | splash | Splash. Poured too fast. Tilt slowly and let it run down the side. |  |
 | slip-boil | frozen-ok | mishap | boil | It boiled over. Too full and too hot. Turn the flame down, or start with less. |  |
 | slip-bump | frozen-ok | mishap | bump | It spat. Steam bubbles burst through the last of the liquid. Turn the flame down before it dries. |  |
@@ -319,7 +318,7 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | slip-strong | frozen-ok | mishap | strong | Too much indicator. The dye is so strong that you cannot read the change. A drop or two is enough. |  |
 | slip-crackCold | frozen-ok | mishap | crackCold | The glass cracked. Red-hot glass met something cold. One side shrank faster than the other. Let it cool first. |  |
 | slip-crackDry | frozen-ok | mishap | crackDry | The glass cracked. There was nothing in it to carry the heat away. Never heat an empty glass. |  |
-| say-pink | fixed-in-round-2 | caption | pink | Hot pink. Phenolphthalein is colourless in acid, pink from about pH 8.2, and colourless again in very strong alkali. |  |
+| say-pink | frozen-ok | caption | pink | Hot pink. Phenolphthalein is colourless in acid, pink from about pH 8.2, and colourless again in very strong alkali. |  |
 | say-lred | frozen-ok | caption | lred | Litmus turns red. Red means acid. The dye comes from a lichen. |  |
 | say-lblue | frozen-ok | caption | lblue | Litmus turns blue. Blue means alkali. The dye comes from a lichen. |  |
 | say-cred | frozen-ok | caption | cred | Cabbage juice goes red. The purple dye in the leaves turns red in acid. |  |
@@ -332,14 +331,14 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | say-uviolet | frozen-ok | caption | uviolet | Universal indicator: violet. A strong alkali. |  |
 | say-snow | frozen-ok | caption | snow | Crystal snow. Chilled fast, thousands of crystals start at once, so none of them has time to grow big. |  |
 | say-end | frozen-ok | caption | end | The exact drop. That is the end point: the acid and the alkali have cancelled out, and one more drop would tip it over. NaOH + HCl → NaCl + H₂O |  |
-| say-late | fixed-in-round-2 | caption | late | Past the end point. You went too far, so the reading is too high. Slow down as the pink first shows and fades when you swirl. |  |
-| say-distil | fixed-in-round-2 | caption | distil | Clean water comes over. Mostly water boils and comes over clean. What was dissolved stays behind. |  |
+| say-late | frozen-ok | caption | late | Past the end point. You went too far, so the reading is too high. Slow down as the pink first shows and fades when you swirl. |  |
+| say-distil | frozen-ok | caption | distil | Clean water comes over. Mostly water boils and comes over clean. What was dissolved stays behind. |  |
 | say-distilE | frozen-ok | caption | distilE | Ethanol comes over first. Ethanol boils at a lower temperature than water, so it leaves first. |  |
 | say-filter | frozen-ok | caption | filter | The solid stays, the liquid runs through. Filter paper has holes that let water pass and hold back solid grains. |  |
 | say-noflame | frozen-ok | caption | noflame | No colour. Nothing in here colours a flame. |  |
 | say-noburn | frozen-ok | caption | noburn | It does not burn. The flame changes nothing here. |  |
-| say-alkali | fixed-in-round-2 | caption | alkali | Not on this bench. Heated in open air, this metal catches fire. |  |
-| clue-water | fixed-in-round-2 | mystery clue | Water | Clear and colourless. Indicators stay the same, and no salt or alkali changes it. |  |
+| say-alkali | frozen-ok | caption | alkali | Not on this bench. Heated in open air, this metal catches fire. |  |
+| clue-water | fixed-in-round-3 | mystery clue | Water | Clear and colourless. Neutral: universal indicator stays green. |  |
 | clue-hcl | frozen-ok | mystery clue | Dilute hydrochloric acid | Universal indicator goes red, and marble fizzes hard. |  |
 | clue-naoh | frozen-ok | mystery clue | Sodium hydroxide solution | Pink with phenolphthalein, and a yellow-orange flame. |  |
 | clue-ammonia | frozen-ok | mystery clue | Ammonia solution | Pink with phenolphthalein, and plenty of it turns copper sulphate royal blue. |  |
@@ -351,78 +350,78 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | clue-agno3 | frozen-ok | mystery clue | Silver nitrate solution | A pinch of salt turns it into white curds. |  |
 | clue-cacl2 | frozen-ok | mystery clue | Calcium chloride solution | The flame is brick red, and soda ash turns it white. |  |
 | clue-pbno3 | frozen-ok | mystery clue | Lead nitrate solution | Potassium iodide turns it bright yellow. |  |
-| page-na-water | fixed-in-round-2 | notebook page | Sodium + Water | Sodium meets water. Hint: A soft grey metal hates water. WARNING: Behind a screen, with a speck of metal, or not at all. |  |
-| page-k-water | fixed-in-round-2 | notebook page | Potassium + Water | Potassium meets water. Hint: Its bigger cousin is worse. WARNING: A real lab never does this. Behind a screen. |  |
+| page-na-water | fixed-in-round-3 | notebook page | Sodium + Water | Sodium meets water. Hint: A soft grey metal hates water. WARNING: Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection. |  |
+| page-k-water | fixed-in-round-3 | notebook page | Potassium + Water | Potassium meets water. Hint: Its bigger cousin is worse. WARNING: Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen. |  |
 | page-li-water | frozen-ok | notebook page | Lithium + Water | Lithium meets water. Hint: The calm one of the family |  |
-| page-pop | fixed-in-round-2 | notebook page | Zinc + Dilute hydrochloric acid + tool: splint | Squeaky pop. Hint: Metal in acid, then a flame at the mouth. WARNING: Hydrogen burns. A teacher lights it, a little at a time. |  |
-| page-mg | fixed-in-round-2 | notebook page | Magnesium ribbon + tool: splint | Blinding white. Hint: A shiny ribbon and a flame. WARNING: Burning magnesium is very bright. Teacher only, with eye protection; do not look straight at it. |  |
-| page-blue-flame | fixed-in-round-2 | notebook page | Ethanol + tool: splint | The flame you can miss. Hint: A flame you can barely see. WARNING: Ethanol burns with a nearly invisible flame. A teacher only, a small amount in a glass. |  |
-| page-spit | fixed-in-round-2 | notebook page | Concentrated sulphuric acid + Water | The spit. Hint: Acid goes into water, never the other way round |  |
-| page-h2s | fixed-in-round-2 | notebook page | Iron sulphide + Dilute hydrochloric acid | Rotten eggs. Hint: A black lump and any acid. WARNING: Rotten-egg gas is poisonous. Fume cupboard only. |  |
-| page-so2 | fixed-in-round-2 | notebook page | Sulphur + tool: splint | Struck matches. Hint: Something yellow that burns with a blue flame. WARNING: Sulphur dioxide chokes. Fume cupboard only. |  |
-| page-ammonia | fixed-in-round-2 | notebook page | Ammonia solution + tool: burner | Sharp and stinging. Hint: Warm an ammonia solution gently. WARNING: Ammonia burns the eyes and throat. Fume cupboard only. |  |
-| page-hcl-gas | fixed-in-round-2 | notebook page | Common salt + Concentrated sulphuric acid | Choking fumes. Hint: Table salt and the strongest acid. WARNING: Hydrogen chloride burns the nose and lungs. Fume cupboard only. |  |
-| page-white-smoke | fixed-in-round-2 | notebook page | Common salt + Concentrated sulphuric acid + Ammonia solution + tool: tube | Smoke from two clear gases. Hint: Where do two clear gases meet?. WARNING: Both gases choke. Fume cupboard only. |  |
-| page-smoke | fixed-in-round-2 | notebook page | Ammonium chloride + tool: burner | The solid that turns to smoke. Hint: Heat a white powder that never melts. WARNING: The fumes sting. Fume cupboard only. |  |
+| page-pop | frozen-ok | notebook page | Zinc + Dilute hydrochloric acid + tool: splint | Squeaky pop. Hint: Metal in acid, then a flame at the mouth. WARNING: Hydrogen burns. A teacher lights it, a little at a time. |  |
+| page-mg | frozen-ok | notebook page | Magnesium ribbon + tool: splint | Blinding white. Hint: A shiny ribbon and a flame. WARNING: Burning magnesium is very bright. Teacher only, with eye protection; do not look straight at it. |  |
+| page-blue-flame | frozen-ok | notebook page | Ethanol + tool: splint | The flame you can miss. Hint: A flame you can barely see. WARNING: Ethanol burns with a nearly invisible flame. A teacher only, a small amount in a glass. |  |
+| page-spit | fixed-in-round-3 | notebook page | Concentrated sulphuric acid + Water | The spit. Hint: Acid goes into water, never the other way round. WARNING: Concentrated acid gets very hot and spits. Teacher only, with goggles. |  |
+| page-h2s | fixed-in-round-3 | notebook page | Iron sulphide + Dilute hydrochloric acid | Rotten eggs. Hint: A black lump and a dilute acid. WARNING: Rotten-egg gas is poisonous. Fume cupboard only. |  |
+| page-so2 | frozen-ok | notebook page | Sulphur + tool: splint | Struck matches. Hint: Something yellow that burns with a blue flame. WARNING: Sulphur dioxide chokes. Fume cupboard only. |  |
+| page-ammonia | frozen-ok | notebook page | Ammonia solution + tool: burner | Sharp and stinging. Hint: Warm an ammonia solution gently. WARNING: Ammonia burns the eyes and throat. Fume cupboard only. |  |
+| page-hcl-gas | fixed-in-round-3 | notebook page | Common salt + Concentrated sulphuric acid | Choking fumes. Hint: Table salt and a strong acid that does not evaporate easily. WARNING: Hydrogen chloride burns the nose and lungs. Fume cupboard only. |  |
+| page-white-smoke | fixed-in-round-3 | notebook page | Common salt + Concentrated sulphuric acid + Ammonia solution + tool: tube | Smoke from two clear gases. Hint: Where do two clear gases meet? WARNING: Both gases choke. Fume cupboard only. |  |
+| page-smoke | frozen-ok | notebook page | Ammonium chloride + tool: burner | The solid that turns to smoke. Hint: Heat a white powder that never melts. WARNING: The fumes sting. Fume cupboard only. |  |
 | page-ester | frozen-ok | notebook page | Ethanol + Ethanoic acid + Concentrated sulphuric acid + tool: bath | Pear drops. Hint: An alcohol, an acid, a helper and gentle warmth |  |
 | page-caramel | frozen-ok | notebook page | Sugar + tool: burner | Burnt toffee. Hint: Heat something sweet |  |
 | page-pink | frozen-ok | notebook page | Phenolphthalein + Sodium hydroxide solution | Hot pink. Hint: A clear dye and an alkali |  |
 | page-litmus | frozen-ok | notebook page | Litmus + Vinegar + Sodium hydroxide solution | Red and blue. Hint: Show one dye an acid, then an alkali |  |
-| page-rainbow | fixed-in-round-2 | notebook page | Universal indicator + Dilute hydrochloric acid + Sodium hydroxide solution | The rainbow. Hint: One dye, six colours |  |
+| page-rainbow | fixed-in-round-3 | notebook page | Universal indicator + Dilute hydrochloric acid + Sodium hydroxide solution | The rainbow. Hint: One dye, six colours. |  |
 | page-cabbage | frozen-ok | notebook page | Red cabbage juice + Vinegar + Sodium hydroxide solution | Kitchen rainbow. Hint: Cabbage juice, an acid, an alkali |  |
 | page-iron-yellow | frozen-ok | notebook page | Iron(II) sulphate solution + Dilute hydrochloric acid + Hydrogen peroxide | Green iron goes yellow. Hint: Pale green iron, acid, peroxide |  |
-| page-bleached | fixed-in-round-2 | notebook page | Water + Litmus + Jar of chlorine | The colour is wiped out. Hint: A dye and a green gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
-| page-orange-green | fixed-in-round-2 | notebook page | Potassium dichromate solution + Dilute hydrochloric acid + Ethanol | Orange turns green. Hint: How the first breath testers worked. WARNING: Dichromate is poisonous and can cause cancer. A teacher handles it. |  |
-| page-benedict | fixed-in-round-2 | notebook page | Benedict's reagent + Glucose + tool: bath | Is there sugar? Hint: A blue reagent, a sugar, a hot bath. WARNING: Copper salts are harmful. Hot bath, never a flame. |  |
-| page-biuret | fixed-in-round-2 | notebook page | Biuret reagent + Egg white | Is there protein? Hint: A pale blue reagent and an egg |  |
+| page-bleached | frozen-ok | notebook page | Water + Litmus + Jar of chlorine | The colour is wiped out. Hint: A dye and a green gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
+| page-orange-green | fixed-in-round-3 | notebook page | Potassium dichromate solution + Dilute sulphuric acid + Ethanol | Orange turns green. Hint: How the first breath testers worked. WARNING: Dichromate is poisonous and can cause cancer. A teacher handles it. |  |
+| page-benedict | frozen-ok | notebook page | Benedict's reagent + Glucose + tool: bath | Is there sugar? Hint: A blue reagent, a sugar, a hot bath. WARNING: Copper salts are harmful. Hot bath, never a flame. |  |
+| page-biuret | fixed-in-round-3 | notebook page | Biuret reagent + Egg white | Is there protein? Hint: A pale blue reagent and an egg. WARNING: The reagent is a strong alkali with a copper salt in it. Goggles on. |  |
 | page-iodoform | frozen-ok | notebook page | Potassium iodide solution + Dilute hydrochloric acid + Hydrogen peroxide + Sodium hydroxide solution + Ethanol + tool: bath | The hospital smell. Hint: Free the iodine, then alkali and alcohol |  |
 | page-blood | frozen-ok | notebook page | Iron(III) chloride solution + Potassium thiocyanate solution | Blood red. Hint: Yellow iron and a clear liquid |  |
 | page-royal-blue | frozen-ok | notebook page | Copper sulphate solution + Ammonia solution | Royal blue. Hint: Keep adding ammonia to blue |  |
 | page-starch | frozen-ok | notebook page | Potassium iodide solution + Hydrogen peroxide + Dilute hydrochloric acid + Starch solution | Blue-black. Hint: Free the iodine, then find the starch |  |
-| page-yellow | fixed-in-round-2 | notebook page | Lead nitrate solution + Potassium iodide solution | Sudden yellow. Hint: Two clear liquids. WARNING: Lead is poisonous. Gloves, and no sink. |  |
-| page-purple-gone | fixed-in-round-2 | notebook page | Potassium permanganate + Water + Dilute sulphuric acid + Iron(II) sulphate solution | Purple vanishes. Hint: Purple, acid and pale green iron |  |
+| page-yellow | frozen-ok | notebook page | Lead nitrate solution + Potassium iodide solution | Sudden yellow. Hint: Two clear liquids. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| page-purple-gone | frozen-ok | notebook page | Potassium permanganate + Water + Dilute sulphuric acid + Iron(II) sulphate solution | Purple vanishes. Hint: Purple, acid and pale green iron |  |
 | page-cu-iodide | frozen-ok | notebook page | Copper sulphate solution + Potassium iodide solution | Blue turns muddy. Hint: Blue copper meets an iodide |  |
-| page-endpoint | fixed-in-round-2 | notebook page | Dilute hydrochloric acid + Sodium hydroxide solution + Phenolphthalein + tool: burette | The exact drop. Hint: Stop at the first faint pink that stays after swirling |  |
-| page-paste | fixed-in-round-2 | notebook page | Hydrogen peroxide + Washing-up liquid + Potassium iodide solution | Elephant toothpaste. Hint: Peroxide, soap, iodide. WARNING: Use weak peroxide and wear goggles. The strong kind burns skin. |  |
+| page-endpoint | fixed-in-round-3 | notebook page | Dilute hydrochloric acid (in the flask) + Sodium hydroxide solution (from the burette) + Phenolphthalein + tool: burette | The exact drop. Hint: Stop at the first faint pink that stays after swirling. |  |
+| page-paste | frozen-ok | notebook page | Hydrogen peroxide + Washing-up liquid + Potassium iodide solution | Elephant toothpaste. Hint: Peroxide, soap, iodide. WARNING: Use weak peroxide and wear goggles. The strong kind burns skin. |  |
 | page-volcano | frozen-ok | notebook page | Baking soda + Vinegar | Volcano. Hint: From the kitchen: a powder and a sour liquid |  |
 | page-shake | frozen-ok | notebook page | Fizzy drink + tool: shake | Shaken fizzy drink. Hint: You already know this one |  |
-| page-snake | fixed-in-round-2 | notebook page | Sugar + Concentrated sulphuric acid | The black snake. Hint: Sugar and the strongest acid. WARNING: The fumes sting and the acid burns skin. Fume cupboard only. |  |
+| page-snake | fixed-in-round-3 | notebook page | Sugar + Concentrated sulphuric acid | The black snake. Hint: Sugar and a strong dehydrating acid. WARNING: The fumes sting and the acid burns skin. Fume cupboard only. |  |
 | page-marble | frozen-ok | notebook page | Marble chips + Dilute hydrochloric acid | Marble fizzes. Hint: Acid rain on a statue |  |
-| page-metal-acid | fixed-in-round-2 | notebook page | Magnesium ribbon + Dilute hydrochloric acid | Metal in acid. Hint: A reactive metal, like magnesium or zinc |  |
+| page-metal-acid | fixed-in-round-3 | notebook page | Magnesium ribbon + Dilute hydrochloric acid | Metal in acid. Hint: A reactive metal, like magnesium or zinc. |  |
 | page-catalyst | frozen-ok | notebook page | Hydrogen peroxide + Potassium iodide solution | Helper that is never used up. Hint: Make peroxide fall apart |  |
 | page-ferment | frozen-ok | notebook page | Yeast + Sugar + Water | Yeast wakes up. Hint: Something alive, something sweet |  |
 | page-catalase | frozen-ok | notebook page | Potato pieces + Hydrogen peroxide | The potato foams. Hint: A vegetable and a weak bleach |  |
 | page-co2-out | frozen-ok | notebook page | Marble chips + Dilute hydrochloric acid + tool: splint | The flame goes out. Hint: A flame above fizzing marble |  |
-| page-relight | fixed-in-round-2 | notebook page | Hydrogen peroxide + Potassium iodide solution + tool: splint | The splint bursts to life. Hint: A glowing splint above fizzing peroxide |  |
-| page-o2-made | fixed-in-round-2 | notebook page | Potassium permanganate + tool: burner | Crackling oxygen. Hint: Heat the purple powder dry. WARNING: Never heat permanganate with anything that burns. A teacher heats it behind a screen. |  |
+| page-relight | fixed-in-round-3 | notebook page | Hydrogen peroxide + Potassium iodide solution + tool: splint | The splint bursts to life. Hint: A glowing splint above fizzing peroxide. |  |
+| page-o2-made | frozen-ok | notebook page | Potassium permanganate + tool: burner | Crackling oxygen. Hint: Heat the purple powder dry. WARNING: Never heat permanganate with anything that burns. A teacher heats it behind a screen. |  |
 | page-cu-jelly | frozen-ok | notebook page | Copper sulphate solution + Sodium hydroxide solution | Pale blue jelly. Hint: Blue copper and an alkali |  |
 | page-blue-black | frozen-ok | notebook page | Copper sulphate solution + Sodium hydroxide solution + tool: burner | Blue turns black. Hint: Heat the pale blue jelly |  |
 | page-rust | frozen-ok | notebook page | Iron(III) chloride solution + Sodium hydroxide solution | Rust in a second. Hint: Yellow iron and an alkali |  |
 | page-both-ways | frozen-ok | notebook page | Alum + Water + Sodium hydroxide solution | There and back. Hint: Alum and alkali, then more alkali |  |
-| page-cuco3-acid | fixed-in-round-2 | notebook page | Basic copper carbonate + Dilute hydrochloric acid | Green powder, blue liquid. Hint: Acid on a green powder |  |
-| page-green-black | fixed-in-round-2 | notebook page | Basic copper carbonate + tool: burner | Green turns black. Hint: Heat a green powder |  |
+| page-cuco3-acid | frozen-ok | notebook page | Basic copper carbonate + Dilute hydrochloric acid | Green powder, blue liquid. Hint: Acid on a green powder |  |
+| page-green-black | frozen-ok | notebook page | Basic copper carbonate + tool: burner | Green turns black. Hint: Heat a green powder |  |
 | page-curds | frozen-ok | notebook page | Common salt + Water + Silver nitrate solution | White curds. Hint: Salt meets silver |  |
 | page-silver-tree | frozen-ok | notebook page | Copper turnings + Silver nitrate solution | The silver tree. Hint: Leave copper in silver nitrate |  |
-| page-plating | fixed-in-round-2 | notebook page | Iron filings + Copper sulphate solution | Copper from the blue. Hint: Put iron in the blue |  |
+| page-plating | fixed-in-round-3 | notebook page | Iron filings + Copper sulphate solution | Copper from the blue. Hint: Put iron in the blue. |  |
 | page-slime | frozen-ok | notebook page | PVA glue + Borax solution | Slime. Hint: Glue and a borate |  |
 | page-plaster | frozen-ok | notebook page | Plaster of Paris + Water | Plaster sets. Hint: A white powder and water, then wait |  |
-| page-bleaching | fixed-in-round-2 | notebook page | Quicklime + Water + Jar of chlorine | Bleaching powder. Hint: Slaked lime soaks up a green gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
-| page-black-sulphide | fixed-in-round-2 | notebook page | Iron sulphide + Dilute hydrochloric acid + Copper sulphate solution + tool: tube | Black at once. Hint: Pipe the rotten-egg gas into blue. WARNING: Hydrogen sulphide is poisonous. Fume cupboard only. |  |
+| page-bleaching | frozen-ok | notebook page | Quicklime + Water + Jar of chlorine | Bleaching powder. Hint: Slaked lime soaks up a green gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
+| page-black-sulphide | frozen-ok | notebook page | Iron sulphide + Dilute hydrochloric acid + Copper sulphate solution + tool: tube | Black at once. Hint: Pipe the rotten-egg gas into blue. WARNING: Hydrogen sulphide is poisonous. Fume cupboard only. |  |
 | page-crystals | frozen-ok | notebook page | Alum + Water + tool: burner | Alum crystals. Hint: Dissolve plenty hot, then cool it slowly |  |
 | page-snow | frozen-ok | notebook page | Alum + Water + tool: burner + tool: ice | Crystal snow. Hint: The same, but on ice |  |
-| page-golden | fixed-in-round-2 | notebook page | Lead nitrate solution + Potassium iodide solution + tool: burner | Golden rain. Hint: Heat the sudden yellow until it clears, then cool. WARNING: Lead is poisonous. Gloves, and no sink. |  |
+| page-golden | frozen-ok | notebook page | Lead nitrate solution + Potassium iodide solution + tool: burner | Golden rain. Hint: Heat the sudden yellow until it clears, then cool. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | page-blue-crystals | frozen-ok | notebook page | Copper sulphate solution + tool: burner | Blue crystals. Hint: Boil some water off the blue, then cool |  |
-| page-white-blue | fixed-in-round-2 | notebook page | Copper sulphate crystals + tool: burner | White and blue. Hint: Bake blue crystals, then add a drop of water |  |
+| page-white-blue | frozen-ok | notebook page | Copper sulphate crystals + tool: burner | White and blue. Hint: Bake blue crystals, then add a drop of water |  |
 | page-cold | frozen-ok | notebook page | Potassium chloride + Water | It gets cold. Hint: A white salt that chills water |  |
 | page-salt-pan | frozen-ok | notebook page | Common salt + Water + tool: burner | The salt pan. Hint: Boil salt water dry |  |
 | page-violet | frozen-ok | notebook page | Potassium iodide solution + Hydrogen peroxide + Dilute hydrochloric acid + tool: burner | Violet vapour. Hint: Free the iodine, then warm it |  |
 | page-distil | frozen-ok | notebook page | Copper sulphate solution + tool: still | Clean water from ink. Hint: Boil it, and catch the steam |  |
-| page-fes | fixed-in-round-2 | notebook page | Iron filings + Sulphur + tool: burner | Iron takes sulphur. Hint: Heat a grey powder with a yellow one. WARNING: Sulphur burns to choking gas. Fume cupboard only. |  |
-| page-salt-made | fixed-in-round-2 | notebook page | Sodium + Jar of chlorine + tool: burner | Table salt, the hard way. Hint: A metal that burns bright, and a poison gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
-| page-electro | fixed-in-round-2 | notebook page | Common salt + Water + tool: battery | Salt water comes apart. Hint: Put a battery across it. WARNING: Chlorine forms at one rod. Fume cupboard only. |  |
-| page-solvay | fixed-in-round-2 | notebook page | Common salt + Water + Ammonia solution + Carbon dioxide | Baking soda from salt. Hint: Salt water, ammonia, and gas from marble. WARNING: Ammonia burns the eyes and throat. A teacher runs this one. |  |
+| page-fes | frozen-ok | notebook page | Iron filings + Sulphur + tool: burner | Iron takes sulphur. Hint: Heat a grey powder with a yellow one. WARNING: Sulphur burns to choking gas. Fume cupboard only. |  |
+| page-salt-made | frozen-ok | notebook page | Sodium + Jar of chlorine + tool: burner | Table salt, the hard way. Hint: A metal that burns bright, and a poison gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
+| page-electro | fixed-in-round-3 | notebook page | Common salt + Water + tool: battery | Salt water comes apart. Hint: Put a battery across it. WARNING: Chlorine forms at one rod and hydrogen at the other. Fume cupboard only. |  |
+| page-solvay | fixed-in-round-3 | notebook page | Common salt + Water + Ammonia solution + Carbon dioxide + tool: tube | Baking soda from salt. Hint: Salt water, ammonia, and gas from marble. WARNING: Ammonia burns the eyes and throat. A teacher runs this one. |  |
 | page-washing-soda | frozen-ok | notebook page | Baking soda + tool: burner | Soda ash. Hint: Heat baking soda dry |  |
-| page-quicklime | fixed-in-round-2 | notebook page | Marble chips + tool: burner | Quicklime. Hint: Roast marble, very hot. WARNING: Very hot; quicklime burns wet skin. |  |
+| page-quicklime | frozen-ok | notebook page | Marble chips + tool: burner | Quicklime. Hint: Roast marble, very hot. WARNING: Very hot; quicklime burns wet skin. |  |
 | page-slaked | frozen-ok | notebook page | Quicklime + Water | Slaked lime. Hint: Give quicklime a drink |  |
 | page-soda-crystals | frozen-ok | notebook page | Soda ash + Water + tool: burner | Washing soda crystals. Hint: Dissolve plenty hot, then cool |  |
 | page-chalk | frozen-ok | notebook page | Soda ash + Water + Calcium chloride solution | Chalk from two clear liquids. Hint: Soda ash meets calcium |  |
@@ -434,15 +433,15 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | page-f-ca | frozen-ok | notebook page | Calcium chloride solution + tool: loop | Calcium brick red. Hint: Loop: the metal in chalk |  |
 | page-f-cu | frozen-ok | notebook page | Copper sulphate solution + tool: loop | Copper blue-green. Hint: Loop: the firework one |  |
 | page-f-iron | frozen-ok | notebook page | Iron filings + tool: loop | Iron sparks. Hint: Loop: a grey powder |  |
-| page-w-dry | fixed-in-round-2 | notebook page |  | Rubber soles are not protection. Hint: Chappals on, everything dry |  |
+| page-w-dry | fixed-in-round-3 | notebook page |  | Rubber only helps while everything stays dry: a wet floor, a metal tap or a second wire changes that. Hint: Chappals on, everything dry. |  |
 | page-w-bird | frozen-ok | notebook page |  | The bird on the wire. Hint: Look out of the window |  |
 | page-w-wetsole | frozen-ok | notebook page |  | Wet chappals. Hint: Same chappals, one puddle |  |
-| page-w-barewet | fixed-in-round-2 | notebook page |  | A very dangerous way to stand. Hint: No chappals, one puddle |  |
-| page-w-tap | fixed-in-round-2 | notebook page |  | Chappals did not help. Hint: A metal tap is another road to earth |  |
-| page-w-both | fixed-in-round-2 | notebook page |  | Nothing trips. Hint: A breaker cannot stop this one |  |
-| page-w-fuse | fixed-in-round-2 | notebook page |  | The fuse did nothing. Hint: A fuse guards the wire, not you |  |
+| page-w-barewet | frozen-ok | notebook page |  | A very dangerous way to stand. Hint: No chappals, one puddle |  |
+| page-w-tap | fixed-in-round-3 | notebook page |  | Chappals did not help. Hint: A metal tap can be another road to earth, if its pipes are earthed. |  |
+| page-w-both | fixed-in-round-3 | notebook page |  | Nothing trips. Hint: A breaker cannot stop this one. |  |
+| page-w-fuse | fixed-in-round-3 | notebook page |  | The fuse did nothing. Hint: A fuse guards the wire, not you. |  |
 | page-w-rccb | frozen-ok | notebook page |  | A jolt, then off. Hint: Fit the box that counts what comes back |  |
-| page-w-earth | fixed-in-round-2 | notebook page |  | You felt little or nothing, because the fault took the earth wire. Hint: Give the fault an easier road than you |  |
+| page-w-earth | fixed-in-round-3 | notebook page |  | You felt little or nothing, because the fault took the earth wire. Hint: Give the fault an easier road to earth than your body is. |  |
 | shelf-chlorine | frozen-ok | bottle label | Cl₂ | Jar of chlorine |  |
 | shelf-water | frozen-ok | bottle label | H₂O | Water |  |
 | shelf-sodium | frozen-ok | bottle label | Na | Sodium |  |
@@ -465,14 +464,14 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | shelf-potato | frozen-ok | bottle label | potato | Potato pieces |  |
 | shelf-marble | frozen-ok | bottle label | CaCO₃ | Marble chips |  |
 | shelf-plaster | frozen-ok | bottle label | CaSO₄·½H₂O | Plaster of Paris |  |
-| shelf-cuco3 | fixed-in-round-2 | bottle label | Cu₂(OH)₂CO₃ | Basic copper carbonate |  |
-| shelf-bluex | fixed-in-round-2 | bottle label | CuSO₄·5H₂O | Copper sulphate crystals |  |
+| shelf-cuco3 | frozen-ok | bottle label | Cu₂(OH)₂CO₃ | Basic copper carbonate |  |
+| shelf-bluex | frozen-ok | bottle label | CuSO₄·5H₂O | Copper sulphate crystals |  |
 | shelf-kmno4 | frozen-ok | bottle label | KMnO₄ | Potassium permanganate |  |
 | shelf-sugar | frozen-ok | bottle label | C₁₂H₂₂O₁₁ | Sugar |  |
-| shelf-alum | fixed-in-round-2 | bottle label | KAl(SO₄)₂·12H₂O | Alum |  |
+| shelf-alum | frozen-ok | bottle label | KAl(SO₄)₂·12H₂O | Alum |  |
 | shelf-hcl | frozen-ok | bottle label | HCl | Dilute hydrochloric acid |  |
-| shelf-h2so4d | fixed-in-round-2 | bottle label | H₂SO₄(aq) | Dilute sulphuric acid |  |
-| shelf-co2gas | fixed-in-round-2 | bottle label | CO₂ | Carbon dioxide |  |
+| shelf-h2so4d | frozen-ok | bottle label | H₂SO₄(aq) | Dilute sulphuric acid |  |
+| shelf-co2gas | frozen-ok | bottle label | CO₂ | Carbon dioxide |  |
 | shelf-h2so4 | frozen-ok | bottle label | H₂SO₄ | Concentrated sulphuric acid |  |
 | shelf-vinegar | frozen-ok | bottle label | CH₃COOH | Vinegar |  |
 | shelf-naoh | frozen-ok | bottle label | NaOH | Sodium hydroxide solution |  |
@@ -495,28 +494,28 @@ Made by tools/table.mjs. frozen-ok: 376, fixed-in-round-2: 140.
 | shelf-egg | frozen-ok | bottle label | protein | Egg white |  |
 | shelf-pva | frozen-ok | bottle label | (C₂H₄O)ₙ | PVA glue |  |
 | shelf-borax | frozen-ok | bottle label | Na₂B₄O₇ | Borax solution |  |
-| shelf-benedict | fixed-in-round-2 | bottle label | CuSO₄ + sodium citrate + Na₂CO₃ | Benedict's reagent |  |
-| shelf-biuret | fixed-in-round-2 | bottle label | CuSO₄ + NaOH + potassium sodium tartrate | Biuret reagent |  |
+| shelf-benedict | frozen-ok | bottle label | CuSO₄ + sodium citrate + Na₂CO₃ | Benedict's reagent |  |
+| shelf-biuret | frozen-ok | bottle label | CuSO₄ + NaOH + potassium sodium tartrate | Biuret reagent |  |
 | shelf-soap | frozen-ok | bottle label | soapy | Washing-up liquid |  |
 | shelf-phph | frozen-ok | bottle label | indicator | Phenolphthalein |  |
 | shelf-litmus | frozen-ok | bottle label | indicator | Litmus |  |
 | shelf-univ | frozen-ok | bottle label | indicator | Universal indicator |  |
 | shelf-cabbage | frozen-ok | bottle label | indicator | Red cabbage juice |  |
 | shelf-starch | frozen-ok | bottle label | (C₆H₁₀O₅)ₙ | Starch solution |  |
-| wire-1 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber is not protection: a wet floor, a metal tap or a second wire changes that. |  |
-| wire-2 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, no fuse -> harm 0 of 3, power stays on | Almost no shock. The earth wire carries nearly all of the fault, so the casing is close to earth voltage. But nothing has switched off, so the earth wire can overheat and the fault is still there. |  |
-| wire-5 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, no fuse -> harm 3 of 3, power stays on | Chappals did not help. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. That current can stop the heart. |  |
-| wire-8 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching a live and a neutral wire, cooler not earthed, no fuse -> harm 3 of 3, power stays on | A shock, and nothing trips. In through one hand and out through the other, across the chest and through the heart. That can stop the heart. |  |
+| wire-1 | fixed-in-round-3 | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a metal tap or a second wire changes that. |  |
+| wire-2 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, no fuse -> harm 0 of 3, power stays on | Almost no shock. The earth wire carries nearly all of the fault, so the casing is close to earth voltage. But nothing has switched off, so the earth wire can overheat and the fault is still there. |  |
+| wire-5 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, no fuse -> harm 3 of 3, power stays on | Chappals did not help. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. That current can stop the heart. |  |
+| wire-8 | frozen-ok | electricity | rubber chappals, dry floor, touching a live and a neutral wire, cooler not earthed, no fuse -> harm 3 of 3, power stays on | A shock, and nothing trips. In through one hand and out through the other, across the chest and through the heart. That can stop the heart. |  |
 | wire-10 | frozen-ok | electricity | rubber chappals, wet floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 2 of 3, power stays on | Wet chappals, and you still get a shock. Tap water has salts in it and conducts. It makes a film round the edge of the sole, from your foot to the floor, and the current walks round the rubber. |  |
-| wire-16 | fixed-in-round-2 | electricity | bare feet, wet floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 3 of 3, power stays on | A very dangerous way to stand. Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. Down one arm, through the chest, out of both feet. |  |
-| wire-3 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, fuse -> harm 0 of 3, power cuts out | The fuse or MCB cut the power. The earth wire gave the fault an easy road to the ground. So much current rushed down it that the fuse or MCB cut the power. |  |
-| wire-6 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, fuse -> harm 3 of 3, power stays on | The fuse did nothing. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. A fuse melts, and an MCB trips, only when the current stays well above its rating, several amps on a house circuit. What goes through a person is a fraction of an amp, far below that, and more than enough to kill. |  |
-| wire-11 | fixed-in-round-2 | electricity | rubber chappals, wet floor, touching the faulty cooler, cooler not earthed, fuse -> harm 2 of 3, power stays on | The fuse did nothing. Tap water has salts in it and conducts. It makes a film round the edge of the sole, from your foot to the floor, and the current walks round the rubber. A fuse melts, and an MCB trips, only when the current stays well above its rating, several amps on a house circuit. What goes through a person is a fraction of an amp, far below that, and more than enough to kill. |  |
-| wire-17 | fixed-in-round-2 | electricity | bare feet, wet floor, touching the faulty cooler, cooler not earthed, fuse -> harm 3 of 3, power stays on | The fuse did nothing. Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. Down one arm, through the chest, out of both feet. A fuse melts, and an MCB trips, only when the current stays well above its rating, several amps on a house circuit. What goes through a person is a fraction of an amp, far below that, and more than enough to kill. |  |
+| wire-16 | fixed-in-round-3 | electricity | bare feet, wet floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 3 of 3, power stays on | A very dangerous way to stand. Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. In through one hand, up the arm, across the chest, and out through both feet. |  |
+| wire-3 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, fuse -> harm 0 of 3, power cuts out | The fuse or MCB cut the power. The earth wire gave the fault an easy road to the ground. So much current rushed down it that the fuse or MCB cut the power. |  |
+| wire-6 | fixed-in-round-3 | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, fuse -> harm 3 of 3, power stays on | The fuse did nothing. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. A fuse melts, and an MCB trips, when the current stays above its rating for long enough, or jumps far above it. What goes through a person is a fraction of an amp, far below any fuse or MCB rating, and more than enough to kill. |  |
+| wire-11 | fixed-in-round-3 | electricity | rubber chappals, wet floor, touching the faulty cooler, cooler not earthed, fuse -> harm 2 of 3, power stays on | The fuse did nothing. Tap water has salts in it and conducts. It makes a film round the edge of the sole, from your foot to the floor, and the current walks round the rubber. A fuse melts, and an MCB trips, when the current stays above its rating for long enough, or jumps far above it. What goes through a person is a fraction of an amp, far below any fuse or MCB rating, and more than enough to kill. |  |
+| wire-17 | fixed-in-round-3 | electricity | bare feet, wet floor, touching the faulty cooler, cooler not earthed, fuse -> harm 3 of 3, power stays on | The fuse did nothing. Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. In through one hand, up the arm, across the chest, and out through both feet. A fuse melts, and an MCB trips, when the current stays above its rating for long enough, or jumps far above it. What goes through a person is a fraction of an amp, far below any fuse or MCB rating, and more than enough to kill. |  |
 | wire-4 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, rccb -> harm 0 of 3, power cuts out | The RCCB cut the power. The earth wire carried the leak away, the RCCB noticed that less came back than went out, and it switched off. You felt nothing. |  |
-| wire-7 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, rccb -> harm 1 of 3, power cuts out | A jolt, then the RCCB cut it. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. The RCCB saw that some current was not coming back and switched off in a blink. |  |
-| wire-9 | fixed-in-round-2 | electricity | rubber chappals, dry floor, touching a live and a neutral wire, cooler not earthed, rccb -> harm 3 of 3, power stays on | A shock, and nothing trips. In through one hand and out through the other. All of it goes back down the neutral wire, so the RCCB sees nothing wrong. Chappals do not matter here. An RCCB cannot stop this, and a fuse will not either. Only keeping hands off live and neutral does. |  |
+| wire-7 | fixed-in-round-3 | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, rccb -> harm 1 of 3, power cuts out | A jolt, then the RCCB cut it, if that pipe runs to earth. In through one hand, across the chest, and out through the tap and its metal water pipe. Your feet were never part of the loop, so rubber soles changed nothing. The RCCB saw that some current was not coming back and switched off in a blink. |  |
+| wire-9 | fixed-in-round-3 | electricity | rubber chappals, dry floor, touching a live and a neutral wire, cooler not earthed, rccb -> harm 3 of 3, power stays on | A shock, and nothing trips. In through one hand and out through the other. All of it goes back down the neutral wire, so the RCCB sees nothing wrong. Chappals do not matter here. An RCCB cannot stop this, and a fuse will not either. Keeping hands off live and neutral is what protects you. |  |
 | wire-12 | frozen-ok | electricity | rubber chappals, wet floor, touching the faulty cooler, cooler not earthed, rccb -> harm 1 of 3, power cuts out | A jolt, then the RCCB cut it. Tap water has salts in it and conducts. It makes a film round the edge of the sole, from your foot to the floor, and the current walks round the rubber. The RCCB saw that some current was not coming back and switched off in a blink. |  |
 | wire-18 | frozen-ok | electricity | bare feet, wet floor, touching the faulty cooler, cooler not earthed, rccb -> harm 1 of 3, power cuts out | A jolt, then the RCCB cut it. Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. Down one arm, through the chest, out of both feet. The RCCB saw that some current was not coming back and switched off in a blink. |  |
 | wire-bird | frozen-ok | electricity | a bird on one bare wire | Both feet are on the same wire, so they are at the same voltage and nothing pushes current through the bird. If it touched a second wire or the pole, that would change. |  |
-| wire-rescue | fixed-in-round-2 | electricity | after a bad shock | If someone is still touching the live wire or appliance, do not touch them. Switch off the power at the main switch, or pull the plug. If you cannot, push the wire away with something dry, wooden or plastic. Call an ambulance at once (112 or 108 in India). If they are not breathing, start CPR. Even if they seem fine, they need a doctor. |  |
+| wire-rescue | fixed-in-round-3 | electricity | after a bad shock | If someone is still touching the live wire or appliance, do not touch them. Switch off the power at the main switch or the MCB. If you cannot, push the wire or appliance away from them with something dry, wooden or plastic. Call 112 at once, or your state's ambulance number. If they are not breathing, start CPR. Even if they seem fine, they need a doctor. |  |

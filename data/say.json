@@ -19,7 +19,6 @@
 "chalk-h":{"a":"calcium carbonate + hydrochloric acid","b":"calcium chloride + carbon dioxide"},
 "chalk-a":{"b":"calcium acetate + carbon dioxide"},
 "cuco3-a":{"b":"copper(II) acetate + carbon dioxide"},
-"pbco3-h":{"a":"lead carbonate + dilute acid","b":"lead(II) ions + carbon dioxide"},
 "mg-h":{"b":"magnesium chloride + hydrogen"},
 "zn-h":{"b":"zinc chloride + hydrogen"},
 "mg-a":{"b":"magnesium acetate + hydrogen"},
@@ -71,4 +70,9 @@
 "i2-oh":{"a":"iodine + warm hydroxide ions","if":"not with ethanol"},
 "i2-oh-cold":{"if":"cold; not with ethanol"},
 "gypsum-heat":{"if":"heated gently; dry"},
-"sugar-char":{"a":"sugar (sucrose)","b":"carbon + water","if":"strongly heated; dry"}}
+"sugar-char":{"a":"sugar (sucrose)","b":"carbon + water","if":"strongly heated; dry"},
+"cuco3-heat":{"if":"heated; dry"},
+"pb-i":{"note":" (reactant lead nitrate)"},
+"page-endpoint":{"text":"Dilute hydrochloric acid (in the flask) + Sodium hydroxide solution (from the burette) + Phenolphthalein + tool: burette"},
+"x-metal-conc":{"text":"concentrated sulphuric acid with zinc, magnesium, iron, iron sulphide (no water)"},
+"fire-S-water":{"text":"Sulphur is on fire: water jet -> scatters it"}}

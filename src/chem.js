@@ -146,7 +146,7 @@ export function add(v,give,scale=1,o={}) {
   if (o.id) { collapse(v); v.added[o.id]=(v.added[o.id]||0)+scale; if (DYES.includes(o.id)) { if (v.added[o.id]>2.01 && !v.told.strong) { v.told.strong=1; slip(v,'strong'); } if (DYES.filter(d=>v.added[d]).length>1 && !v.told.muddy) { v.told.muddy=1; slip(v,'muddy'); } } }
   if (amt(v,'H2SO4c')>.4 && (give.EtOH||0)*scale>.2 && amt(v,'EtOH')<.2 && vol(v)<amt(v,'H2SO4c')*1.5) { slip(v,'acid2',.15); v.T=Math.max(v.T,85); put(v,'smoke',.5); }
   if (wet>0 && (v.wetAcid>0 || amt(v,'H2SO4c')>.4 && amt(v,'H2O')<amt(v,'H2SO4c'))) { v.wetAcid=(v.wetAcid||0)+wet; if (v.wetAcid>.25) { v.wetAcid=-9; found(v,'spit'); slip(v,'acid',.25); v.T=Math.max(v.T,96); } }
-  if (amt(v,'sugarAq')+(give.sugarAq||0)>.05 && amt(v,'CO2aq')+(give.CO2aq||0)*scale>.5 && [...Object.keys(give),...Object.keys(v.n)].some(s=>SPECIES[s].p==='s')) v.nuc=1.2;
+  if (amt(v,'syrup')+(give.syrup||0)>.01 && amt(v,'CO2aq')+(give.CO2aq||0)*scale>.5 && [...Object.keys(give),...Object.keys(v.n)].some(s=>SPECIES[s].p==='s')) v.nuc=1.2;
   for (const s in give) put(v,s,give[s]*scale);
   // cold liquid cools a hot vessel; a red-hot dry one makes it hiss
   if (wet>0 || give.EtOH) { const w=wet+(give.EtOH||0)*scale, V=vol(v); if (v.T>110) { v.ev.push({t:'hiss'}); put(v,'steam',.4); } v.T+=(AMBIENT-v.T)*Math.min(1,w/V*(v.T>110?1:.95)); }
