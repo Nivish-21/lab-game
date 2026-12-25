@@ -1,5 +1,5 @@
 // The truth, with no graphics. A vessel is a bag of species, a temperature and what is burning.
-import {SPECIES, ROWS, FLAMES, PAGE, CHEMICALS, FIRES, REFUSE, SAYS} from './content.js';
+import {SPECIES, ROWS, FLAMES, PAGE, CHEMICALS, FIRES, REFUSE, SAYS, MISHAPS} from './content.js';
 
 export const AMBIENT = 25;
 const EPS = 1e-3, MAX_DRY = 950;
@@ -104,7 +104,8 @@ export function collapse(v,force) { if (!v.pages.size) return; const left=Object
 export const refuse = (v,id) => REFUSE.find(r=>!(r.dry&&amt(v,'H2O')>.6)&&(r.b.includes(id)&&r.a.some(s=>amt(v,s)>.01)||r.b2?.includes(id)&&r.a2.some(s=>amt(v,s)>.01)))||null;
 export function found(v,id) { if (v.pages.has(id)) return; v.pages.add(id); v.ev.push({t:'page',id,...verdict(v,id)}); }
 // Every mishap, wherever it starts, is one of these. The game has one way to answer it: upset() in main.js.
-export const mishap = e => ['slip','crack','bang','flash','pool','shock','burst'].includes(e.t) || e.t==='ignite' && !!e.whoosh;
+const UPSET=new Set(MISHAPS.flatMap(m=>m.slice(1)));
+export const mishap = e => UPSET.has(e.kind||e.t) && (e.t!=='ignite' || !!e.whoosh);
 export function slip(v,kind,lose=0) { // something went wrong in the player's hands
   const wet={}; for (const s in v.n) if ('lac'.includes(SPECIES[s].p)) { const x=v.n[s]*lose; if (x>0) { wet[s]=x; v.n[s]-=x; } }
   v.messy=v.messy||kind; v.ev.push({t:'slip',kind,lost:wet});
