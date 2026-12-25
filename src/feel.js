@@ -1,7 +1,7 @@
 // What the assistant feels, worked out from the facts in the table: which gas is in the air and how much, a bang and its size, a smell. Never from the name of a reaction.
 import {AIR,SMELLS,DOES,HOT,COOL,LOVELY,SPECIES} from './content.js';
 import {HOLD} from './hold.js';
-import {RUN} from './chem.js';
+import {RUN,ALKALI} from './chem.js';
 export const amountOf=(glasses,g)=>glasses.reduce((n,v)=>n+(v.n[g]||0)+(v.head[g]||0),0);
 // one gas, by how much of it there is: 0 nothing, 1 a whiff, 2 the middle amount (only where that differs), 3 too much
 export const levelOf=(a,n)=>n<a.from?0:a.dizzy&&n>=a.dizzy?3:a.green&&n>=a.green?2:1;
@@ -17,6 +17,7 @@ export function ofEvent(e,all){ const r=e.row||{}, x=(name,strength=1)=>DOES[nam
   if(e.t==='crack') return x('crack'); if(e.t==='burst') return x('spill'); if(e.t==='flame') return x('marvel');
   if(e.t==='nothing') return x(e.n<3?'shrug':e.n===3?'stare':'fold'); if(e.t==='refused') return e.n>=3?x('fold'):[];
   if(e.t==='page') return e.ok?x(e.up?'hooray':'thumb'):[]; if(e.t==='award') return x('dance');
+  if(e.t==='tossed') return x('nod');
   if(e.t==='grab') return e.shelf==='cupboard'?x('wary'):[]; if(e.t==='mystery') return x('scratch'); if(e.t==='idle') return x('yawn');
   if(e.t==='row'||e.t==='quiet') return ofRow(r,x);
   return []; }
@@ -46,7 +47,7 @@ const WORST={rotten:5,cough:4,sting:3,tears:2,dust:1}, LID_HOLDS=6;
 export function badAir(glasses,gases=AIR){ let worst=null; for(const a of gases){ const n=glasses.reduce((m,v)=>m+(v.lid&&(v.life||0)-(v.lidAt??-99)>LID_HOLDS?0:(v.n[a.id]||0)+(v.head[a.id]||0)),0); if(n<a.from*(a.kind==='dust'?3.5:1)) continue; /* a thin haze of dust does not trouble him, a cloud of it does */ const b={gas:a.id,kind:a.kind,n,numb:a.kind==='rotten'&&n>=a.dizzy,ill:a.kind==='rotten'&&n>=a.green}; if(!worst||WORST[b.kind]>WORST[worst.kind]) worst=b; } return worst; }
 // THE ONE SWITCH: danger now. On for anything a careful person would not smile beside. (What is in the air has its own rule above; how he is himself, src/helper.js adds.)
 // grave: he stands back from it. Not grave: nothing merry and no smile, but he may still watch. k: how near the bang is, 0 to 1
-const FUSES=RUN.filter(r=>r.fuse!==undefined), ALKALI=['NaM','KM','LiM'], EATEN=['MgM','ZnM','FeM'], SMOKES=.08;
+const FUSES=RUN.filter(r=>r.fuse!==undefined), EATEN=['MgM','ZnM','FeM'], SMOKES=.08;
 export function dangerIn(v,ruined){ const n=s=>v.n[s]||0;
   for(const r of FUSES){ const c=v.clock[r.key||r.id]; if(c>0) return {kind:'fuse',grave:1,k:Math.min(1,c/r.fuse)}; }
   if(v.fire&&!v.lid) return {kind:'fire',grave:1,k:0}; if(ALKALI.some(m=>n(m)>.01)&&(n('H2O')>.05||n('EtOH')>.05)) return {kind:'metal',grave:1,k:.2};
@@ -60,4 +61,4 @@ export const smellAir=r=>{ const a=smellGas(r); return a?{gas:a.id,kind:a.kind,n
 export const inAir=glasses=>GASES.flatMap(a=>ofGas(a,amountOf(glasses,a.id)));
 // a smell that a reaction gives off without a harmful gas behind it
 export const ofSmell=(r,all)=>{ const s=r.stink&&SMELLS.find(s=>r.stink.startsWith(s.smell)); return s&&!s.held&&(all||!HOLD.has('smell-'+s.smell.split(' ')[0]))?[{name:s.kind,strength:1}]:[]; };
-export const ofBang=size=>size>=.7?[{name:'bang',strength:Math.min(1.4,size)}]:[];
+export const ofBang=size=>size>=.7?[{name:'bang',strength:Math.min(2.2,size)}]:[];

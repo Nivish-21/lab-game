@@ -1,2 +1,2 @@
 // Lines that no reviewer has passed yet. The game stays silent on them. Written by tools/freeze.mjs.
-export const HOLD=new Set([]);
+export const HOLD=new Set(["waste-Pb","waste-Cr","waste-Ag","waste-Cu","waste-Zn","waste-Mn","waste-bleach","waste-sulphide","waste-iodine","waste-SCN","waste-strong","waste-chlorine","waste-lime","waste-burns","waste-alkali","waste-wait","waste-unknown","waste-fuel","waste-acid","waste-base","waste-dry","waste-dryJar","waste-wet","waste-wetJar","award-sorted","award-spotless","act-nod","word-sink","word-jar","word-drop"]);

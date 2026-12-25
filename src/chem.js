@@ -112,6 +112,7 @@ export function slip(v,kind,lose=0) { // something went wrong in the player's ha
   const wet={}; for (const s in v.n) if ('lac'.includes(SPECIES[s].p)) { const x=v.n[s]*lose; if (x>0) { wet[s]=x; v.n[s]-=x; } }
   v.messy=v.messy||kind; v.ev.push({t:'slip',kind,lost:wet});
 }
+export const drop = v => crack(v,'drop'); // let go of from high up
 function crack(v,kind) { v.ev.push({t:'crack',kind,lost:{...v.n},fire:v.fire,burner:v.burner}); clear(v); v.burner=0; }
 // also: the same reaction with another form of the same substance (fine powder for chips). lit, flame: the same reaction started by a splint or by the burner's own flame.
 const swap=(o,m)=>Object.fromEntries(Object.entries(o||{}).filter(([s])=>m[s]!==0).map(([s,n])=>[m[s]||s,n]));
@@ -123,11 +124,14 @@ function tell(v,r0) { const r=r0.row||r0;
   v.told[r.id]=1; v.ev.push({t:'row',row:r});
   if (r.book) found(v,r.book);
 }
+// More metal, more hydrogen, a bigger bang. One lump is 1, two are half as big again, and four are as many as the bench can take. Counts what has already reacted, so a late lump adds to the first.
+export const ALKALI=['NaM','KM','LiM'];
+export const charge=v=>{ const n=ALKALI.reduce((a,s)=>a+amt(v,s),0)+(v.spent||0); return Math.min(2.2,Math.max(.75,n**.6)); };
 function run(v,r,dt) {
   const c=v.clock, id=r.key||r.id; c[id]=(c[id]||0)+dt;
   if (r.delay && c[id]<r.delay) return;
   tell(v,r);
-  if (r.fuse!==undefined) { if (c[id]>=r.fuse) { v.ev.push({t:'bang',size:r.bang,row:r}); return 'bang'; } }
+  if (r.fuse!==undefined) { if (c[id]>=r.fuse) { v.ev.push({t:'bang',size:r.bang*charge(v),row:r}); return 'bang'; } }
   else if (r.bang) v.ev.push({t:'flash',size:r.bang,row:r});
   if (r.hot) v.T=Math.max(v.T,r.hot);
   if (r.strip) for (const s of r.anyw) delete v.n[s];
@@ -136,6 +140,7 @@ function run(v,r,dt) {
   let x=Math.min(...list.map(([s,k])=>amt(v,s)/k));
   if (r.rate) x=Math.min(x, r.rate*dt*(r.fire?1:Math.max(.3,1+Math.min(60,v.T-25)/45))*(v.stir>0?2:1));
   if (r.over) for (const s in r.over) x=Math.min(x,(share(v,s)-lerpT(r.over[s],v.T))*vol(v)/r.needs[s]);
+  if (r.fuse!==undefined) v.spent=(v.spent||0)+x;
   if (r.grow) { v.grown=(v.grown||0)+x; if (v.ice) v.fast=(v.fast||0)+x; }
   for (const [s,k] of list) { put(v,s,-k*x); if (v.n[s]<(SPECIES[s].form==='lump'||SPECIES[s].form==='ribbon'?.03:EPS*2.5)) delete v.n[s]; } // the last speck of a lump goes with the rest
   for (const s in r.makes) put(v,s,r.makes[s]*x);
@@ -223,7 +228,7 @@ export function flameTest(v) {
 export function gasOf(v) { // the gas a tube would carry off, and what it becomes in water
   const m={CO2:'CO2aq',NH3g:'NH3',H2S:'H2Saq',SO2:'SO2aq',HClg:'HClaq'}; const out={}; for (const g in v.flux) if (m[g]) out[m[g]]=(out[m[g]]||0)+v.flux[g]; return out;
 }
-export function clear(v) { v.n={}; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
+export function clear(v) { v.n={}; v.spent=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
 
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }

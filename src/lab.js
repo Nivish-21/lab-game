@@ -7,13 +7,13 @@ import {fit as stand,spot,HALF} from './frame.js';
 
 const V=(x,y)=>new T.Vector2(x,y);
 export const lathe=(pts,seg=32)=>new T.LatheGeometry(pts.map(p=>V(...p)),seg);
-const std=(color,roughness=.6,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});
+export const std=(color,roughness=.6,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});
 export const mesh=(g,m,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;return o;};
-const cyl=(r1,r2,h,s=24)=>new T.CylinderGeometry(r1,r2,h,s), box=(w,h,d,r=.02,s=2)=>new T.RoundedBoxGeometry(w,h,d,s,r);
+export const cyl=(r1,r2,h,s=24)=>new T.CylinderGeometry(r1,r2,h,s), box=(w,h,d,r=.02,s=2)=>new T.RoundedBoxGeometry(w,h,d,s,r);
 export const MAT={steel:std('#c3c9cd',.28,.95),dark:std('#33383b',.5,.7),brass:std('#c79a4b',.32,.95),wood:std('#b98a58',.62),pale:std('#e9ecea',.55),red:std('#c8321f',.42),black:std('#17191a',.55),rubber:std('#9b3b2a',.75),cork:std('#b88a5b',.9),white:std('#f4f5f3',.5),clamp:std('#5a6367',.45,.8),yellow:std('#f3b61f',.5)};
 
-function canvas(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c;}
-const tex=(c,srgb=true)=>{const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;};
+export function canvas(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c;}
+export const tex=(c,srgb=true)=>{const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;};
 
 // ---------- labels: one picture holds them all
 const COLS=8, CW=256, CH=176, ROWSN=8;
