@@ -38,7 +38,7 @@ export function watch(mix, state = 'poured') {
   const tool = k => { if (k === 'high') { v.burner = 2; v.ice = v.bath = false; } if (k === 'battery') v.power = true; if (k === 'splint') C.act(v, 'lit'); };
   b.v.ev.push = function (...es) { for (const e of es) if ((e.t === 'row' || e.t === 'bang') && e.row) said.push({at: b.t, id: e.row.id, row: e.row, eq: e.bare ? '' : e.row.eq || '', T: b.v.T}); for (const e of es) if (e.t === 'page') pages.push(e.id); return push.apply(this, es); };
   const step = s => { for (let t = 0; t < s; t += .25) { for (let i = 0; i < 5; i++) { C.tick(v, .05); b.t += .05; } v.ev.length = 0; for (const k in b.v.n) if (b.v.n[k] > 1e-4) seen.add(k); for (const k in b.v.head) if (b.v.head[k] > 1e-5) seen.add(k); } };
-  for (const id of mix) { if (C.refuse(b.v, id)) return {refused: true, said, seen, E, v: b.v}; b.add(id, 1); step(1); }
+  for (const id of mix) { if (C.refuse(b.v, id)) return {refused: true, said, seen, E, v: b.v}; b.add(id, 1); for (const k in chem[id].give) seen.add(k); step(1); }
   step(state === 'poured' ? 6 : 1.5);
   if (state === 'heated') { tool('high'); step(14); b.v.burner = 0; step(3); }
   if (state === 'dry') { tool('high'); for (let i = 0; i < 10 && C.vol(b.v) > .05; i++) step(4); step(4); b.v.burner = 0; step(3); }
@@ -50,7 +50,7 @@ export function watch(mix, state = 'poured') {
   return {said, seen, E, v: b.v, pages};
 }
 // sentences that name something else on purpose, each read by a person: a comparison, a hint, the air
-export const MEANT = {'k-water names sodium': 'a comparison', 'li-water names sodium': 'a comparison', 'k-etoh names sodium': 'a comparison', 'fe-h names zinc': 'a comparison', 'd-kmno4 names peroxide': 'a hint: give it peroxide', 'fe-s names hydrogen sulphide': 'a hint: what acid would do to it', 'etoh-burn names carbon dioxide': 'what the fire makes', 'cu-hot names oxygen': 'from the air', 'mg-lit names oxygen': 'from the air', 'co2-out names oxygen': 'in the air', 'solvay names ammonia': 'as its ammonium salt', 'mg-co3 names chalk': 'what climbers call it', 'metal-fire names hydrogen': 'the metal frees it from the water thrown on'};
+export const MEANT = {'k-water names sodium': 'a comparison', 'li-water names sodium': 'a comparison', 'k-etoh names sodium': 'a comparison', 'fe-h names zinc': 'a comparison', 'd-kmno4 names peroxide': 'a hint: give it peroxide', 'fe-s names hydrogen sulphide': 'a hint: what acid would do to it', 'etoh-burn names carbon dioxide': 'what the fire makes', 'cu-hot names oxygen': 'from the air', 'mg-lit names oxygen': 'from the air', 'co2-out names oxygen': 'in the air', 'solvay names ammonia': 'as its ammonium salt', 'i-perox-acid names starch': 'a hint: add starch', 'i-perox-vin names starch': 'a hint: add starch', 'mg-co3 names chalk': 'what climbers call it', 'metal-fire names hydrogen': 'the metal frees it from the water thrown on'};
 // what is false of this glass: {id, word} for a sentence, {id, eq} for an equation, {id, flame}
 export function faults({said, seen, E, v, pages = []}) {
   const out = [], made = new Set(seen);
