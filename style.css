@@ -145,3 +145,8 @@ dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translat
   #ctl{left:auto;right:8px;max-width:58vw;justify-content:flex-end}#ctl.fire button{height:58px;min-width:62px;font-size:13px}#ctl.fire .th{width:32px;height:32px}#ctl .fireh{text-align:right;font-size:16px}body.hasctl #stink{left:auto;right:8px;width:58vw;text-align:right;transform:none}
   body:not(.wireroom) #note{left:8px;right:auto;width:min(270px,38vw);margin:0;top:62px}#note h2{font-size:18px}#note p{font-size:14.5px}
   #wire{grid-template-columns:1fr 1fr;gap:4px 14px}}
+.shr{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:3px 13px 0 10px;border-radius:3px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;font-stretch:85%;flex:none}.shr svg{width:20px;height:20px;margin-top:-4px}
+#note .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}#note .ft .eq{margin:0}
+.pr{display:flex;align-items:center;border-top:1px solid var(--line)}.pr .pg{border:0;flex:1;min-width:0}.pr .shr{margin-right:12px;background:var(--card);color:var(--ink);padding:0 10px}.pr .shr span{display:none}.pr .shr svg,.aw .shr svg{margin:0}.aw .shr{margin-top:8px;padding:0 13px 0 10px}.aw .shr span{color:inherit;padding-top:3px;font-size:15px}
+#toast{position:fixed;inset:auto auto 40% 50%;transform:translate(-50%,8px);margin:0;border:0;padding:11px 22px 8px;border-radius:24px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;opacity:0;transition:.25s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:820px){.shr{min-height:36px;font-size:15px}}

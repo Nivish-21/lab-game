@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 567.
+Made by tools/table.mjs. frozen-ok: 574.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -554,6 +554,13 @@ Made by tools/table.mjs. frozen-ok: 567.
 | word-burnedOut | frozen-ok | word on screen | caption when a fire ends by itself | It burned out. The gas it made is still there and can choke. Keep back. |  |
 | word-given | frozen-ok | word on screen | caption when the mystery bottle is handed over | It is on your shelf. Pour it into a glass and test it. When you know, press Name the mystery. |  |
 | word-name | frozen-ok | word on screen | button over the tray while the mystery bottle is out: opens the list of names to choose from | Name the mystery |  |
+| word-share | frozen-ok | word on screen | button with a share picture, on a result card, a found notebook page and an award | Share |  |
+| word-shareFound | frozen-ok | word on screen | the words that leave with a shared picture start so; then the title of the page in quotes | I found |  |
+| word-shareWon | frozen-ok | word on screen | the same, for an award | I earned |  |
+| word-shareIn | frozen-ok | word on screen | after that title; then the frozen line of that page, with its warning if it has one | in Do Not Mix. |  |
+| word-sharePlay | frozen-ok | word on screen | last words of a shared caption, before the link to the game | Play it: |  |
+| word-copied | frozen-ok | word on screen | small sign that fades after a tap on Share on a laptop: the words are copied and the picture is saved | Copied |  |
+| word-noCopy | frozen-ok | word on screen | caption when the browser refuses to copy | It would not copy. Take a screenshot instead. |  |
 | wire-1 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a second wire at a different voltage such as the neutral, or a metal tap whose pipes are earthed, changes that. |  |
 | wire-2 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, no fuse -> harm 0 of 3, power stays on | Almost no shock. The earth wire carries nearly all of the fault, so the casing is close to earth voltage. But nothing has switched off, so the earth wire can overheat and the fault is still there. |  |
 | wire-5 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, no fuse -> harm 3 of 3, power stays on | Chappals did not help. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. That current can stop the heart. |  |

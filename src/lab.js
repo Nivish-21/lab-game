@@ -3,7 +3,7 @@ import * as T from '../vendor/three.js';
 import {CHEMICALS} from './content.js';
 import {LIT,TIME,flame} from './fx.js';
 import {glassMat} from './glass.js';
-import {fit as stand} from './frame.js';
+import {fit as stand,spot,HALF} from './frame.js';
 
 const V=(x,y)=>new T.Vector2(x,y);
 export const lathe=(pts,seg=32)=>new T.LatheGeometry(pts.map(p=>V(...p)),seg);
@@ -123,7 +123,9 @@ export class Lab {
     this.hands=[0,1,2,3].map(()=>{const h=new Hand();this.scene.add(h.g);return h;});
   }
   take(id,out){const s=this.slot[id];if(!s)return null;const m=new T.Matrix4();out?m.makeScale(0,0,0):m.makeTranslation(s.x,s.y,s.z);for(const im of this.inst[s.kind]){im.setMatrixAt(s.i,m);im.instanceMatrix.needsUpdate=true;}return s;}
-  resize(w,h,bottom=0,top=0) { this.w=w;this.h=h;this.bottom=bottom; this.r.setPixelRatio(this.dpr); this.r.setSize(w,h,false); this.cam.aspect=w/h; const t=Math.tan(17*Math.PI/180), port=w/h<.8; let shift=0; if(bottom){ const f=stand(w,h,top,bottom); this.dist=f.d; this.port=f.port; this.restY=f.fy; shift=f.shift; } else { this.dist=Math.max(2.75/t,(port?2.32:3.4)/(t*this.cam.aspect)); this.port=port; this.restY=port?1.38:1.32; shift=port?-h*.062:0; } this.cam.setViewOffset(w,h,0,Math.round(shift),w,h); this.cam.updateProjectionMatrix(); this.px=h*this.dpr/(2*t); }
+  resize(w,h,bottom=0,top=0) { this.w=w;this.h=h;this.bottom=bottom; this.r.setPixelRatio(this.dpr); this.r.setSize(w,h,false); this.cam.aspect=w/h; const t=Math.tan(17*Math.PI/180), port=w/h<.8; let shift=0; if(bottom){ const f=stand(w,h,top,bottom); this.dist=f.d; this.port=f.port; this.restY=f.fy; shift=f.shift; } else { this.dist=Math.max(2.75/t,(port?2.32:3.4)/(t*this.cam.aspect)); this.port=port; this.restY=port?1.38:1.32; shift=port?-h*.062:0; } this.shift=Math.round(shift); this.cam.setViewOffset(w,h,0,this.shift,w,h); this.cam.updateProjectionMatrix(); this.px=h*this.dpr/(2*t); }
+  // one photograph of the bench at x, 4 wide by 5 tall, drawn between two ordinary frames
+  photo(x,out){ const {w,h,cam}=this, cw=Math.min(w,h*.8), ch=cw*1.25, d=h*1080/(2*HALF*cw*330)+.85, fy=1.15, foot=h/2-spot([0,.85],fy,d)*h/2, a=.235; cam.position.set(x,fy+Math.sin(a)*d,Math.cos(a)*d); cam.lookAt(x,fy,0); cam.setViewOffset(w,h,0,Math.round(foot-ch*.575),w,h); cam.updateProjectionMatrix(); this.render(); const k=this.r.domElement.width/w; out.getContext('2d').drawImage(this.r.domElement,(w-cw)/2*k,0,cw*k,ch*k,0,0,out.width,out.height); cam.setViewOffset(w,h,0,this.shift,w,h); cam.updateProjectionMatrix(); this.update(0); return out; }
   tween(dur,fn,delay=0){return new Promise(res=>this.tw.push({t:-delay,dur,fn,res}));}
   project(v,out){out.copy(v).project(this.cam);out.x=(out.x+1)/2*this.w;out.y=(1-out.y)/2*this.h;return out;}
   unproject(x,y,z,out){out.set(x/this.w*2-1,1-y/this.h*2,.5).unproject(this.cam).sub(this.cam.position).normalize();const k=(z-this.cam.position.z)/out.z;return out.multiplyScalar(k).add(this.cam.position);}

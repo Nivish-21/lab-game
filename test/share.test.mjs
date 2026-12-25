@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import {caption,lineOf,awardLine,link} from '../src/share.js'; import {BOOK_IDS,AWARDS,PAGE} from '../src/content.js'; import {inPlay} from '../src/rooms.js'; import {lines} from '../tools/table.mjs';
+const bare=lines().map(l=>l.says).join(' \n '), n=s=>s.replace(/[.!?]$/,'');
+test('a shared caption is made only of passed lines, and never drops the warning',()=>{ let warned=0; for(const s of [...BOOK_IDS.filter(inPlay).map(lineOf),...AWARDS.map(a=>awardLine(a.id))]){ const c=caption(s); assert.ok(s.t); for(const part of [s.t,s.why,s.danger]) assert.ok(!part||bare.includes(n(part)),s.key+': not in the table: '+part);
+  let left=c.replace(s.won?'I earned':'I found','').replace('"'+s.t+'"','').replace('in Do Not Mix.','').replace('Play it:','').replace(link(),''); for(const part of [s.why,s.danger]) left=left.replace(n(part||''),''); assert.match(left,/^[\s.!?]*$/,s.key+' says something else: '+left); if(s.danger){warned++;assert.ok(c.includes(n(s.danger)),s.key);} if(!s.won&&PAGE[s.key].warn) assert.ok(s.danger,s.key+' lost its warning'); } assert.ok(warned>20); });
