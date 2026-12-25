@@ -489,6 +489,9 @@ export const BOOK = [
     ['co2-out','The flame goes out','A flame above fizzing marble',['marble','hcl','splint']],
     ['relight','The splint bursts to life','A glowing splint above fizzing peroxide.',['peroxide','ki','splint']],
     ['o2-made','Crackling oxygen','Heat the purple powder dry',['kmno4','burner'],'Never heat permanganate with anything that burns. A teacher heats it behind a screen.']]},
+  {g:'Balloons',e:[
+    ['balloon-co2','A balloon nobody blew','Catch the fizz of a kitchen volcano',['vinegar','bicarb','balloon']],
+    ['balloon-h2','The balloon that will not stay','Metal, acid and a balloon',['zinc','hcl','balloon'],'Hydrogen burns. A teacher handles this balloon, far from any flame.']]},
   {g:'Solids from nowhere',e:[
     ['cu-jelly','Pale blue jelly','Blue copper and an alkali',['cuso4','naoh']],
     ['blue-black','Blue turns black','Heat the pale blue jelly',['cuso4','naoh','burner']],
@@ -512,7 +515,8 @@ export const BOOK = [
     ['cold','It gets cold','A white salt that chills water',['kcl','water']],
     ['salt-pan','The salt pan','Boil salt water dry',['salt','water','burner']],
     ['violet','Violet vapour','Free the iodine, then warm it',['ki','peroxide','hcl','burner']],
-    ['distil','Clean water from ink','Boil it, and catch the steam',['cuso4','still']]]},
+    ['distil','Clean water from ink','Boil it, and catch the steam',['cuso4','still']],
+    ['magnet','Unmix the mixture','Grey powder, yellow powder, one magnet',['iron','sulphur','magnet']]]},
   {g:'What one thing becomes',e:[
     ['fes','Iron takes sulphur','Heat a grey powder with a yellow one',['iron','sulphur','burner'],'Sulphur burns to choking gas. Fume cupboard only.'],
     ['salt-made','Table salt, the hard way','A metal that burns bright, and a poison gas',['sodium','chlorine','burner'],'Chlorine is a poison gas. Fume cupboard only.'],
@@ -543,7 +547,7 @@ export const DARES = ['k-water','pink','h2s','paste','blood','snake','volcano','
 
 export const TOOLS = [
   {id:'burner',name:'Burner'},{id:'bath',name:'Hot bath'},{id:'splint',name:'Flame'},{id:'shake',name:'Shake'},{id:'loop',name:'Flame test'},{id:'ice',name:'Ice bath'},{id:'burette',name:'Burette'},
-  {id:'straw',name:'Blow'},{id:'tube',name:'Gas tube'},{id:'battery',name:'Battery'},{id:'filter',name:'Filter'},{id:'still',name:'Distil'},{id:'keep',name:'Bottle it'},{id:'empty',name:'Empty'},
+  {id:'straw',name:'Blow'},{id:'tube',name:'Gas tube'},{id:'battery',name:'Battery'},{id:'filter',name:'Filter'},{id:'still',name:'Distil'},{id:'magnet',name:'Magnet',say:'magnetFe'},{id:'balloon',name:'Balloon',say:'balloon'},{id:'keep',name:'Bottle it'},{id:'empty',name:'Empty'},
 ];
 
 export const MYSTERY = ['water','hcl','naoh','ammonia','vinegar','limewater','peroxide','ki','licl','agno3','cacl2','pbno3']; // kcl is a powder here, so it cannot hide among clear liquids
@@ -557,7 +561,7 @@ export const rankOf = score => RANKS.reduce((a,r,i)=>score>=r.from?i:a,0);
 const STEPS={'w-wetsole':2,'w-barewet':2,'w-tap':3,'w-both':3,'w-fuse':3,'w-rccb':3,'w-earth':4,golden:2,crystals:2,snow:2,'soda-crystals':2,'blue-crystals':2,'blue-black':2,starch:2,violet:2,iodoform:2,solvay:2,'black-sulphide':2,'white-smoke':2,bleaching:2,'white-blue':2,'hard-water':2,'both-ways':2,relight:2,'co2-out':2,pop:2};
 const PRECISE=new Set(['endpoint','golden','crystals','ester','both-ways','royal-blue','snow']), HEAT=new Set(['burner','bath','still']), TOOL=new Set(TOOLS.map(x=>x.id));
 // Other things on the shelf that reach the same page by the same chemistry.
-const ALT={volcano:['hcl','soda'],litmus:['hcl','vinegar','ammonia','naoh','limewater'],rainbow:['vinegar','ammonia'],cabbage:['hcl','ammonia'],pink:['ammonia','limewater','sodium','lithium','potassium'],marble:['vinegar'],'metal-acid':['zinc','iron','vinegar'],pop:['magnesium','iron'],catalyst:['kmno4','fecl3'],relight:['fecl3','potato'],rust:['ammonia','bicarb','soda'],plating:['zinc','magnesium'],'cuco3-acid':['vinegar'],h2s:['h2so4'],'purple-gone':['peroxide','hcl'],'black-sulphide':['pbno3','agno3'],'co2-out':['vinegar','bicarb','fizzy'],curds:['kcl','cacl2','licl','hcl','nh4cl'],bleached:['univ','cabbage'],chalk:['bicarb'],blood:['iron'],ferment:['glucose'],'orange-green':['feso4','peroxide'],milky:['marble','co2gas'],'hard-water':['marble','co2gas'],solvay:['marble','hcl','bicarb','co2gas'],ammonia:['nh4cl','quicklime','naoh'],electro:['hcl','kcl'],endpoint:['hcl','naoh'],'both-ways':['zinc','hcl'],'white-blue':['cuso4'],distil:['salt','water','fecl3','feso4','bluex','dichromate','fizzy','litmus','kcl'],'na-water':['hcl']};
+const ALT={volcano:['hcl','soda'],'balloon-co2':['hcl','soda','marble'],'balloon-h2':['magnesium','iron','vinegar'],litmus:['hcl','vinegar','ammonia','naoh','limewater'],rainbow:['vinegar','ammonia'],cabbage:['hcl','ammonia'],pink:['ammonia','limewater','sodium','lithium','potassium'],marble:['vinegar'],'metal-acid':['zinc','iron','vinegar'],pop:['magnesium','iron'],catalyst:['kmno4','fecl3'],relight:['fecl3','potato'],rust:['ammonia','bicarb','soda'],plating:['zinc','magnesium'],'cuco3-acid':['vinegar'],h2s:['h2so4'],'purple-gone':['peroxide','hcl'],'black-sulphide':['pbno3','agno3'],'co2-out':['vinegar','bicarb','fizzy'],curds:['kcl','cacl2','licl','hcl','nh4cl'],bleached:['univ','cabbage'],chalk:['bicarb'],blood:['iron'],ferment:['glucose'],'orange-green':['feso4','peroxide'],milky:['marble','co2gas'],'hard-water':['marble','co2gas'],solvay:['marble','hcl','bicarb','co2gas'],ammonia:['nh4cl','quicklime','naoh'],electro:['hcl','kcl'],endpoint:['hcl','naoh'],'both-ways':['zinc','hcl'],'white-blue':['cuso4'],distil:['salt','water','fecl3','feso4','bluex','dichromate','fizzy','litmus','kcl'],'na-water':['hcl']};
 export const PAGE = Object.fromEntries(BOOK.flatMap(g=>g.e.map(([id,name,hint,mix,warn])=>{ const chem=mix.filter(x=>!TOOL.has(x)), need=chem.filter(x=>x!=='water').length;
   const score=(STEPS[id]||1)+Math.max(0,chem.length-2)+(mix.some(x=>HEAT.has(x))?1:0)+(PRECISE.has(id)?1:0);
   return [id,{id,name,hint,mix,warn,group:g.g,score,rank:rankOf(score),need:Math.max(need,1)+(id==='rainbow'||id==='litmus'?1:0),allow:new Set([...chem,...(ALT[id]||[])])}]; })));
@@ -617,6 +621,9 @@ export const AWARDS = [
   {id:'drop',name:'Steady hand',line:'Stopped a titration on the very drop.',test:s=>!!s.pages.endpoint?.clean},
   {id:'grounded',name:'Grounded',line:'Every page of the wet floor.',test:s=>BOOK_IDS.filter(p=>p.startsWith('w-')).every(p=>s.pages[p]?.clean)},
   {id:'mystery',name:'Label maker',line:'Named three mystery bottles.',test:s=>s.n.mystery>=3},
+  {id:'week',name:'Seven labels',line:'Named the mystery bottle seven days in a row.',test:s=>(s.best||0)>=7},
+  {id:'one',name:'One look',line:'Named the mystery bottle of the day with a single test and no wrong guess.',test:s=>Object.values(s.days||{}).some(d=>d.t===1&&!d.w)},
+  {id:'air',name:'Party supplies',line:'Filled a balloon that sinks and a balloon that floats.',test:s=>['balloon-co2','balloon-h2'].every(p=>s.pages[p]?.clean)},
   {id:'worm',name:'Certified bookworm',line:'A Bookworm result. Please drink some water.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=5)},
   {id:'ency',name:'From scratch',line:'Made the ingredients, then made the thing.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=6)},
 ];
@@ -631,6 +638,17 @@ export const SAYS = {
   end:{t:'The exact drop',why:'That is the end point: the acid and the alkali have cancelled out, and one more drop would tip it over.',eq:'NaOH + HCl → NaCl + H₂O'},
   late:{t:'Past the end point',why:'You went too far, so the reading is too high. Slow down as the pink first shows and fades when you swirl.'},
   distil:{t:'Clean water comes over',why:'Mostly water boils and comes over clean. What was dissolved stays behind.'}, distilE:{t:'Ethanol comes over first',why:'Ethanol boils at a lower temperature than water, so it leaves first.'},
+  magnet:{t:'The iron jumps out',why:'A magnet pulls iron and leaves sulphur behind. They were only mixed, so nothing new was made.'},
+  magnetFe:{t:'The magnet takes the iron',why:'Iron is one of the few metals that a magnet pulls.'},
+  magnetFeS:{t:'Nothing jumps',why:'The iron is joined to the sulphur now. Iron sulphide is a new substance, and this magnet does not pull the iron back out.'},
+  magnetNo:{t:'Nothing jumps',why:'A magnet pulls iron. It does not pull copper, zinc, magnesium or most other metals.'},
+  balloon:{t:'It blew up the balloon',why:'The fizz is a gas, and a gas takes up room. The balloon is the only room left.'},
+  balloonUp:{t:'Up it goes',why:'Hydrogen is the lightest gas there is, so this balloon floats away.',danger:'Hydrogen burns. A teacher handles this balloon, far from any flame.'},
+  balloonDown:{t:'Down it drops',why:'Carbon dioxide is heavier than air, so this balloon sinks to the bench.'},
+  balloonPop:{t:'The balloon burst',why:'The glass made more gas than one balloon can hold.'},
+  tube:{t:'Gas tube on',why:'Gas made in this glass now bubbles through the next one.'},
+  still:{t:'Distilling',why:'Steam leaves, the cold tube turns it back into liquid, and it drips into the next glass.'},
+  noFilter:{t:'Nothing to filter',why:'Filter paper holds back a solid and lets the liquid through. This glass does not have both.'},
   filter:{t:'The solid stays, the liquid runs through',why:'Filter paper has holes that let water pass and hold back solid grains.'},
   noflame:{t:'No colour',why:'Nothing in here colours a flame.'}, noburn:{t:'It does not burn',why:'The flame changes nothing here.'},
   alkali:{t:'Not on this bench',why:'Heated in open air, this metal catches fire.'},

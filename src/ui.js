@@ -1,12 +1,13 @@
 // Everything that is not 3D: tray, captions, notebook, sheets, what is saved.
-import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS,DARES,MYSTERY} from './content.js';
+import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS as ALL_AWARDS,DARES,MYSTERY} from './content.js';
 import * as snd from './sound.js';
 import {HOLD} from './hold.js';
 // the notebook shows and counts only the pages that reviewers have passed
+const AWARDS=ALL_AWARDS.filter(a=>!HOLD.has('award-'+a.id));
 const BOOK=ALL_BOOK.map(g=>({...g,e:g.e.filter(e=>!HOLD.has('page-'+e[0]))})).filter(g=>g.e.length), BOOK_IDS=BOOK.flatMap(g=>g.e.map(e=>e[0]));
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='do-not-mix-1';
-const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0},streak:0,clean:0,awards:[],mute:false,days:{},seen:false});
+const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0},streak:0,clean:0,awards:[],mute:false,days:{},best:0,seen:false});
 export const save=(()=>{ try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.pages?{...fresh(),...s,n:{...fresh().n,...s.n}}:fresh();}catch{return fresh();} })();
 export const store=()=>{ try{localStorage.setItem(KEY,JSON.stringify(save));}catch{/* private window: the game still plays, it just forgets */} };
 
@@ -20,7 +21,8 @@ export const th=id=>`<i class="th" style="${pos(id)}"></i>`;
 const SHELVES=[['liquid','Liquids'],['powder','Powders'],['metal','Metals'],['drops','Drops'],['cupboard',"Teacher's cupboard"]];
 export const mine=[]; export let myst=null; let shelf='liquid', hints=new Set();
 export function setMyst(m){myst=m;shelf=m?'mine':'liquid';drawShelf();}
-export function drawTools(on){ $('#tools').innerHTML=TOOLS.map(t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.name}</span></button>`).join(''); }
+const OUT=TOOLS.filter(t=>!t.say||!HOLD.has('say-'+t.say)); // a tool waits in the drawer until its lines have passed
+export function drawTools(on){ $('#tools').innerHTML=OUT.map(t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.name}</span></button>`).join(''); }
 export function markTools(on){ for(const b of $('#tools').children){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
 export function drawShelf(){ const tabs=[...SHELVES]; if(mine.length||myst) tabs.unshift(['mine','Yours']); if(!tabs.some(t=>t[0]===shelf)) shelf='liquid';
   $('#tabs').innerHTML=tabs.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${id===shelf}">${n}${id==='mine'?' '+(mine.length+(myst?1:0)):''}</button>`).join('');
@@ -89,6 +91,8 @@ async function shareBook(){ const text=shareText(); try{ const f=await card(); i
 // ---------- the mystery bottle: one a day, the same for everybody
 export const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 export const pickFor=day=>{let h=2166136261;for(const c of 'dnm'+day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}h^=h>>>13;h=Math.imul(h,1540483477)>>>0;h^=h>>>15;return MYSTERY[(h>>>0)%MYSTERY.length];};
+// days in a row up to today (or yesterday, so that a run is not shown as lost before today is played)
+export function run(){ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`, d=new Date(); let n=0; if(!save.days[key(d)]) d.setDate(d.getDate()-1); while(save.days[key(d)]){n++;d.setDate(d.getDate()-1);} return n; }
 export const chem=id=>CHEMICALS.find(c=>c.id===id);
 export const total=BOOK_IDS.length;
 export {nameOf,$,esc};

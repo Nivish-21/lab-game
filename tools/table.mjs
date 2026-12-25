@@ -1,5 +1,5 @@
 // Writes every line of chemistry the game can say, for a chemist to read, with where each line stands. node tools/table.mjs [--json]
-import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {ROWS,SPECIES,FLAMES,REFUSE,FIRES,SLIPS,SAYS,CLUES,PAGE,CHEMICALS} from '../src/content.js'; import {trace,CHOICES,BIRD,RESCUE} from '../src/wire.js';
+import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {ROWS,SPECIES,FLAMES,REFUSE,FIRES,SLIPS,SAYS,CLUES,PAGE,CHEMICALS,AWARDS} from '../src/content.js'; import {trace,CHOICES,BIRD,RESCUE} from '../src/wire.js';
 const read=p=>{try{return JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));}catch{return {};}};
 export const REF=read('../data/refs.json');
 const nm=o=>[...new Set(Object.keys(o||{}).filter(s=>o[s]).map(s=>SPECIES[s]?.name||s))].join(' + ');
@@ -13,7 +13,8 @@ export const lines=()=>{ const L=[];
   for(const k in FIRES) for(const h of ['lid','sand','co2','water']) L.push({id:`fire-${k}-${h}`,from:'fire',text:`${FIRES[k].name}: ${h==='lid'&&FIRES[k].lidName||h} -> ${{1:'puts it out',0:'does not put it out','-1':'makes it worse','-2':'flares or bangs'}[FIRES[k][h][0]]}`,says:FIRES[k][h][1]});
   for(const k in FIRES) L.push({id:`fire-${k}-wait`,from:'fire',text:FIRES[k].name+': left alone',says:FIRES[k].wait});
   for(const k in SLIPS) if(SLIPS[k].why) L.push({id:'slip-'+k,from:'mishap',text:k,says:`${SLIPS[k].t}. ${SLIPS[k].why}`});
-  for(const k in SAYS) L.push({id:'say-'+k,from:'caption',text:k,says:`${SAYS[k].t}. ${SAYS[k].why}${SAYS[k].eq?' '+SAYS[k].eq:''}`});
+  for(const k in SAYS) L.push({id:'say-'+k,from:'caption',text:k,says:`${SAYS[k].t}. ${SAYS[k].why}${SAYS[k].eq?' '+SAYS[k].eq:''}${SAYS[k].danger?' WARNING: '+SAYS[k].danger:''}`});
+  for(const a of AWARDS) L.push({id:'award-'+a.id,from:'award',text:'notebook award',says:`${a.name}. ${a.line}`});
   const nam=id=>CHEMICALS.find(c=>c.id===id)?.name||'tool: '+id; for(const k in CLUES) L.push({id:'clue-'+k,from:'mystery clue',text:nam(k),says:CLUES[k]});
   for(const p of Object.values(PAGE)) L.push({id:'page-'+p.id,from:'notebook page',text:p.mix.map(nam).join(' + '),says:`${p.name}${p.name.endsWith('?')?'':'.'} Hint: ${p.hint}${p.warn?(/[.?!]$/.test(p.hint)?' ':'. ')+'WARNING: '+p.warn:''}`});
   for(const c of CHEMICALS) L.push({id:'shelf-'+c.id,from:'bottle label',text:c.of||c.f,says:c.name});

@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 514.
+Made by tools/table.mjs. frozen-ok: 514, waiting for a verdict: 32.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -333,10 +333,39 @@ Made by tools/table.mjs. frozen-ok: 514.
 | say-late | frozen-ok | caption | late | Past the end point. You went too far, so the reading is too high. Slow down as the pink first shows and fades when you swirl. |  |
 | say-distil | frozen-ok | caption | distil | Clean water comes over. Mostly water boils and comes over clean. What was dissolved stays behind. |  |
 | say-distilE | frozen-ok | caption | distilE | Ethanol comes over first. Ethanol boils at a lower temperature than water, so it leaves first. |  |
+| say-magnet | waiting for a verdict | caption | magnet | The iron jumps out. A magnet pulls iron and leaves sulphur behind. They were only mixed, so nothing new was made. |  |
+| say-magnetFe | waiting for a verdict | caption | magnetFe | The magnet takes the iron. Iron is one of the few metals that a magnet pulls. |  |
+| say-magnetFeS | waiting for a verdict | caption | magnetFeS | Nothing jumps. The iron is joined to the sulphur now. Iron sulphide is a new substance, and this magnet does not pull the iron back out. |  |
+| say-magnetNo | waiting for a verdict | caption | magnetNo | Nothing jumps. A magnet pulls iron. It does not pull copper, zinc, magnesium or most other metals. |  |
+| say-balloon | waiting for a verdict | caption | balloon | It blew up the balloon. The fizz is a gas, and a gas takes up room. The balloon is the only room left. |  |
+| say-balloonUp | waiting for a verdict | caption | balloonUp | Up it goes. Hydrogen is the lightest gas there is, so this balloon floats away. WARNING: Hydrogen burns. A teacher handles this balloon, far from any flame. |  |
+| say-balloonDown | waiting for a verdict | caption | balloonDown | Down it drops. Carbon dioxide is heavier than air, so this balloon sinks to the bench. |  |
+| say-balloonPop | waiting for a verdict | caption | balloonPop | The balloon burst. The glass made more gas than one balloon can hold. |  |
+| say-tube | waiting for a verdict | caption | tube | Gas tube on. Gas made in this glass now bubbles through the next one. |  |
+| say-still | waiting for a verdict | caption | still | Distilling. Steam leaves, the cold tube turns it back into liquid, and it drips into the next glass. |  |
+| say-noFilter | waiting for a verdict | caption | noFilter | Nothing to filter. Filter paper holds back a solid and lets the liquid through. This glass does not have both. |  |
 | say-filter | frozen-ok | caption | filter | The solid stays, the liquid runs through. Filter paper has holes that let water pass and hold back solid grains. |  |
 | say-noflame | frozen-ok | caption | noflame | No colour. Nothing in here colours a flame. |  |
 | say-noburn | frozen-ok | caption | noburn | It does not burn. The flame changes nothing here. |  |
 | say-alkali | frozen-ok | caption | alkali | Not on this bench. Heated in open air, this metal catches fire. |  |
+| award-first | waiting for a verdict | award | notebook award | Hello, chemistry. Your first clean result. |  |
+| award-bang | waiting for a verdict | award | notebook award | Eyebrows optional. Survived three bangs. |  |
+| award-streak | waiting for a verdict | award | notebook award | Quiet bench. Ten clean results in a row, not a drop spilled. |  |
+| award-fire | waiting for a verdict | award | notebook award | Fire marshal. Covered a spirit fire and never touched the water. |  |
+| award-flames | waiting for a verdict | award | notebook award | Flame detective. All six flame colours. |  |
+| award-salt | waiting for a verdict | award | notebook award | Salt of the earth. Metal and poison gas to salt, salt to baking soda, baking soda to soda ash. |  |
+| award-lime | waiting for a verdict | award | notebook award | Full circle. Limestone to quicklime to slaked lime and back to chalk. |  |
+| award-stink | waiting for a verdict | award | notebook award | Clear the room. Every bad smell on the shelf. |  |
+| award-crystal | waiting for a verdict | award | notebook award | Crystal keeper. Grew blue crystals and alum crystals, and left them alone. |  |
+| award-chain | waiting for a verdict | award | notebook award | Clean chain. Soda ash to chalk, chalk to gas, gas to milky limewater. |  |
+| award-drop | waiting for a verdict | award | notebook award | Steady hand. Stopped a titration on the very drop. |  |
+| award-grounded | waiting for a verdict | award | notebook award | Grounded. Every page of the wet floor. |  |
+| award-mystery | waiting for a verdict | award | notebook award | Label maker. Named three mystery bottles. |  |
+| award-week | waiting for a verdict | award | notebook award | Seven labels. Named the mystery bottle seven days in a row. |  |
+| award-one | waiting for a verdict | award | notebook award | One look. Named the mystery bottle of the day with a single test and no wrong guess. |  |
+| award-air | waiting for a verdict | award | notebook award | Party supplies. Filled a balloon that sinks and a balloon that floats. |  |
+| award-worm | waiting for a verdict | award | notebook award | Certified bookworm. A Bookworm result. Please drink some water. |  |
+| award-ency | waiting for a verdict | award | notebook award | From scratch. Made the ingredients, then made the thing. |  |
 | clue-water | frozen-ok | mystery clue | Water | Clear and colourless. Neutral: universal indicator stays green. |  |
 | clue-hcl | frozen-ok | mystery clue | Dilute hydrochloric acid | Universal indicator goes red, and marble fizzes hard. |  |
 | clue-naoh | frozen-ok | mystery clue | Sodium hydroxide solution | Pink with phenolphthalein, and a yellow-orange flame. |  |
@@ -393,6 +422,8 @@ Made by tools/table.mjs. frozen-ok: 514.
 | page-co2-out | frozen-ok | notebook page | Marble chips + Dilute hydrochloric acid + tool: splint | The flame goes out. Hint: A flame above fizzing marble |  |
 | page-relight | frozen-ok | notebook page | Hydrogen peroxide + Potassium iodide solution + tool: splint | The splint bursts to life. Hint: A glowing splint above fizzing peroxide. |  |
 | page-o2-made | frozen-ok | notebook page | Potassium permanganate + tool: burner | Crackling oxygen. Hint: Heat the purple powder dry. WARNING: Never heat permanganate with anything that burns. A teacher heats it behind a screen. |  |
+| page-balloon-co2 | waiting for a verdict | notebook page | Vinegar + Baking soda + tool: balloon | A balloon nobody blew. Hint: Catch the fizz of a kitchen volcano |  |
+| page-balloon-h2 | waiting for a verdict | notebook page | Zinc + Dilute hydrochloric acid + tool: balloon | The balloon that will not stay. Hint: Metal, acid and a balloon. WARNING: Hydrogen burns. A teacher handles this balloon, far from any flame. |  |
 | page-cu-jelly | frozen-ok | notebook page | Copper sulphate solution + Sodium hydroxide solution | Pale blue jelly. Hint: Blue copper and an alkali |  |
 | page-blue-black | frozen-ok | notebook page | Copper sulphate solution + Sodium hydroxide solution + tool: burner | Blue turns black. Hint: Heat the pale blue jelly |  |
 | page-rust | frozen-ok | notebook page | Iron(III) chloride solution + Sodium hydroxide solution | Rust in a second. Hint: Yellow iron and an alkali |  |
@@ -415,6 +446,7 @@ Made by tools/table.mjs. frozen-ok: 514.
 | page-salt-pan | frozen-ok | notebook page | Common salt + Water + tool: burner | The salt pan. Hint: Boil salt water dry |  |
 | page-violet | frozen-ok | notebook page | Potassium iodide solution + Hydrogen peroxide + Dilute hydrochloric acid + tool: burner | Violet vapour. Hint: Free the iodine, then warm it |  |
 | page-distil | frozen-ok | notebook page | Copper sulphate solution + tool: still | Clean water from ink. Hint: Boil it, and catch the steam |  |
+| page-magnet | waiting for a verdict | notebook page | Iron filings + Sulphur + tool: magnet | Unmix the mixture. Hint: Grey powder, yellow powder, one magnet |  |
 | page-fes | frozen-ok | notebook page | Iron filings + Sulphur + tool: burner | Iron takes sulphur. Hint: Heat a grey powder with a yellow one. WARNING: Sulphur burns to choking gas. Fume cupboard only. |  |
 | page-salt-made | frozen-ok | notebook page | Sodium + Jar of chlorine + tool: burner | Table salt, the hard way. Hint: A metal that burns bright, and a poison gas. WARNING: Chlorine is a poison gas. Fume cupboard only. |  |
 | page-electro | frozen-ok | notebook page | Common salt + Water + tool: battery | Salt water comes apart. Hint: Put a battery across it. WARNING: Chlorine forms at one rod and hydrogen at the other. Fume cupboard only. |  |

@@ -233,6 +233,14 @@ export function nameOf(v) {
   return solid?SPECIES[solid].name+' in '+liq:liq;
 }
 
+export function magnet(v) { // takes the iron and nothing else
+  const fe=amt(v,'FeM'); if (fe<=.02) return {fe:0,say:amt(v,'FeS')>.05?'magnetFeS':'magnetNo'};
+  const mixed=amt(v,'S')>.05; if (mixed) found(v,'magnet'); delete v.n.FeM; delete v.added.iron; return {fe,say:mixed?'magnet':'magnetFe'};
+}
+const GAS=['CO2','H2','O2','NH3g','H2S','SO2','HClg'];
+export const FULL=2.6; // more gas than this and the balloon bursts
+export function catchGas(v,b) { for (const g of GAS) if (v.flux[g]) b[g]=(b[g]||0)+v.flux[g]; const all=GAS.reduce((a,g)=>a+(b[g]||0),0), of=g=>(b[g]||0)/(all||1); return {all,up:of('H2')>.85,down:of('CO2')>.85}; }
+
 export function filter(v) { // the liquid runs through, the solid stays
   const out={}; for (const s in v.n) if ('la'.includes(SPECIES[s].p)) { out[s]=v.n[s]; delete v.n[s]; }
   for (const s in v.n) if (SPECIES[s].p==='c') v.cloudAge=99;
