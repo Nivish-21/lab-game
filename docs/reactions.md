@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 614.
+Made by tools/table.mjs. frozen-ok: 637.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -542,6 +542,29 @@ Made by tools/table.mjs. frozen-ok: 614.
 | act-cold | frozen-ok | what the assistant acts out | when a glass is put in ice, or a mixture that takes in heat | He hugs himself and shivers slowly, his face goes a little blue and his breath shows. |  |
 | act-hot | frozen-ok | what the assistant acts out | while the burner or the hot bath is on and the glass has reached 44 °C | He leans back, tugs at his collar and sweats. No fan. | https://www.hse.gov.uk/healthservices/scalding-burning.htm (over 44 °C hot water can scald; used here only as the line where a glass counts as hot) |
 | act-steam | frozen-ok | what the assistant acts out | when steam comes off a glass | He flinches back, his glasses fog up, and he wipes them. No smell face. |  |
+| act-spill | frozen-ok | what the assistant acts out | when something overflows, splashes, boils over, foams over, slops out or spits, or a balloon bursts | He winces, puts a hand over his eyes and peeks through his fingers. |  |
+| act-crack | frozen-ok | what the assistant acts out | when a glass cracks | He winces, hides behind his hand, peeks through his fingers, then puts a hand up for the teacher. |  |
+| act-oops | frozen-ok | what the assistant acts out | when crystals are shaken to bits, a dye is too strong or two dyes are mixed, or a reaction is spoiled | He pulls a face and shakes his head a little. |  |
+| act-marvel | frozen-ok | what the assistant acts out | when a deep colour or bright metal appears: golden rain, a silver tree, royal blue, blood red, blue-black, or a flame test | His eyes shine and he smiles with his hands together. He does not lean in, and his mouth stays shut. |  |
+| act-clap | frozen-ok | what the assistant acts out | when crystals grow | His eyes shine and he claps slowly, from where he stands. |  |
+| act-laugh | frozen-ok | what the assistant acts out | when a mixture foams or gushes and the only gas is carbon dioxide or oxygen, the volcano too | He jerks back, then laughs. |  |
+| act-recoil | frozen-ok | what the assistant acts out | when an alkali metal is dropped into water or ethanol, or a mixture swells up and gives off anything besides carbon dioxide or oxygen | He jerks back and stays wary. He does not laugh. |  |
+| act-shrug | frozen-ok | what the assistant acts out | when two things are mixed and nothing can be seen to happen | He looks at the glass, looks at the player and shrugs. |  |
+| act-stare | frozen-ok | what the assistant acts out | when that happens a third time in the same glass | He gives the player a flat stare. |  |
+| act-fold | frozen-ok | what the assistant acts out | when it happens again after that, or three refused mixes come in a row | He folds his arms and slowly shakes his head. |  |
+| act-thumb | frozen-ok | what the assistant acts out | when a page is made cleanly | A thumb up. |  |
+| act-hooray | frozen-ok | what the assistant acts out | when a clean page brings a higher rank | Both arms up. |  |
+| act-dance | frozen-ok | what the assistant acts out | when an award is won | A short dance. |  |
+| act-wary | frozen-ok | what the assistant acts out | when a bottle from the teacher's cupboard is picked up, once for each bottle | He gulps, pulls his goggles down and moves half a step back. |  |
+| act-scratch | frozen-ok | what the assistant acts out | when the mystery bottle is poured, or a guess at it is wrong | He scratches his head. |  |
+| act-fizz | frozen-ok | what the assistant acts out | when bubbles of a gas with no smell come off | His eyes follow the bubbles up, with a small smile. |  |
+| act-peer | frozen-ok | what the assistant acts out | when a solid or a cloud appears in the glass | He tilts his head and peers over his glasses. |  |
+| act-turn | frozen-ok | what the assistant acts out | when what is in the glass changes colour | His eyes widen and he points at the glass. |  |
+| act-know | frozen-ok | what the assistant acts out | when an indicator changes colour | He nods and puts one finger up. |  |
+| act-gone | frozen-ok | what the assistant acts out | when a solid dissolves, or a cloud clears | He watches it go and gives a short nod. |  |
+| act-coat | frozen-ok | what the assistant acts out | when a metal is eaten away or gets a coating | His head goes to one side, his eyebrows go up, and he looks at the player. |  |
+| act-look | frozen-ok | what the assistant acts out | when anything else is seen to change in a glass | He looks at the glass, raises his eyebrows and nods. |  |
+| act-yawn | frozen-ok | what the assistant acts out | when nobody touches anything for half a minute | He drums his fingers, then yawns, at most once a minute. |  |
 | look-Cl2 | frozen-ok | how a gas is drawn | chlorine | A pale yellow-green cloud. | https://www.cdc.gov/niosh/npg/npgd0115.html ("Greenish-yellow gas") |
 | look-I2g | frozen-ok | how a gas is drawn | iodine vapour | A purple cloud. | https://periodic-table.rsc.org/element/53/iodine ("When heated, iodine sublimes to form a purple vapour") |
 | look-H2S | frozen-ok | how a gas is drawn | hydrogen sulphide | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0337.html ("Colorless gas") |

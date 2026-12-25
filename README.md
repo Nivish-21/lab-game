@@ -13,7 +13,7 @@ It never gives amounts and it leaves steps out on purpose. Do not try any of it 
 - `src/content.js` is the only place with chemistry in it: species, reactions, mishaps, fires, captions. No reaction lives in code.
 - `src/chem.js` is a small engine with no graphics. A glass is a bag of ions and solids with a temperature. It is deterministic: the same steps always give the same result.
 - `npm test` performs every reaction from the reviewed list in the engine, tries every pair of bottles in both orders, and checks that nothing appears that was not poured or made. `TRIPLES=1 npm test` also tries every set of three (30,856 of them).
-- The table is frozen: version 19, checksum `26530d86f2d1`, 631 lines. The game shows the same version and checksum under "About this lab".
+- The table is frozen: version 20, checksum `565d5701f7da`, 637 lines. The game shows the same version and checksum under "About this lab".
 - `npm test` and `npm run freeze` fail if a frozen line changes without a new verdict file from the reviewers. A new line may be added, and the game stays silent on it until it passes.
 - `docs/reactions.md` lists every sentence of chemistry the game can say and whether reviewers have passed it. The reviewers were AI models working separately, not a human teacher.
 

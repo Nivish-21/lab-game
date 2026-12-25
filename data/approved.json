@@ -628,4 +628,10 @@
 "act-wary":"4b4de522e9",
 "act-scratch":"5b2970110f",
 "act-look":"7b68c3b631",
-"act-yawn":"87043740a2"}
+"act-yawn":"87043740a2",
+"act-fizz":"d50047c5d3",
+"act-peer":"3074759e2d",
+"act-turn":"2e4d2db11f",
+"act-know":"62f168dcb1",
+"act-gone":"1f93ee10a6",
+"act-coat":"48810bf15d"}
