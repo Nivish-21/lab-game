@@ -7,7 +7,7 @@ import {Vessel,formGeo,solidMat,glassMat} from './glass.js';
 import {SmellLines,Particles,Blobs,Marks,Shards,flame,LIT,TIME,PUFF,WHITE,SPARK,BUBBLE,TONGUE,DROP} from './fx.js';
 import {Helper} from './helper.js';
 import {WetFloor} from './wetfloor.js';
-import {ELECTRICITY,BLAST_FACE,MORE_ACTS} from './rooms.js';
+import {ELECTRICITY,BLAST_FACE,MORE_ACTS,WAITING} from './rooms.js';
 import {GASES,amountOf,ofGas,levelOf,ofSmell,ofBang,ofEvent,hotNow,heatedHot,steaming} from './feel.js';
 import {keep as keepPhoto,awardLine,PW,PH} from './share.js';
 import * as snd from './sound.js';
@@ -15,7 +15,7 @@ import * as ui from './ui.js';
 import {VERSION} from './version.js';
 import {HOLD} from './hold.js';
 const {S}=snd, {$}=ui, V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), R=Math.random, hexC=new T.Color(), DBG=new URLSearchParams(location.search).has('debug');
-const LOOKING=DBG&&new URLSearchParams(location.search).has('acts'), MORE=MORE_ACTS||LOOKING; // LOOKING: on this Mac, also the acts that wait for a reviewer
+const LOOKING=DBG&&new URLSearchParams(location.search).has('acts'), MORE=MORE_ACTS||LOOKING; const waits=k=>!LOOKING&&WAITING.has(k); // LOOKING: on this Mac, also the acts that wait for a reviewer
 const FACE=BLAST_FACE||DBG&&new URLSearchParams(location.search).has('blast');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -257,7 +257,7 @@ function gasFx(u,f,dt,piped){ const m=u.m,p=mouthOf(u),lk=u.lk,wet=lk.vol>.15; l
   if(wet&&lk.boil>.1) for(let i=0;i<(lk.boil>.9?(u.heatN===2?6:3):1);i++) if(R()<.75) bubble(u,.05+R()*.07*lk.boil);
   if(piped){ if(n>0){const b=tubeOn.b;for(let i=0;i<Math.min(3,n/dt*7);i++){const e=tubeMesh.userData.end;P.emit(BUBBLE,e.x+(R()-.5)*.06,e.y,e.z+(R()-.5)*.06,0,.8,0,2,.05+R()*.05,.02,1,1,1,.9,0,0,.3,b.base+b.lift+b.m.level-.01);}} return; }
   if(stillOn?.a!==u&&f.steam>0&&R()<Math.min(1,f.steam/dt*2.4+.15)) puff(p.x,p.y+.03,p.z,'#dfe6ea',.20,.32,.7,1.9);
-  for(const k in f){ const col=GAS_LOOK[k]?.col||(IN_AIR.includes(k)&&SPECIES[k].col); if(!col||k==='steam') continue; const q=f[k]/dt; const c=Math.min(3,q*(k==='white'||k==='smoke'||k==='rust'?6:5)); for(let i=0;i<c;i++) if(R()<c-i) puff(p.x,p.y,p.z,col,k==='white'?.5:.42,.42,.55,3.2,k==='white'?WHITE:PUFF); }
+  for(const k in f){ const col=GAS_LOOK[k]?.col||(IN_AIR.includes(k)&&SPECIES[k].col); if(!col||k==='steam') continue; const q=f[k]/dt; const c=Math.min(3,q*(k==='white'||k==='smoke'||k==='rust'?6:5)); for(let i=0;i<c;i++) if(R()<c-i) puff(p.x,p.y,p.z,col,k==='white'?.5:.42,.42,.55,3.2,k==='white'&&!waits('smoke')?WHITE:PUFF); }
   const cl=u.s.n.Cl2; if(cl>.03){const y=u.base+u.lift+m.level+R()*.55*Math.min(1,cl+.4);hexC.set(GAS_LOOK.Cl2.col);P.emit(PUFF,p.x+(R()-.5)*m.shape.r(.4),y+.1,p.z+(R()-.5)*.4,0,.02,0,1.6,.46,.1,hexC.r,hexC.g,hexC.b,.34*Math.min(1,cl+.4),0,0,1);}
   const b=u.s.busy; if(b?.move==='foam'||b?.move==='gush'||b?.move==='froth'||(u.s.n.soap>.2&&n/dt>.12)){ const c=b?.move==='foam'?7:2; for(let i=0;i<c;i++){const a=R()*6.28,rr=m.shape.mouth*.6*R();blobs.spawn(p.x+Math.cos(a)*rr,p.y-(b?.move==='foam'?.25:.05),p.z+Math.sin(a)*rr,Math.cos(a)*(.3+R()*.7),(b?.move==='froth'?.6:3.1)+R()*2.2,Math.sin(a)*(.3+R()*.7),(b?.move==='foam'?.13:.08)+R()*.13,b?.move==='gush'?'#f6d889':u.s.n.I2>.004||b?.id==='paste'?'#fff1d0':'#ffffff');} if(b?.move==='foam'&&R()<.3)puff(p.x,p.y+.5,p.z,'#e8eef0',.25,.5,.8); }
   if(b?.move==='snake') snake(u,dt); }
@@ -282,8 +282,8 @@ let binAsk=false; function binStep(dt){ const ask=ready&&spent(act)&&!jobs.lengt
 
 // ---------- what the assistant senses: the gases really in the air, four times a second
 const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='breath'){for(let i=0;i<5;i++)puff(p.x,p.y,p.z,'#f3f8fb',.34,.18,.18,1.1);} else if(k==='spots'){for(let i=0;i<5;i++){hexC.set('#fff6c9');P.emit(SPARK,p.x+(i%2?1:-1)*(.46+R()*.30),p.y-.15+R()*.55,p.z,0,.02,0,1.3,.20+R()*.10,0,hexC.r,hexC.g,hexC.b,.9,1,0,.2);}} else if(k==='smoke') fume.show('#efece8',2.4); else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='sparkle'&&R()<.16){ const an=R()*6.28; hexC.set(R()<.5?'#ffd98a':'#ffc2d4'); P.emit(SPARK,p.x+Math.cos(an)*(.5+R()*.22),p.y+.12+Math.sin(an)*.42,p.z+.25,0,.16,0,.7+R()*.5,.15+R()*.10,-.1,hexC.r,hexC.g,hexC.b,1,1,0,.4); } };
-function sees(e,u){ if(!MORE) return; for(const a of ofEvent(e,LOOKING)){ const on=e.still||(a.name==='flare'&&u?()=>!u.gone&&(u.s.fire==='Mg'||!!u.s.busy?.glow):e.t==='ignite'||e.t==='pool'?()=>pools.length>0||U.some(o=>o.s.fire&&!o.s.lid):undefined); helper.feel(a.name,a.strength,on); } } // called before the older poses, which stand aside while an act plays
-function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const now=()=>U.filter(u=>!u.gone).map(u=>u.s), G=now(); if(MORE) for(const u of U){ if(u.gone) continue; const h=hotNow(u.s,u.wasHot), st=steaming(u.s); if(h&&!u.wasHot) sees({t:'hot',still:()=>!u.gone&&heatedHot(u.s)}); if(st&&!(u.steamT>TIME.value)) sees({t:'steam'}); u.wasHot=h; if(st) u.steamT=TIME.value+4; } /* steam that comes and goes is one spell of steam */ for(const a of LOOKING?AIR:GASES){ if(!MORE&&['tears','dust'].includes(a.kind)) continue; const n=amountOf(G,a.id), lv=levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6) felt[a.id]=0; if(lv<=was) continue; felt[a.id]=lv; const need=a.green||a.from, still=()=>amountOf(now(),a.id)>=need; for(const x of ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) helper.feel(x.name,x.strength,still,x.tears); } }
+function sees(e,u){ if(!MORE) return; for(const a of ofEvent(e,LOOKING)){ if(waits(a.name)) continue; const on=e.still||(a.name==='flare'&&u?()=>!u.gone&&(u.s.fire==='Mg'||!!u.s.busy?.glow):e.t==='ignite'||e.t==='pool'?()=>pools.length>0||U.some(o=>o.s.fire&&!o.s.lid):undefined); helper.feel(a.name,a.strength,on); } } // called before the older poses, which stand aside while an act plays
+function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const now=()=>U.filter(u=>!u.gone).map(u=>u.s), G=now(); if(MORE) for(const u of U){ if(u.gone) continue; const h=hotNow(u.s,u.wasHot), st=steaming(u.s); if(h&&!u.wasHot) sees({t:'hot',still:()=>!u.gone&&heatedHot(u.s)}); if(st&&!(u.steamT>TIME.value)) sees({t:'steam'}); u.wasHot=h; if(st) u.steamT=TIME.value+4; } /* steam that comes and goes is one spell of steam */ for(const a of LOOKING?AIR:GASES){ if(!MORE&&['tears','dust'].includes(a.kind)||waits(a.kind)) continue; const n=amountOf(G,a.id), lv=levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6) felt[a.id]=0; if(lv<=was) continue; felt[a.id]=lv; const need=a.green||a.from, still=()=>amountOf(now(),a.id)>=need; for(const x of ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) helper.feel(x.name,x.strength,still,x.tears); } }
 
 // five seconds to change your mind: the glass comes back exactly as it was
 let kept=null, keptT=0; const copy=u=>{const {ev,...s}=u.s;return {s:{...structuredClone(s),burner:0,ice:false,bath:false,power:false,ev:[]},hasMyst:u.hasMyst,ruined:u.ruined,lastName:u.lastName,mystSpent};};
