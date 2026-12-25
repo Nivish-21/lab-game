@@ -37,7 +37,7 @@ export function pH(v) {
   if (c('Cr2O7')>.02||c('Fe2')>.02) return 4.2;
   if (c('CO2aq')>.02) return 4.4;
   if (c('Zn')>.02) return 5.6;
-  if (c('NH4')>.02) return 5.6;
+  if (c('NH4')>.02) return c('Ac')>=c('NH4')*.5?7:5.6;
   if (c('Ac')>.05||c('protein')>.05) return 8.4;
   return 7;
 }
@@ -60,7 +60,7 @@ export function look(v) {
     if (S.abs) { const y=x*(S.p==='l'?1:k); for(let i=0;i<3;i++) abs[i]+=S.abs[i]*y; }
     if (S.ind) { const c=indicator(s,p), g=Math.min(1.5,x*4*k); for(let i=0;i<3;i++) abs[i]+=-Math.log(Math.max(.02,c[i]))*1.5*g; }
     if (S.p==='c') { const w=x*(S.k||1), c=hex(S.col); cw+=w; for(let i=0;i<3;i++) cloud[i]+=c[i]*w; }
-    if (S.p==='s' && x>.008) solids.push([s,x]);
+    if (S.p==='s' && x>.008) { const k=s==='PotatoX'?'Potato':s, had=solids.find(q=>q[0]===k); if (had) had[1]+=x; else solids.push([k,x]); } // the same pieces, before and after the heat
   }
   return {vol:V, level:V/v.cap, abs, cloud:cw?cloud.map(c=>c/cw):cloud, cloudy:V>.05?1-Math.exp(-cw*k*7):0, crust:V<=.05?cw:0, solids, T:v.T, pH:p, fizz:0, boil:0, glow:0, fast:0};
 }
@@ -251,14 +251,18 @@ export function clear(v) { v.n={}; v.spent=0; v.co2=0; v.lime=0; v.ash=0; v.chai
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }
 const SALTS=[['Na','Cl','salt water'],['Cu','SO4','copper sulphate solution'],['Cu','Cl','copper chloride solution'],['Fe2','Cl','iron(II) chloride solution'],['Fe2','SO4','iron(II) sulphate solution'],['Zn','Cl','zinc chloride solution'],['Zn','SO4','zinc sulphate solution'],['Mg','Cl','magnesium chloride solution'],['Mg','SO4','magnesium sulphate solution'],['Ca','Cl','calcium chloride solution'],['Ca','OH','limewater'],['Na','OH','sodium hydroxide solution'],['K','OH','potassium hydroxide solution'],['Li','OH','lithium hydroxide solution'],['Na','Ac','sodium acetate solution'],['Na','CO3','washing soda solution'],['Na','HCO3','baking soda solution'],['NH4','Cl','ammonium chloride solution'],['Fe3','Cl','iron(III) chloride solution'],['K','I','potassium iodide solution'],['Ag','NO3','silver nitrate solution'],['Pb','NO3','lead nitrate solution'],['Cu','NO3','copper nitrate solution'],['K','Al','alum solution'],['H','Cl','hydrochloric acid'],['H','SO4','sulphuric acid'],['Na','OCl','bleach']];
+// Water is called water only when nothing else is in it. What has no name of its own is called by the most of what is dissolved.
+function dissolved(v) { const l=byAmount(v,'la').filter(s=>s!=='H2O'&&v.n[s]>.02), ion=s=>/ ions$/.test(SPECIES[s].name), cat=l.find(s=>ion(s)&&!['OH','H'].includes(s)), an=l.find(s=>['Cl','SO4','NO3','CO3','HCO3','Ac','I','SCN','OH'].includes(s)), whole=l.filter(s=>!ION.has(s)&&!['Cl','SO4','NO3','I','SCN'].includes(s))[0];
+  if (whole&&!(cat&&an&&v.n[an]>v.n[whole])) return SPECIES[whole].name; if (cat&&an) return SPECIES[cat].name.replace(/ ions$/,'')+' '+SPECIES[an].name.replace(/ ions$/,'')+' solution'; return l.length?SPECIES[l[0]].name+' in water':'water'; }
 export function nameOf(v) {
   const solid=byAmount(v,'sc').filter(s=>v.n[s]>.03)[0], V=vol(v);
   if (V<.1 && !solid && amt(v,'Cl2')>.1) return 'chlorine';
   if (V<.1) return solid?SPECIES[solid].name:'a dry crust';
   const strong=['FeSCN','CuNH3','Cr2O7','CrO4','Cr3','I2st','I2','MnO4','OCl'].find(s=>amt(v,s)>.03);
-  let liq=strong?SPECIES[strong].name+' solution':null;
+  const test=['Bened','Biuret','BiuP'].find(s=>amt(v,s)>.03);
+  let liq=strong?SPECIES[strong].name+' solution':test?SPECIES[test].name:null;
   if (!liq) { let best=.03; for (const [a,b,n] of SALTS) { const x=Math.min(amt(v,a),amt(v,b)); if (x>best) { best=x; liq=n; } } }
-  if (!liq) liq=share(v,'EtOH')>.5?'ethanol':amt(v,'H2SO4c')>.2?'strong acid':amt(v,'HAc')>.1?'vinegar':amt(v,'NH3')>.1?'ammonia solution':'water';
+  if (!liq) liq=share(v,'EtOH')>.5?'ethanol':amt(v,'H2SO4c')>.2?'strong acid':amt(v,'HAc')>.1?'vinegar':amt(v,'NH3')>.1?'ammonia solution':dissolved(v);
   return solid?SPECIES[solid].name+' in '+liq:liq;
 }
 

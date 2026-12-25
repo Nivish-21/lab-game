@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {watch, faults, ids, chem} from '../tools/sweep.mjs';
 import * as C from '../src/chem.js';
-import {ROWS, SAYS} from '../src/content.js';
+import {ROWS, SAYS, SPECIES} from '../src/content.js';
 import {speaks, lineOf} from '../src/share.js';
 
 test('no sentence and no equation speaks of what is not in the glass: every bottle and pair, poured and with the battery on', () => {
@@ -146,13 +146,39 @@ test('the still calls water clean only when all the rest stays behind', () => {
   assert.ok(v('water', 'salt') && v('water', 'sugar') && v('water'));
   for (const id of ['ammonia', 'chlorine', 'vinegar', 'hcl', 'fizzy', 'ethanoic', 'nh4cl', 'co2gas']) assert.ok(!v('water', id), id);
   const m = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-  assert.match(m, /if\(!C\.staysBehind\(s\)\) stillOn\.mixed=1; stillOn\.got\+=/, 'asked at every drop, not only at the end');
+  assert.match(m, /if\(!C\.staysBehind\(s\)\) stillOn\.mixed=1; .* const d=C\.distil\(s\)/, 'asked at every moment, not only when a drop comes over');
+  for (const l of [['water', 'ammonia'], ['water', 'water', 'ammonia'], ['nh4cl', 'water', 'naoh'], ['water', 'chlorine'], ['water', 'vinegar']]) { // heated from cold, thinned or not
+    const g = C.newVessel('beaker'); let mixed = false; for (const id of l) C.add(g, chem[id].give, 1, {id}); g.burner = 1;
+    for (let i = 0; i < 600; i++) { C.tick(g, .05); g.ev.length = 0; if (!C.staysBehind(g)) mixed = true; if (C.distil(g)) break; }
+    assert.ok(mixed, l.join('+'));
+  }
 });
 test('no name stands twice in a table, and a titration of vinegar or sulphuric acid is a clean one', async () => {
   const {PAGE} = await import('../src/content.js'), src = fs.readFileSync(new URL('../src/content.js', import.meta.url), 'utf8');
   const alt = src.match(/const ALT=\{(.*?)\};/s)[1], names = [...alt.matchAll(/(?:^|,)\s*'?([\w-]+)'?:\[/g)].map(x => x[1]);
   assert.equal(new Set(names).size, names.length, names.join());
   assert.ok(PAGE.endpoint.allow.has('vinegar') && PAGE.endpoint.allow.has('h2so4d') && PAGE.endpoint.allow.has('hcl'));
+});
+test('a bottle you fill is called water only when nothing else is in it: every bottle and pair', () => {
+  const bad = [];
+  for (const a of ids) for (const b of [null, ...ids]) {
+    const v = C.newVessel('beaker');
+    for (const id of b ? [a, b] : [a]) { if (C.refuse(v, id)) break; C.add(v, chem[id].give, 1, {id}); for (let i = 0; i < 40; i++) { C.tick(v, .05); v.ev.length = 0; } }
+    if (!/(^| in )water$/.test(C.nameOf(v))) continue;
+    const other = Object.keys(v.n).filter(s => s !== 'H2O' && 'la'.includes(SPECIES[s].p) && v.n[s] > .05);
+    if (other.length && !new RegExp('^(' + other.map(s => SPECIES[s].name).join('|') + ')').test(C.nameOf(v))) bad.push(a + '+' + b + ' is called ' + C.nameOf(v) + ' and holds ' + other);
+  }
+  assert.deepEqual(bad, []);
+  const name = (...l) => { const v = C.newVessel('beaker'); for (const id of l) { C.add(v, chem[id].give, 1, {id}); for (let i = 0; i < 60; i++) C.tick(v, .05); } return C.nameOf(v); };
+  assert.deepEqual([name('water', 'chlorine'), name('peroxide'), name('ethanoic'), name('water'), name('water', 'salt')], ['chlorine water', 'hydrogen peroxide', 'ethanoic acid', 'water', 'salt water']);
+  assert.match(fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'), /warn:!\['sink','bin','any'\]\.includes\(judgePlace\(s,'sink'\)\.to\)/, 'and carries the hazard mark');
+});
+test('potato keeps its pieces when heat spoils it, neutral ammonium acetate reads neutral, and alkali does not free chlorine', () => {
+  const v = C.newVessel('beaker'); for (const id of ['water', 'potato']) C.add(v, chem[id].give, 1, {id});
+  const before = JSON.stringify(C.look(v).solids); v.T = 61; C.tick(v, .001); assert.equal(JSON.stringify(C.look(v).solids), before);
+  const n = C.newVessel('beaker'); n.n = {H2O: 2, NH4: 1, Ac: 1}; assert.equal(C.pH(n), 7);
+  assert.ok(!watch(['hcl', 'chlorine', 'naoh']).said.some(s => s.id === 'ocl-h'));
+  assert.ok(watch(['chlorine', 'naoh', 'hcl']).said.some(s => s.id === 'ocl-h'));
 });
 test('with the battery off, no tool, page, tile, award or shared page speaks of it', async () => {
   const {BATTERY, inPlay} = await import('../src/rooms.js'), {BOOK_IDS, AWARDS, PAGE, ROWS: R} = await import('../src/content.js'), {shared} = await import('../tools/pages.mjs');

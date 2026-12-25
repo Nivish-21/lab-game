@@ -131,6 +131,7 @@ export const ROWS = [
   {id:'fe-cl2',needs:{FeM:2,Cl2:3},dry:1,minT:200,makes:{Fe3:2,Cl:6,rust:.8},rate:.08,glow:1,t:'Iron glows in chlorine',eq:'2Fe + 3Cl₂ → 2FeCl₃',why:'Hot iron burns in chlorine to brown iron(III) chloride.',danger:'Chlorine is a poison gas. Fume cupboard only.'},
   {id:'mg-cl2',needs:{MgM:1,Cl2:1},dry:1,minT:300,makes:{Mg:1,Cl:2,white:.6},rate:.12,glow:1,t:'Magnesium burns in chlorine',why:'Hot magnesium gives its electrons to chlorine and leaves white magnesium chloride.',danger:'Chlorine is a poison gas. Fume cupboard only.',eq:'Mg + Cl₂ → MgCl₂'},
   {id:'cl2-lime',needs:{CaOH2:1,Cl2:1},max:{H2O:.6},makes:{Bleach:1},rate:.2,t:'Bleaching powder',eq:'2Cl₂ + 2Ca(OH)₂ → CaCl₂ + Ca(OCl)₂ + 2H₂O',why:'Slaked lime soaks up chlorine. The powder it makes whitens cloth and cleans drinking water.',danger:'Chlorine is a poison gas. Fume cupboard only.',book:'bleaching'},
+  {id:'n1',needs:{H:1,OH:1},makes:{},heat:5,t:'Acid meets alkali',eq:'H⁺ + OH⁻ → H₂O',why:'They cancel out and leave a salt and water, a little warmer than before.'},
   {id:'cl2-in',nopower:1,needs:{Cl2:1},w:{H2O:.2},makes:{Cl2aq:1},rate:.25,t:'Chlorine water',eq:'Cl₂ + H₂O ⇌ HCl + HOCl',why:'Some chlorine dissolves and makes an acid and a bleach. Try a dye in it.',danger:'Chlorine is a poison gas. Fume cupboard only.',stink:'swimming pool: chlorine'},
   {id:'cl2-dye',needs:{},w:{Cl2aq:.05},anyw:['litmus','univ','cabbage'],makes:{},delay:.9,strip:1,t:'The colour is wiped out',why:'Chlorine water is an acid first and a bleach second: litmus goes red, then white.',danger:'Chlorine is a poison gas. Fume cupboard only.',book:'bleached'},
   {id:'cl2-i',needs:{Cl2aq:1,I:2},makes:{I2:1,Cl:2},rate:2,t:'Iodine is pushed out',eq:'Cl₂ + 2I⁻ → I₂ + 2Cl⁻',why:'Chlorine is more reactive than iodine and takes its electrons.',danger:'Chlorine is a poison gas. Fume cupboard only.'},
@@ -155,7 +156,6 @@ export const ROWS = [
   {id:'blue-over',needs:{CuSO4A:1},dry:1,minT:660,makes:{CuOs:1,SO3:.5},rate:.1,t:'Overheated',why:'The white powder has broken down into black copper oxide.',ruin:1,eq:'CuSO₄ → CuO + SO₃',danger:'The fumes choke. Fume cupboard only.'},
 
   // --- neutralising (quiet)
-  {id:'n1',needs:{H:1,OH:1},makes:{},heat:5,t:'Acid meets alkali',eq:'H⁺ + OH⁻ → H₂O',why:'They cancel out and leave a salt and water, a little warmer than before.'},
   {id:'n2',needs:{HAc:1,OH:1},makes:{Ac:1},heat:4,t:'Vinegar meets alkali',why:'They cancel out and leave a salt called an acetate, and water.'},
   {id:'n3',needs:{H:1,NH3:1},makes:{NH4:1},heat:4,t:'Acid meets ammonia',why:'They cancel out and leave an ammonium salt. The smell goes too.'},
   {id:'n4',needs:{HAc:1,NH3:1},makes:{NH4:1,Ac:1},heat:3,t:'Vinegar meets ammonia',why:'They cancel out and leave an ammonium salt. Both smells go.'},
