@@ -608,7 +608,7 @@ export const MISHAPS = [['spill','over','splash','boil','foam','shake'],['spit',
 // An award says only what the pupil really did. pages: earned by clean pages; n: the number its line may name (tests hold both to the table).
 const byPages=(...pages)=>({pages,test:s=>pages.every(p=>s.pages[p]?.clean)});
 export const AWARDS = [
-  {id:'first',name:'Hello, chemistry',line:'Your first clean result.',test:s=>s.clean>=1},
+  {id:'first',name:'Hello, chemistry',line:'Your first clean result.',test:s=>Object.keys(s.pages).some(id=>s.pages[id].clean&&id!=='spit')},
   {id:'bang',name:'Eyebrows optional',line:'Survived three bangs.',n:3,test:(s,a)=>s.n.bang>=a.n},
   {id:'streak',name:'Quiet bench',line:'Ten clean pages in a row. Any mishap in between starts the count again.',n:10,when:'ten clean pages in a row; a mishap is any '+MISHAPS.map(m=>m[0]).join(', ').replace(/, (?=a fire)/,', or ')+', and each one starts the count again',test:(s,a)=>s.streak>=a.n},
   {id:'fire',name:'Fire marshal',line:'Covered a spirit fire and never touched the water.',test:s=>s.n.covered>=1},
