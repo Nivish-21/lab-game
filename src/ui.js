@@ -87,7 +87,7 @@ $('#note').addEventListener('click',e=>{ if(e.target.closest('[data-share-one]')
 // one tap: a picture of that moment and a caption made only of lines the reviewers passed
 const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const shareBtn=key=>SHARING&&['share','shareFound','shareIn','sharePlay'].every(k=>word(k))?`<button class="shr" data-share-one="${esc(key)}">${SHARE}<span>${word('share')}</span></button>`:'';
-const mine_=id=>lineOf(id,save.pages[id]?.row); // told as the player made it
+const mine_=id=>lineOf(id,save.pages[id]?.row,save.pages[id]?.bare); // told as the player made it
 const ofKey=k=>k.startsWith('award-')?awardLine(k.slice(6)):mine_(k);
 let bench=null; export const setBench=f=>bench=f;
 export const openShare=shareCard({word,caption,post:POST,draw:s=>picture(s,bench),click:()=>snd.S.click(),failed:()=>cap('noCopy',{p:3})});

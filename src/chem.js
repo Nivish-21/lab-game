@@ -11,6 +11,7 @@ export const amt = (v,s) => v.n[s]||0;
 export const vol = v => LIQ.reduce((a,s)=>a+amt(v,s),0);
 export const isEmpty = v => Object.values(v.n).every(x=>x<EPS);
 const put = (v,s,x) => {
+  if (x>0 && (s==='CO2aq'||s==='CO2v')) v.co2=1; // carbon dioxide has gone in: chalk that forms now came from it
   if (x>0 && v.born) v.born[s]=1; // what is being made in this very step, a gas that lies in the glass (chlorine) included
   if (SPECIES[s]?.p==='g') { v.flux[s]=(v.flux[s]||0)+x; v.head[s]=Math.min(4,(v.head[s]||0)+x); return; }
   const y=(v.n[s]||0)+x; if (y<1e-9) delete v.n[s]; else v.n[s]=y; // a slow row makes very little each step: never round it away
@@ -24,16 +25,19 @@ export function pH(v) {
   const h=c('H')+c('SO2aq')*.3, oh=c('OH')+c('EtO');
   if (h>EPS*2) return Math.min(6.5,Math.max(0,1-Math.log10(h)));
   if (oh>EPS*2) return Math.max(7.5,Math.min(14,13+Math.log10(oh)));
-  if (c('HAc')>.01) return Math.min(6.4,c('Ac')>.01 ? 4.76+Math.log10(c('Ac')/c('HAc')) : 2.9);
+  if (c('HAc')>.01||c('HAcL')>.01) return Math.min(6.4,c('Ac')>.01 ? 4.76+Math.log10(c('Ac')/c('HAc')) : 2.9);
   if (c('CO3')>.01) return c('HCO3')>.01 ? 10.2+Math.log10(c('CO3')/c('HCO3')) : 11.4;
   if (c('NH3')>.01) return c('NH4')>.01 ? Math.min(11.2,9.25+Math.log10(c('NH3')/c('NH4'))) : 11.2;
   if (c('HCO3')>.01) return 8.2;
   if (c('Fe3')+c('FeSCN')>.02) return 2.2;
-  if (c('Al')>.02) return 3.4;
+  if (c('Al')>.02||c('Cr3')>.02) return 3.4;
+  if (c('OCl')>.02) return 10.8;
   if (c('Cu')>.02||c('Pb')>.02) return 4.3;
+  if (c('Cr2O7')>.02||c('Fe2')>.02) return 4.2;
   if (c('CO2aq')>.02) return 4.4;
+  if (c('Zn')>.02) return 5.6;
   if (c('NH4')>.02) return 5.6;
-  if (c('Ac')>.05) return 8.4;
+  if (c('Ac')>.05||c('protein')>.05) return 8.4;
   return 7;
 }
 
@@ -70,6 +74,7 @@ function ready(v,r,act) {
   if (r.fire && v.fire!==r.fire) return false;
   if (r.burner && !v.burner || r.hard && v.burner<2) return false;
   if (r.power && !v.power || r.nopower && v.power) return false;
+  if (r.gassed!==undefined && !!v.co2!==!!r.gassed) return false;
   if ((r.ions||r.noions) && !!r.ions!==ions(v)) return false;
   if (r.minT!==undefined && v.T<r.minT) return false;
   if (r.maxT!==undefined && v.T>r.maxT) return false;
@@ -118,10 +123,15 @@ function crack(v,kind) { v.ev.push({t:'crack',kind,lost:{...v.n},fire:v.fire,bur
 const swap=(o,m)=>Object.fromEntries(Object.entries(o||{}).filter(([s])=>m[s]!==0).map(([s,n])=>[m[s]||s,n]));
 export const RUN=ROWS.flatMap(r=>[r,r.also&&{...r,needs:swap(r.needs,r.also),w:swap(r.w,r.also),key:r.id+'+also',row:r},r.lit&&{...r,w:r.lit,minT:undefined,act:'lit',key:r.id+'+lit',row:r},r.flame&&{...r,act:undefined,minT:560,hard:1,key:r.id+'+flame',row:r}].filter(Boolean));
 const KEY=RUN.map(r=>r.act?null:Object.keys(r.needs)[0]||Object.keys(r.w||{})[0]||null); // a row cannot run without this one, so most rows are skipped at once
+// An equation is shown only over a glass that holds what it names: acid on marble is not always hydrochloric acid
+const NAMES=[[/Cl(?![a-z])/,/Cl/],[/SO₄/,/SO4|alum/i],[/Na/,/Na/],[/NO₃/,/NO3/],[/NH₃/,/NH3/],[/K(?![a-z])/,/^K|alum/],[/Ca(?!₃?O₃.*Mg)/,/^Ca|^Bleach|^Plaster|^Gypsum/]];
+export function eqFits(eq,v) { const left=eq.split(/[→⇌]/)[0], held=Object.keys(v.n).filter(s=>v.n[s]>1e-4).concat(Object.keys(v.head).filter(s=>v.head[s]>1e-4));
+  if (/(^|[\s\d])CO₂/.test(left) && !v.co2) return false;
+  return NAMES.every(([said,has])=>!said.test(left)||held.some(s=>has.test(s))); }
 function tell(v,r0) { const r=r0.row||r0;
   if (r.q && !v.told[r.id]) { v.told[r.id]=1; v.ev.push({t:'quiet',row:r}); } // no words, but the assistant saw it
   if (r.q || v.told[r.id] || r.sayT && v.T<r.sayT) return;
-  v.told[r.id]=1; v.ev.push({t:'row',row:r});
+  v.told[r.id]=1; v.ev.push(r.eq&&!eqFits(r.eq,v)?{t:'row',row:r,bare:1}:{t:'row',row:r}); // bare: it ran, but not with what its equation names
   if (r.book) found(v,r.book);
 }
 // More metal, more hydrogen, a bigger bang. One lump is 1, two are half as big again, and four are as many as the bench can take. Counts what has already reacted, so a late lump adds to the first.
@@ -162,7 +172,7 @@ export function add(v,give,scale=1,o={}) {
   // cold liquid cools a hot vessel; a red-hot dry one makes it hiss
   if (wet>0 || give.EtOH) { const w=wet+(give.EtOH||0)*scale, V=vol(v); if (v.T>110) { v.ev.push({t:'hiss'}); put(v,'steam',.4); } v.T+=(AMBIENT-v.T)*Math.min(1,w/V*(v.T>110?1:.95)); }
   for (const s in give) if (SPECIES[s].p==='s'||SPECIES[s].p==='c') v.cloudAge=0;
-  if (v.fire && any>0) fight(v,'water',o.fast);
+  if (v.fire && any>0) { if (wet>=any/2) fight(v,'water',o.fast); else if (give.EtOH||give.HAcL) slip(v,'fuel',.1); }
   const over=vol(v)-v.cap; if (over>0) { const f=v.cap/(v.cap+over); for (const s in v.n) if (!'sc'.includes(SPECIES[s].p)) v.n[s]*=f; if (!(v.overT>(v.life||0)-1.5)) { v.overT=v.life||0; slip(v,'over'); } }
   else if (o.fast && any>0 && vol(v)/v.cap>.42 && !(v.splashed>v.life-1.5)) { v.splashed=v.life; slip(v,'splash',.12); }
   v.age=0;
@@ -228,7 +238,7 @@ export function flameTest(v) {
 export function gasOf(v) { // the gas a tube would carry off, and what it becomes in water
   const m={CO2:'CO2aq',NH3g:'NH3',H2S:'H2Saq',SO2:'SO2aq',HClg:'HClaq'}; const out={}; for (const g in v.flux) if (m[g]) out[m[g]]=(out[m[g]]||0)+v.flux[g]; return out;
 }
-export function clear(v) { v.n={}; v.spent=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
+export function clear(v) { v.n={}; v.spent=0; v.co2=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
 
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }

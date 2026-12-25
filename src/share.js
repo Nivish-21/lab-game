@@ -7,7 +7,7 @@ const TOLD={pink:SAYS.pink,endpoint:SAYS.end,'balloon-co2':SAYS.balloonDown,'bal
 // row: the reaction that really made it, where the notebook knows; else the one the page's own recipe makes
 const OWN={ammonia:'nh3-warm','orange-green':'cr-etoh','purple-gone':'mn-fe2',plating:'fe-cu',volcano:'c2'};
 const tells=(id,row)=>ROWS.find(r=>r.id===row&&r.book===id&&r.t&&r.why&&!r.q&&!HOLD.has(r.id));
-export function lineOf(id,row){ const P=PAGE[id], r=tells(id,row)||tells(id,OWN[id])||ROWS.find(r=>r.book===id&&r.t&&r.why&&!r.q&&!HOLD.has(r.id))||FLAMES.find(f=>f.book===id)||TOLD[id]||{}; return {key:id,t:P.name,why:r.why||'',danger:care(r.danger,P.warn),eq:r.eq||''}; }
+export function lineOf(id,row,bare){ const P=PAGE[id], r=tells(id,row)||tells(id,OWN[id])||ROWS.find(r=>r.book===id&&r.t&&r.why&&!r.q&&!HOLD.has(r.id))||FLAMES.find(f=>f.book===id)||TOLD[id]||{}; return {key:id,t:P.name,why:r.why||'',danger:care(r.danger,P.warn),eq:bare?'':r.eq||''}; } // bare: made with something its equation does not name
 // a reaction's own warning and its page's: every sentence of both, each once
 export const care=(a,b)=>{ const cut=t=>(t||'').match(/[^.!?]+[.!?]+/g)?.map(x=>x.trim())||[t].filter(Boolean); return [...new Set([...cut(a),...cut(b)])].join(' '); };
 export const awardLine=id=>{const a=AWARDS.find(a=>a.id===id);return {key:'award-'+id,t:a.name,why:a.line,danger:'',won:1};};
@@ -39,3 +39,6 @@ export async function picture(s,bench){ const now=bench(s.key,true), b=now?null:
   if(D.length){ y+=20; g.save();g.translate(X+pad+15,y+16);g.rotate(Math.PI/4);g.lineWidth=4;g.strokeStyle='#d62b1a';g.fillStyle='#fff';g.fillRect(-11,-11,22,22);g.strokeRect(-11,-11,22,22);g.restore();g.fillStyle='#15201d';g.font='800 22px Anek';g.textAlign='center';g.fillText('!',X+pad+15,y+5);g.textAlign='left'; g.font='500 28px Anek';g.fillStyle='#8f1a0e';for(const l of D){g.fillText(l,X+pad+48,y);y+=35;} }
   y=top+h-34-64+8; g.font='condensed 800 34px Anek'; const n='DO NOT MIX', nw=g.measureText(n).width+36; g.fillStyle='#d62b1a';g.fillRect(X+pad,y,nw,56);g.fillStyle='#fff';g.fillText(n,X+pad+18,y+14); g.font='500 28px Anek';g.fillStyle='#4a5a55';g.textAlign='right';g.fillText(HOME.replace(/^https:\/\/|\/$/g,''),PW-X-pad,y+18);
   return c; }
+
+// Several sentences can be due in the same moment. One speaks: a lit fuse first, then the reaction whose page was just made, then the last that has more than a dull word to say. No warning is lost with the others.
+export function speaks(rows,page){ let one=rows.find(r=>r.fuse)||null; if(!one) for(const r of rows) if(!one||!one.book&&(r.book||!r.dull)||page&&r.book===page) one=r; if(!one) return null; const danger=rows.reduce((d,r)=>r===one?d:care(d,r.danger),one.danger||''); return danger===(one.danger||'')?one:{...one,danger}; }
