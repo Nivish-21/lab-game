@@ -68,5 +68,10 @@
  "say-uorange": "https://en.wikipedia.org/wiki/Universal_indicator",
  "say-ublue": "https://en.wikipedia.org/wiki/Universal_indicator",
  "say-uviolet": "https://en.wikipedia.org/wiki/Universal_indicator",
- "eto-w": "https://en.wikipedia.org/wiki/Sodium_ethoxide"
+ "eto-w": "https://en.wikipedia.org/wiki/Sodium_ethoxide",
+ "eto-h": "https://en.wikipedia.org/wiki/Sodium_ethoxide",
+ "fl-sodium": "https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article",
+ "fl-copper": "https://www.chemguide.co.uk/inorganic/group1/flametests.html https://webmineral.com/help/FlameTest.shtml https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article",
+ "fl-calcium": "https://webmineral.com/help/FlameTest.shtml https://www.chemguide.co.uk/inorganic/group1/flametests.html https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article",
+ "word-nothing": "https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article"
 }

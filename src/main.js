@@ -276,7 +276,7 @@ function sim(dt){ for(const j of [...jobs]) pourStep(j,dt); holdStep(dt); if(!ho
 let boilLvl=0; const k0=(o,k)=>o[k]>0;
 // Says only what was seen, never that nothing reacted. Silent on pairs that do react in life but have no checked line.
 const UNSAID=[['CaCO3','H2SO4c'],['CaCO3p','H2SO4c'],['PbCO3','H'],['PbCO3','HAc'],['PbCO3','Ac']];
-function nothing(u){ if(UNSAID.some(p=>p.every(x=>C.amt(u.s,x)>.01))||['gas','pair'].includes(judgeWaste(u.s,'bin').id)) return; u.dud=(u.dud||0)+1; sees({t:'nothing',n:u.dud}); ui.cap('nothing',{p:1}); }
+function nothing(u){ if(UNSAID.some(p=>p.every(x=>C.amt(u.s,x)>.01))||['gas','pair'].includes(judgeWaste(u.s,'bin').id)) return; u.dud=(u.dud||0)+1; sees({t:'nothing',n:u.dud}); ui.cap('nothing',{p:1}); { const b=$('#bookBtn'); b.classList.remove('ask'); void b.offsetWidth; b.classList.add('ask'); } /* the line sends the player to the Notebook: its button answers */ }
 const oldNote=ui.note; 
 const bubble=(u,sz)=>{const m=u.m,r=m.radius*.82*Math.sqrt(R()),a=R()*6.28,b=m.g.position,y=u.base+u.lift+.06+R()*.08; P.emit(BUBBLE,b.x+Math.cos(a)*r,y,b.z+Math.sin(a)*r,0,.75+R()*.6,0,2.4,sz,.02,1,1,1,.85,0,0,.3,u.base+u.lift+m.level-.01);};
 function gasFx(u,f,dt,piped){ const m=u.m,p=mouthOf(u),lk=u.lk,wet=lk.vol>.15; let n=0; for(const k in f){ if(k==='steam'||k==='smoke'||k==='white') continue; n+=f[k]; } if(wet&&n>0){ const c=Math.min(7,n/dt*9); for(let i=0;i<c;i++) if(R()<c-i) bubble(u,.028+R()*.05); if(R()<.4){const q=m.surface(V3());P.emit(DROP,q.x+(R()-.5)*m.radius,q.y+.02,q.z+(R()-.5)*m.radius,(R()-.5)*.3,.6+R()*.7,(R()-.5)*.3,.4,.02,0,1,1,1,.6,0,-5,0,1e3,q.y-.02);} }
@@ -342,7 +342,8 @@ function pose(x,f,empty){ const g=helper.g, p=g.position.clone(), r=g.rotation.y
 const stillBlack=()=>helper.black&&!((helper.wipe1||0)>.3); // no picture is ever taken of the still, black face: only of the bang itself or of the wipe
 function takePhoto(){ if(stillBlack()){ film[0].at=performance.now()+200; return; } const t=performance.now(), {key,x}=film.shift(); pose(x,()=>lab.photo(x+.36,sheet)); keepPhoto(key,sheet); shotMs.push(+(performance.now()-t).toFixed(1)); }
 ui.onTake(id=>startPour(id,'tap')); // from the sheet: the same as a tap on the bottle in the tray
-ui.setBench(()=>{ const c=document.createElement('canvas');c.width=PW;c.height=PH; pose(0,()=>lab.photo(.36,c),true); lab.render(); return c; }); // a page found before there were photographs: the tidy bench
+ui.setBench((key,due)=>{ const i=film.findIndex(f=>f.key===key); if(due&&(i<0||stillBlack())) return null; if(i>=0&&!stillBlack()){ const {x}=film.splice(i,1)[0], c=document.createElement('canvas'); c.width=PW;c.height=PH; pose(x,()=>lab.photo(x+.36,c)); keepPhoto(key,c); lab.render(); return c; } /* shared before its photograph was due: it is taken now, with the glass in it */
+  const c=document.createElement('canvas');c.width=PW;c.height=PH; pose(0,()=>lab.photo(.36,c),true); lab.render(); return c; }); // a page found before there were photographs: the tidy bench
 
 // ---------- hands on glass: tap to choose, drag to carry, shake or pour
 const pt=V3(), tmp=V3(); let drag=null;

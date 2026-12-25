@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 683.
+Made by tools/table.mjs. frozen-ok: 687.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -9,6 +9,8 @@ Made by tools/table.mjs. frozen-ok: 683.
 | li-water | frozen-ok | reaction | lithium -> lithium ions + hydroxide ions + hydrogen (with water) · 2Li + 2H₂O → 2LiOH + H₂ | Lithium meets water. Same family as sodium, calmer: it floats and fizzes but does not catch fire. WARNING: The liquid left behind is caustic and burns skin and eyes. In a real lab only a teacher does this, behind a screen, with eye protection. |  |
 | na-etoh | frozen-ok | reaction | sodium + ethanol -> sodium ethoxide + hydrogen (with ethanol) · 2Na + 2C₂H₅OH → 2C₂H₅ONa + H₂ | Sodium in ethanol. Ethanol gives up hydrogen far more slowly than water, so sodium only fizzes. WARNING: Sodium can light its own hydrogen. Dry sand if it does, never water. In a real lab only a teacher does this, behind a screen, with eye protection. | O10 |
 | k-etoh | frozen-ok | reaction | potassium + ethanol -> potassium ethoxide + hydrogen (with ethanol) · 2K + 2C₂H₅OH → 2C₂H₅OK + H₂ | Potassium in ethanol. It fizzes faster than sodium does, but ethanol is still much gentler than water. WARNING: Potassium can light its own hydrogen. Dry sand if it does, never water. In a real lab only a teacher does this, behind a screen, with eye protection. |  |
+| eto-w | frozen-ok | reaction | ethoxide ions -> hydroxide ions + ethanol (with water) · C₂H₅O⁻ + H₂O → C₂H₅OH + OH⁻ | (silent) | https://en.wikipedia.org/wiki/Sodium_ethoxide |
+| eto-h | frozen-ok | reaction | ethoxide ions + hydrogen ions -> ethanol · C₂H₅O⁻ + H⁺ → C₂H₅OH | (silent) | https://en.wikipedia.org/wiki/Sodium_ethoxide |
 | li-etoh | frozen-ok | reaction | lithium + ethanol -> lithium ethoxide + hydrogen (with ethanol) · 2Li + 2C₂H₅OH → 2C₂H₅OLi + H₂ | Lithium in ethanol. A slow stream of hydrogen bubbles. WARNING: The liquid left behind is caustic and burns skin and eyes. In a real lab only a teacher does this, behind a screen, with eye protection. |  |
 | na-cl2 | frozen-ok | reaction | sodium + chlorine -> salt + white smoke (when heated) · 2Na + Cl₂ → 2NaCl | Metal and poison gas make table salt. Each sodium atom hands one electron to a chlorine atom, and the two cling together as salt. WARNING: Chlorine is a poison gas and burning sodium spits. In a real lab only a teacher does this, in a fume cupboard. | S01 |
 | na-cl2-lit | frozen-ok | reaction | sodium + chlorine -> sodium chloride (lit; burns) · 2Na + Cl₂ → 2NaCl | The sodium catches. Now it is warm enough to burn in the chlorine. WARNING: Chlorine is a poison gas and burning sodium spits. In a real lab only a teacher does this, in a fume cupboard. | S01 |
@@ -268,10 +270,10 @@ Made by tools/table.mjs. frozen-ok: 683.
 | h2s-lit | frozen-ok | reaction | (what is there) -> sulphur dioxide (lit; gas above: hydrogen sulphide) | The stink burns blue. Hydrogen sulphide burns and turns into another bad smell, sulphur dioxide. WARNING: Hydrogen sulphide is poisonous, and at high levels it stops you smelling it. Burnt, it makes sulphur dioxide, which chokes. Fume cupboard only. SMELL: struck matches: sulphur dioxide |  |
 | co2-out | frozen-ok | reaction | (what is there) -> (nothing new) (lit; gas above: carbon dioxide) | The flame goes out. Carbon dioxide is heavier than air, sits in the glass and keeps oxygen away. Some fire extinguishers use it. | G03 |
 | fl-iron | frozen-ok | flame colour | iron filings | Iron sparks. Tiny specks of iron burn in the air. That is what a sparkler is. |  |
-| fl-sodium | frozen-ok | flame colour | sodium ions + sodium + salt + baking soda + soda ash | Yellow-orange: sodium. Hot sodium gives off yellow-orange light. Old street lamps used it, and it hides other colours. |  |
+| fl-sodium | frozen-ok | flame colour | sodium ions + sodium + salt + baking soda + soda ash + washing soda crystals | Yellow-orange: sodium. Hot sodium gives off yellow-orange light. Old street lamps used it, and it hides other colours. | https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article |
 | fl-lithium | frozen-ok | flame colour | lithium ions + lithium | Crimson: lithium. Heat lifts the electrons in lithium. As they fall back, they give off red light. |  |
-| fl-copper | frozen-ok | flame colour | copper(II) ions + basic copper carbonate + copper sulphate crystals + dry copper sulphate + copper-ammonia complex + copper hydroxide | Blue-green: copper. Copper compounds in a flame give green and blue light. Fireworks use them. |  |
-| fl-calcium | frozen-ok | flame colour | calcium(II) ions + marble + calcium carbonate + quicklime + slaked lime | Brick red: calcium. Hot calcium gives off orange-red light. It is duller than the red of lithium. |  |
+| fl-copper | frozen-ok | flame colour | copper(II) ions + basic copper carbonate + copper sulphate crystals + dry copper sulphate + copper-ammonia complex + copper hydroxide + copper metal + copper oxide | Blue-green: copper. Copper compounds in a flame give green and blue light. Fireworks use them. | https://www.chemguide.co.uk/inorganic/group1/flametests.html https://webmineral.com/help/FlameTest.shtml https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article |
+| fl-calcium | frozen-ok | flame colour | calcium(II) ions + marble + calcium carbonate + quicklime + slaked lime + bleaching powder + plaster of Paris + set plaster | Brick red: calcium. Hot calcium gives off orange-red light. It is duller than the red of lithium. | https://webmineral.com/help/FlameTest.shtml https://www.chemguide.co.uk/inorganic/group1/flametests.html https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article |
 | fl-potassium | frozen-ok | flame colour | potassium ions + potassium + potassium chloride + potassium permanganate + alum + alum crystals | Lilac: potassium. Hot potassium gives off pale lilac light. Blue glass helps to see it. |  |
 | x-alkali-acid | frozen-ok | refused pair | concentrated sulphuric acid with sodium, potassium, lithium | Concentrated sulphuric acid and sodium, potassium or lithium react violently and give off poisonous gases. |  |
 | x-k-cl2 | frozen-ok | refused pair | chlorine with potassium, lithium | Potassium and lithium burn fiercely in chlorine, which is a poison gas. |  |
@@ -350,12 +352,12 @@ Made by tools/table.mjs. frozen-ok: 683.
 | say-lblue | frozen-ok | caption | lblue | Litmus turns blue. Blue means alkali. The dye comes from a lichen. |  |
 | say-cred | frozen-ok | caption | cred | Cabbage juice goes red. The purple dye in the leaves turns red in acid. |  |
 | say-cgreen | frozen-ok | caption | cgreen | Cabbage juice goes green. The same dye goes blue, green, then yellow as the alkali gets stronger. |  |
-| say-ured | frozen-ok | caption | ured | Universal indicator: red. A strong acid. |  |
-| say-uorange | frozen-ok | caption | uorange | Universal indicator: orange. A weak acid. |  |
+| say-ured | frozen-ok | caption | ured | Universal indicator: red. Far on the acid side. | https://en.wikipedia.org/wiki/Universal_indicator |
+| say-uorange | frozen-ok | caption | uorange | Universal indicator: orange. On the acid side. | https://en.wikipedia.org/wiki/Universal_indicator |
 | say-uyellow | frozen-ok | caption | uyellow | Universal indicator: yellow. Just on the acid side. |  |
 | say-ugreen | frozen-ok | caption | ugreen | Universal indicator: green. Neutral: neither acid nor alkali. |  |
-| say-ublue | frozen-ok | caption | ublue | Universal indicator: blue. A weak alkali. |  |
-| say-uviolet | frozen-ok | caption | uviolet | Universal indicator: violet. A strong alkali. |  |
+| say-ublue | frozen-ok | caption | ublue | Universal indicator: blue. On the alkali side. | https://en.wikipedia.org/wiki/Universal_indicator |
+| say-uviolet | frozen-ok | caption | uviolet | Universal indicator: violet. Far on the alkali side. | https://en.wikipedia.org/wiki/Universal_indicator |
 | say-snow | frozen-ok | caption | snow | Crystal snow. Chilled fast, thousands of crystals start at once, so none of them has time to grow big. |  |
 | say-end | frozen-ok | caption | end | The exact drop. That is the end point: the acid and the alkali have cancelled out, and one more drop would tip it over. NaOH + HCl → NaCl + H₂O |  |
 | say-late | frozen-ok | caption | late | Past the end point. You went too far, so the reading is too high. Slow down as the pink first shows and fades when you swirl. |  |
@@ -629,6 +631,7 @@ Made by tools/table.mjs. frozen-ok: 683.
 | word-dared | frozen-ok | word on screen | caption after the first tap on the red tile | The red tile says do not mix. Their bottles are lit up in yellow below. |  |
 | word-lit | frozen-ok | word on screen | caption after a tap on a page not found yet | Not found yet. Its bottles are lit up on the shelf. |  |
 | word-bench | frozen-ok | word on screen | caption when an empty glass is emptied | Clean bench. Everything is wiped down. |  |
+| word-nothing | frozen-ok | word on screen | caption when a second thing is poured in and this lab has no reaction written for the two. It must be true for every such pair, those that do react in life included | Not in this lab's book. That does not mean safe: it knows many mixes, not every one. Open the Notebook for an idea. | https://edu.rsc.org/experiments/flame-tests-the-wooden-splint-method/760.article |
 | word-noPull | frozen-ok | word on screen | caption: the magnet over an empty glass | Nothing to pull. The glass is empty. |  |
 | word-noFuel | frozen-ok | word on screen | caption: a flame to an empty glass | Nothing to burn. The glass is empty. |  |
 | word-loopClean | frozen-ok | word on screen | caption: a flame test on an empty glass | No colour. The loop is clean. Put something in the glass first. |  |
@@ -659,6 +662,7 @@ Made by tools/table.mjs. frozen-ok: 683.
 | word-sharePlay | frozen-ok | word on screen | last words of a shared caption, before the link to the game | Play it: |  |
 | word-copied | frozen-ok | word on screen | small sign that fades after a tap on Share on a laptop: the words are copied and the picture is saved | Copied |  |
 | word-noCopy | frozen-ok | word on screen | caption when the browser refuses to copy | It would not copy. Take a screenshot instead. |  |
+| word-copy | frozen-ok | word on screen | button on the share card: puts the picture and its words, with the link, on the clipboard | Copy |  |
 | word-postX | frozen-ok | word on screen | button beside Share: opens the post box on X with the caption and the link already in it; the player presses Post there | Post on X |  |
 | word-postThreads | frozen-ok | word on screen | the same, for Threads | Post on Threads |  |
 | word-shareWarn | frozen-ok | word on screen | stands in a caption for X in place of the warning, only when the whole caption is over 280 characters. The rule: whole caption if it fits; if not, the title, the whole line and these words; if that is still too long, the title, the first sentence and these words. Never a cut sentence. Also on the preview picture of a page that carries a warning | Read the warning in the game. |  |

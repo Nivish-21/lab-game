@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {bench, C, K} from './bench.mjs';
 const {lineOf, care, caption, short, POST, weigh} = await import('../src/share.js');
+const {placeFor} = await import('../src/waste.js');
 const {ROWS, PAGE, CHEMICALS, SAYS, WORDS} = K;
 const told = ROWS.filter(r => r.book && r.t && r.why && !r.q);
 const sentences = t => (t || '').match(/[^.!?]+[.!?]+/g)?.map(x => x.trim()) || [];
@@ -60,6 +61,15 @@ test('sodium, potassium and lithium used up in ethanol leave something caustic, 
     assert.ok(C.pH(b.v) > 11, metal + ' pH ' + C.pH(b.v));
     assert.equal(C.univName(C.pH(b.v)), 'violet', metal);
     assert.ok(!(b.v.n.EtO > .02), 'in water it is hydroxide');
+    assert.ok(!['sink', 'bin', 'any'].includes(placeFor(b.v).to), metal + ' wet goes to the ' + placeFor(b.v).to);
+    for (const wet of [false, true]) {
+      const d = bench();
+      d.play(['ethanol', metal], 60);
+      if (wet) d.play(['water'], 2);
+      for (const s of ['H2O', 'EtOH']) delete d.v.n[s];
+      d.v.T = 25; d.v.burner = 0; d.v.flux = {};
+      assert.equal(placeFor(d.v).to, 'jar', metal + ' boiled dry');
+    }
   }
 });
 test('a colour tells how far to one side a liquid is, never that an acid or alkali is a strong one', () => {
@@ -69,4 +79,9 @@ test('the game never says that two things do not react', () => {
   const m = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.doesNotMatch(m, /No reaction/);
   assert.doesNotMatch(WORDS.nothing.slice(1).join(' '), /no reaction|does not react|nothing (happens|reacts)/i);
+});
+test('a result shared at once is photographed at once, and never as an empty bench', () => {
+  const m = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'), s = fs.readFileSync(new URL('../src/share.js', import.meta.url), 'utf8');
+  assert.match(s, /const now=bench\(s\.key,true\), b=now\?null:await photo\(s\.key\)/);
+  assert.match(m, /film\.findIndex\(f=>f\.key===key\)/);
 });
