@@ -570,7 +570,7 @@ export const REFUSE = [
   {id:'ocl-nh3',a:['OCl'],b:['ammonia'],why:'Not on this bench: bleach and ammonia make chloramine, a choking gas.'},
   {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on zinc, magnesium, iron sulphide or hot iron gives off choking gas and spits. Acid goes into water, never the other way round.'},
   {id:'x-zn-s',dry:1,a:['ZnM','MgM'],b:['sulphur'],a2:['S','Smelt'],b2:['zinc','magnesium'],why:'Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns.'},
-  {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O'],b:['ammonia'],a2:['NH3','CuNH3'],b2:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
+  {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O','Ag2CO3','AgI','AgSCN','Ag2CrO4'],b:['ammonia','nh4cl'],a2:['NH3','CuNH3','ZnNH3','NH4','NH4Cls'],b2:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
   {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
 ];
 
@@ -626,7 +626,8 @@ export const WASTE=[
   {id:'lime',to:'jar',sp:['CaO','CaOH2'],t:'Lime goes in a waste jar of its own, kept dry',why:'Quicklime gets very hot when it meets water, and slaked lime burns the eyes.'},
   {id:'burns',to:'jar',sp:['MgM','S','Smelt','Sp'],t:'This one burns',why:'Magnesium and sulphur can catch fire, so this lab keeps them out of the bin, each in a dry waste jar of its own.'},
   {id:'alkali',to:'away',t:'Not in any of these',why:'Any water in a bin or a sink sets these metals fizzing, and they can catch fire. In a real lab only a teacher uses up the scraps.'},
-  {id:'wait',to:'wait',t:'Hands off',why:'The metal is still at work. Leave it until it has finished.'},
+  {id:'wait',to:'wait',t:'Hands off',why:'It is still at work. Leave it until it has finished.'},
+  {id:'hot',to:'wait',t:'Let it cool first',why:'Hot glass cracks and burns, and something still glowing can set a bin on fire.'},
   {id:'unknown',to:'jar',t:'Unknown goes in a waste jar of its own',why:'When nobody knows what it is, it is treated as harmful and mixed with nothing.'},
   {id:'gas',to:'away',t:'Not in any of these',why:'This mix can give off a poison gas. In a real lab only a teacher clears it, in a fume cupboard.'},
   {id:'pair',to:'away',t:'Not in any of these',why:'Shut up in a jar, this mix can heat up, catch fire or burst it. In a real lab only a teacher clears it.'},

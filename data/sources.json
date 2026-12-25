@@ -61,5 +61,6 @@
  "waste-ask": "https://www.ase.org.uk/download/file/fid/18910 https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4764/JSON",
  "waste-wait": "https://edu.rsc.org/resources/alkali-metals/731.article",
  "waste-caustic": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON",
- "word-oneJar": "https://www.riskassess.co.nz/docs/DisposalOfChemicalWastes.pdf https://www.ase.org.uk/download/file/fid/18910"
+ "word-oneJar": "https://www.riskassess.co.nz/docs/DisposalOfChemicalWastes.pdf https://www.ase.org.uk/download/file/fid/18910",
+ "waste-hot": "https://www.ase.org.uk/download/file/fid/18910"
 }
