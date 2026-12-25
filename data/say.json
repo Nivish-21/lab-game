@@ -76,4 +76,5 @@
 "page-endpoint":{"text":"Dilute hydrochloric acid (in the flask) + Sodium hydroxide solution (from the burette) + Phenolphthalein + tool: burette"},
 "x-metal-conc":{"text":"concentrated sulphuric acid with zinc, magnesium, iron, iron sulphide (no water)"},
 "fire-S-water":{"text":"Sulphur is on fire: water jet -> scatters it"},
-"sugar-acid":{"b":"carbon + water","if":"the acid takes the water out; the hot acid also gives sulphur dioxide"}}
+"sugar-acid":{"b":"carbon + water","if":"the acid takes the water out; the hot acid also gives sulphur dioxide"},
+"perox-mn":{"if":"with manganese dioxide"}}
