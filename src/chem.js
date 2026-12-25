@@ -169,7 +169,7 @@ export function add(v,give,scale=1,o={}) {
 }
 
 export function tick(v,dt) {
-  v.flux={}; v.born={}; v.busy=null; v.age+=dt; v.cloudAge+=dt; v.stir=Math.max(0,(v.stir||0)-dt);
+  v.flux={}; v.born={}; v.dt=dt; v.busy=null; v.age+=dt; v.cloudAge+=dt; v.stir=Math.max(0,(v.stir||0)-dt);
   for (const g in v.head) { v.head[g]*=Math.exp(-dt/(g==='H2'?9:14)); if (v.head[g]<1e-5) delete v.head[g]; }
   if (amt(v,'Cl2')) put(v,'Cl2',-Math.min(v.n.Cl2,(v.T>60?.09:.012)*dt)); // a hot glass drives the gas out
   if (v.n.CO2v) { v.head.CO2=Math.max(v.head.CO2||0,v.n.CO2v); const x=Math.min(v.n.CO2v,(vol(v)>.2?.6:.01)*dt); put(v,'CO2v',-x); if (vol(v)>.2) put(v,'CO2aq',x); } // heavy gas lies in the glass and dissolves when there is water
