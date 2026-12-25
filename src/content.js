@@ -607,6 +607,8 @@ export const FIRES = {
 export const DRAIN=[4.5,10.5];
 // The only things a sink or a bin may take. Whatever is not named here, or above, goes in the jar: when in doubt, it is kept.
 export const HARMLESS=['H2O','H','OH','Na','K','Ca','Cl','SO4','NO3','HCO3','CO3','Ac','HAc','CO2aq','HClaq','SO2aq','CaCO3p','CaCO3','CaSO4','Gypsum','Plaster','NaCls','KCls','NaHCO3s','Na2CO3s','Na2CO3X','sugar','sugarAq','caramel','C','glucose','syrup','protein','starch','soap','yeast','Potato','cabbage','phph','litmus','univ','CO2v'];
+// Boiled dry, a thing is judged by what it is and not by being dry: an alkali still burns, a nitrate still feeds a fire.
+export const NOT_DRY=['OH','H','HAc','HClaq','SO2aq','NO3'];
 export const BITS=['CaCO3','Potato','C','Gypsum','Plaster'];
 export const WASTE=[
   {id:'Pb',to:'jar',sp:['Pb','PbOH4','PbI2aq','PbOH2','PbCl2','PbSO4','PbCO3','PbSCN2','PbI2','PbS','PbCrO4','PbM','PbI2X'],t:'Lead goes in the waste jar',why:'Lead is poisonous and builds up in living things. None of it may go down a drain or into a bin.'},
@@ -615,25 +617,26 @@ export const WASTE=[
   {id:'Cu',to:'jar',sp:['Cu','CuNH3','CuOH2','CuCO3p','CuI','CuSCN2','CuO','Cu2O','CuS','CuM','CuCO3','CuOs','CuSO4X','CuSO4A','Bened','Biuret','BiuP'],t:'Copper goes in the waste jar',why:'Copper is very poisonous to fish and other water life, so it is kept out of the drain and the bin.'},
   {id:'Zn',to:'jar',sp:['Zn','ZnOH4','ZnNH3','ZnOH2','ZnCO3','ZnM','ZnS'],t:'Zinc goes in the waste jar',why:'Zinc is very poisonous to life in water.'},
   {id:'Mn',to:'jar',sp:['MnO4','Mn','MnO2','KMnO4s','MnO2s','K2MnO4s'],t:'Manganese goes in the waste jar',why:'Purple permanganate can set things in a bin on fire, and it poisons life in water.'},
-  {id:'bleach',to:'jar',sp:['OCl','Cl2aq','Bleach'],t:'Bleach goes in the waste jar',why:'With an acid in the drain it would give off chlorine, a poison gas.'},
-  {id:'sulphide',to:'jar',sp:['H2Saq','FeS','MgS'],t:'Sulphides go in the waste jar',why:'With an acid in the drain they give off hydrogen sulphide, a poison gas.'},
-  {id:'iodine',to:'jar',sp:['I2','I2st','IO3','I','CHI3'],t:'Iodine goes in the waste jar',why:'Iodine harms life in water, and a drain does not break it down.'},
-  {id:'SCN',to:'jar',sp:['SCN','FeSCN'],t:'Thiocyanate goes in the waste jar',why:'It harms life in water, and strong acid would turn it into a poison gas.'},
-  {id:'strong',to:'jar',sp:['H2SO4c'],t:'Strong acid goes in the waste jar',why:'Concentrated sulphuric acid boils and spits when it meets the water in a sink.'},
+  {id:'bleach',to:'jar',sp:['OCl','Cl2aq','Bleach'],t:'Bleach goes in a waste jar of its own',why:'With an acid, in a drain or in a jar, it gives off chlorine, a poison gas.'},
+  {id:'sulphide',to:'jar',sp:['H2Saq','FeS','MgS'],t:'Sulphides go in a waste jar of their own',why:'With an acid, in a drain or in a jar, they give off hydrogen sulphide, a poison gas.'},
+  {id:'iodine',to:'jar',sp:['I2','I2st','IO3','I','CHI3'],t:'Iodine and iodide go in the waste jar',why:'Iodine is very poisonous to life in water, and a drain does not break iodide down.'},
+  {id:'SCN',to:'jar',sp:['SCN','FeSCN'],t:'Thiocyanate goes in a waste jar of its own',why:'It harms life in water, and strong acid can make it give off a poison gas.'},
+  {id:'strong',to:'jar',sp:['H2SO4c'],t:'Strong acid goes in a dry waste jar of its own',why:'Concentrated sulphuric acid can boil and spit when it meets water, in a sink or in a jar. In a real lab a teacher does this.'},
   {id:'chlorine',to:'away',sp:['Cl2'],t:'Not in any of these',why:'Chlorine is a poison gas. In a real lab only a teacher clears it, in a fume cupboard.'},
-  {id:'lime',to:'jar',sp:['CaO','CaOH2'],t:'Lime goes in the waste jar',why:'Quicklime gets very hot when it meets water, and slaked lime burns the eyes.'},
-  {id:'burns',to:'jar',sp:['MgM','S','Smelt','Sp'],t:'This one burns',why:'Magnesium and sulphur can catch fire, so they stay out of the bin and go in the waste jar.'},
+  {id:'lime',to:'jar',sp:['CaO','CaOH2'],t:'Lime goes in a waste jar of its own, kept dry',why:'Quicklime gets very hot when it meets water, and slaked lime burns the eyes.'},
+  {id:'burns',to:'jar',sp:['MgM','S','Smelt','Sp'],t:'This one burns',why:'Magnesium and sulphur can catch fire, so this lab keeps them out of the bin, each in a dry waste jar of its own.'},
   {id:'alkali',to:'away',t:'Not in any of these',why:'Any water in a bin or a sink sets these metals fizzing, and they can catch fire. In a real lab only a teacher uses up the scraps.'},
   {id:'wait',to:'wait',t:'Hands off',why:'The metal is still at work. Leave it until it has finished.'},
-  {id:'unknown',to:'jar',t:'Unknown goes in the waste jar',why:'When nobody knows what it is, it is treated as harmful.'},
-  {id:'gas',to:'away',t:'Not in any of these',why:'It is giving off a poison gas. In a real lab only a teacher clears it, in a fume cupboard.'},
-  {id:'pair',to:'away',t:'Not in any of these',why:'An oxidiser and a fuel shut up in one jar can burst it. In a real lab only a teacher clears it.'},
-  {id:'fuel',to:'jar',t:'Ethanol goes in the waste jar',why:'It catches fire easily, so it stays out of the drain, even thinned with water.'},
+  {id:'unknown',to:'jar',t:'Unknown goes in a waste jar of its own',why:'When nobody knows what it is, it is treated as harmful and mixed with nothing.'},
+  {id:'gas',to:'away',t:'Not in any of these',why:'This mix can give off a poison gas. In a real lab only a teacher clears it, in a fume cupboard.'},
+  {id:'pair',to:'away',t:'Not in any of these',why:'Shut up in a jar, this mix can heat up, catch fire or burst it. In a real lab only a teacher clears it.'},
+  {id:'fuel',to:'jar',t:'Fuel goes in a waste jar of its own',why:'Ethanol catches fire easily, so this lab keeps it out of the drain, even thinned with water.'},
+  {id:'caustic',to:'jar',t:'Caustic goes in a dry waste jar of its own',why:'An alkali boiled dry still burns skin and eyes.'},
   {id:'ask',to:'jar',t:'When in doubt, the waste jar',why:'Schools differ on this one. Nobody guesses with a drain: it is kept in the jar until someone who knows has looked.'},
-  {id:'acid',to:'jar',t:'Too acid for the sink',why:'Neutralise it first and wash it away with plenty of water, or use the waste jar.'},
-  {id:'base',to:'jar',t:'Too alkaline for the sink',why:'Neutralise it first and wash it away with plenty of water, or use the waste jar.'},
-  {id:'dry',to:'bin',t:'Harmless: the bin',why:'Solids block a sink.'}, {id:'dryJar',to:'bin',t:'Harmless: the bin',why:'The waste jar is only for what does harm.'},
-  {id:'wet',to:'sink',t:'Harmless: the sink',why:'It can be washed away with plenty of water. A bin is for dry things.'}, {id:'wetJar',to:'sink',t:'Harmless: the sink',why:'It can be washed away with plenty of water. The waste jar is only for what does harm.'},
+  {id:'acid',to:'jar',t:'Too acid for the sink',why:'School drains take only what is close to neutral. Neutralise it first, with a teacher, or use a waste jar for acids.'},
+  {id:'base',to:'jar',t:'Too alkaline for the sink',why:'School drains take only what is close to neutral. Neutralise it first, with a teacher, or use a waste jar for alkalis.'},
+  {id:'dry',to:'bin',t:'Dry, and safe for the bin in small amounts',why:'Solids can block a sink.'}, {id:'dryJar',to:'bin',t:'Dry, and safe for the bin in small amounts',why:'The waste jar is for what can do harm.'},
+  {id:'wet',to:'sink',t:'Safe for the sink in small amounts',why:'Wash it away with plenty of water. A bin is for dry things.'}, {id:'wetJar',to:'sink',t:'Safe for the sink in small amounts',why:'Wash it away with plenty of water. The waste jar is for what can do harm.'},
 ];
 
 // Awards. test gets the save: pages {id:{clean}}, and counts of things done.
@@ -728,7 +731,7 @@ export const WORDS = {
   keepNot:['caption: bottling the mystery liquid','Not this one','Bottling it would print the name on the label. Test it instead.'], keepNone:['caption: bottling an empty glass','Nothing to bottle','Make something first.'], kept:['caption after bottling a product; its name comes first','bottled','It is on your own shelf now. Pour it into a clean glass to use it.'],
   bigger:['caption, shown once, after the player\'s second bang: how the size of a bang follows the amount of metal. The size in the game does follow it','More metal, a bigger bang','That is why the real piece is tiny. In a real lab only a teacher does this, behind a screen.'],
   wrecked:['heading in the notebook over a count of what has been broken','Wrecked'], wBangs:['under a number there','bangs'], wGlass:['under a number there','glasses broken'], wTiles:['under a number there','tiles cracked'], wClock:['under a number there: the wall clock, blown off the wall','clocks'], wSwept:['under a number there: times the player swept the bench','times swept up'], wBest:['under a number there: the biggest bang so far, where 1 is one piece of sodium','biggest bang (one piece of sodium is 1)'],
-  sink:['name of the sink, on the place that lights up in the tray while a full glass is carried','Sink'], jar:['name of the jar for harmful waste, in the same place','Waste jar'], drop:['the same, for the bin','Bin'],
+  sink:['name of the sink, on the place that lights up in the tray while a full glass is carried','Sink'], jar:['name of the jar for harmful waste, in the same place','Waste jar'], drop:['the same, for the bin','Bin'], oneJar:['caption the first time the waste jar is named or used; it also stands in the notebook','One jar stands in for many here','A real lab keeps a separate, labelled jar for each kind of waste, because some wastes make poison gas or fire when they mix.'],
   onFire:['caption: emptying a glass or leaving the bench during a fire','Something is on fire','Deal with that first. Never walk away from a fire.'], burnedOut:['caption when a fire ends by itself','It burned out','The gas it made is still there and can choke. Keep back.'], given:['caption when the mystery bottle is handed over','It is on your shelf','Pour it into a glass and test it. When you know, press Name the mystery.'], name:['button over the tray while the mystery bottle is out: opens the list of names to choose from','Name the mystery'],
   share:['button with a share picture, on a result card, a found notebook page and an award','Share'], shareFound:['the words that leave with a shared picture start so; then the title of the page in quotes','I found'], shareWon:['the same, for an award','I earned'], shareIn:['after that title; then the frozen line of that page, with its warning if it has one','in Do Not Mix.'], sharePlay:['last words of a shared caption, before the link to the game','Play it:'],
   copied:['small sign that fades after a tap on Share on a laptop: the words are copied and the picture is saved','Copied'], noCopy:['caption when the browser refuses to copy','It would not copy','Take a screenshot instead.'],

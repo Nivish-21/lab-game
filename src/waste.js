@@ -1,16 +1,18 @@
 // Where the glass in the hand may be emptied, worked out from what is in it. The facts and the words are WASTE in content.js, so the reviewers read them.
-import {WASTE,DRAIN,HARMLESS,BITS} from './content.js';
+import {WASTE,DRAIN,HARMLESS,NOT_DRY,BITS} from './content.js';
 import {ALKALI,amt,vol,pH,isEmpty} from './chem.js';
-const TRACE=.02, WET=.06, OF=Object.fromEntries(WASTE.map(w=>[w.id,w.sp||[]])), OXIDISER=['MnO4','KMnO4s','Cr2O7','CrO4','OCl','H2O2'], FUEL=['EtOH','Ester'], OK=new Set([...HARMLESS,...FUEL]);
+const TRACE=.02, WET=.06, OF=Object.fromEntries(WASTE.map(w=>[w.id,w.sp||[]])), OXIDISER=['MnO4','KMnO4s','Cr2O7','CrO4','OCl','H2O2'], FUEL=['EtOH','Ester'], BURNS=[...FUEL,'S','Smelt','Sp'], OK=new Set([...HARMLESS,...FUEL]);
 const has=(v,l)=>l.some(s=>amt(v,s)>TRACE);
 // {to, id}: to is bin, sink or jar; away: only a teacher; any: nothing in it to worry about; wait: hands off, it is still at work. id: the line that says why. The strictest thing in the glass decides
 export function placeFor(v,{mystery=false}={}){
   if(isEmpty(v)&&!v.sand) return {to:'any',id:null};
   if(has(v,ALKALI)) return has(v,['H2O','EtOH'])?{to:'wait',id:'wait'}:{to:'away',id:'alkali'};
   if(mystery) return {to:'jar',id:'unknown'}; // the reason must not give the name away
-  const V=vol(v), p=pH(v), sour=V>=WET&&p<DRAIN[0]; if(sour&&has(v,[...OF.sulphide,...OF.bleach])) return {to:'away',id:'gas'}; if(has(v,OXIDISER)&&has(v,FUEL)) return {to:'away',id:'pair'};
+  const V=vol(v), p=pH(v), sour=V>=WET&&p<DRAIN[0]; const acid=amt(v,'H')+amt(v,'HAc')+amt(v,'HAcL')+amt(v,'H2SO4c')>.05, scn=has(v,OF.SCN);
+  if((sour||acid)&&has(v,[...OF.sulphide,...OF.bleach])||scn&&(acid||has(v,OXIDISER))) return {to:'away',id:'gas'}; if(has(v,OXIDISER)&&has(v,BURNS)||has(v,['H2SO4c'])&&has(v,[...BURNS,'CaO','CaOH2','MgM'])) return {to:'away',id:'pair'};
   for(const w of WASTE) if(w.sp&&has(v,w.sp)) return {to:w.to,id:w.id};
   if(has(v,FUEL)) return {to:'jar',id:'fuel'}; if(Object.keys(v.n).some(s=>amt(v,s)>TRACE&&!OK.has(s))) return {to:'jar',id:'ask'};
+  if(V<WET&&has(v,['OH'])) return {to:'jar',id:'caustic'}; if(V<WET&&has(v,NOT_DRY)) return {to:'jar',id:'ask'}; // whatever is left by boiling is judged by what it is
   if(V<WET) return {to:Object.keys(v.n).some(s=>s!=='CO2v'&&amt(v,s)>TRACE)||v.sand?'bin':'any',id:'dry'};
   if(sour) return {to:'jar',id:'acid'}; if(p>DRAIN[1]) return {to:'jar',id:'base'};
   return {to:v.sand||has(v,BITS)?'bin':'sink',id:v.sand||has(v,BITS)?'dry':'wet'}; }
