@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 506, fixed-in-round-4: 9.
+Made by tools/table.mjs. frozen-ok: 501, fixed-in-round-4: 13.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ Made by tools/table.mjs. frozen-ok: 506, fixed-in-round-4: 9.
 | pboh-a | frozen-ok | reaction | lead hydroxide + vinegar -> lead(II) acetate · Pb(OH)₂ + 2CH₃COOH → Pb(CH₃COO)₂ + 2H₂O | White solid dissolves in vinegar, giving colourless lead acetate. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | feoh2-a | frozen-ok | reaction | iron(II) hydroxide + vinegar -> iron(II) acetate · Fe(OH)₂ + 2CH₃COOH → Fe(CH₃COO)₂ + 2H₂O | Pale green solid dissolves in vinegar to give iron(II) acetate. |  |
 | cr-a | frozen-ok | reaction | chromate + vinegar -> dichromate + acetate · 2CrO₄²⁻ + 2CH₃COOH → Cr₂O₇²⁻ + 2CH₃COO⁻ + H₂O | Yellow turns orange. Vinegar is acid enough, but slowly. |  |
-| pboh-h | frozen-ok | reaction | lead hydroxide + hydrogen ions -> lead(II) ions · Pb(OH)₂ + 2H⁺ → Pb²⁺ + 2H₂O | White solid dissolves in acid to give colourless lead(II) ions. WARNING: Lead is poisonous. |  |
+| pboh-h | fixed-in-round-4 | reaction | lead hydroxide + hydrogen ions -> lead(II) ions · Pb(OH)₂ + 2H⁺ → Pb²⁺ + 2H₂O | White solid dissolves in acid to give colourless lead(II) ions. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | pboh4-h | frozen-ok | reaction | plumbite + hydrogen ions -> lead hydroxide | Clear liquid clouds white as acid goes in: lead hydroxide falls out. WARNING: Lead is poisonous. Gloves, and no sink. |  |
 | ag-i | frozen-ok | reaction | silver(I) ions + iodide -> silver iodide · Ag⁺ + I⁻ → AgI | Pale yellow solid. Silver iodide. Silver salts turn dark in light, which is how film photographs began. | W21 |
 | ag-cl | frozen-ok | reaction | silver(I) ions + chloride -> silver chloride · Ag⁺ + Cl⁻ → AgCl | White curds. Silver chloride does not dissolve. This finds salt in water, even in tap water. | S10 W19 |
@@ -206,7 +206,7 @@ Made by tools/table.mjs. frozen-ok: 506, fixed-in-round-4: 9.
 | el-i | frozen-ok | reaction | iodide -> iodine + hydrogen + hydroxide ions (with a battery) | Brown streams from one rod. The current pulls electrons off iodide and sets iodine free. |  |
 | el-cu | frozen-ok | reaction | copper(II) sulphate solution -> copper metal on the cathode (with a battery and a copper anode) · Cu²⁺ + 2e⁻ → Cu | Copper grows on one rod. The current pushes electrons onto copper in the water, and it settles as metal. Copper is refined this way. |  |
 | el-ag | frozen-ok | reaction | silver nitrate solution -> silver metal (with a battery and a silver anode) | Silver grows on one rod. Silver plating is done this way. |  |
-| el-salt | frozen-ok | reaction | chloride -> chlorine + hydrogen + hydroxide ions (with water; with a battery) · 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ | Salt water comes apart. Chlorine leaves at one rod, hydrogen at the other, and caustic soda stays in the water. WARNING: Chlorine is a poison gas and the liquid is caustic. Tiny amounts, windows open. SMELL: swimming pool: chlorine | S03 |
+| el-salt | fixed-in-round-4 | reaction | chloride -> chlorine + hydrogen + hydroxide ions (with water; with a battery) · 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ | Salt water comes apart. Chlorine leaves at one rod, hydrogen at the other, and caustic soda stays in the water. WARNING: Chlorine is a poison gas and the liquid is caustic. Fume cupboard only. SMELL: swimming pool: chlorine | S03 |
 | el-water | frozen-ok | reaction | water -> hydrogen + oxygen (with water; with a battery) · 2H₂O → 2H₂ + O₂ | Water comes apart. With ions in it, water carries current. Hydrogen leaves at one rod and oxygen at the other. |  |
 | el-none | frozen-ok | reaction | water -> (nothing new) (with water; with a battery) | Hardly any current. Pure water has almost no charged particles to carry it. Add salt. Sweaty skin carries current for the same reason. |  |
 | benedict | frozen-ok | reaction | Benedict's reagent + glucose -> copper(I) oxide (in a hot water bath, near boiling) | Blue, green, yellow, brick red. Glucose hands electrons to the copper and a brick-red copper oxide forms. Labs used this to find sugar in urine. WARNING: Copper salts are harmful. Hot bath, never a flame. | O14 |
@@ -282,7 +282,6 @@ Made by tools/table.mjs. frozen-ok: 506, fixed-in-round-4: 9.
 | x-metal-conc | fixed-in-round-4 | refused pair | concentrated sulphuric acid with zinc, magnesium, iron, iron sulphide (no water) | Concentrated sulphuric acid on zinc, magnesium, iron sulphide or hot iron gives off choking gas and spits. Acid goes into water, never the other way round. |  |
 | x-zn-s | frozen-ok | refused pair | zinc, magnesium with sulphur (no water) | Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns. |  |
 | x-ag-nh3 | frozen-ok | refused pair | silver(I) ions, silver chloride, silver oxide with ammonia | Silver and ammonia can dry into something that explodes at a touch. Not on this bench. |  |
-| x-nh3-ag | frozen-ok | refused pair | ammonia, copper-ammonia complex with agno3 | Silver and ammonia can dry into something that explodes at a touch. Not on this bench. |  |
 | x-mn-fuel | fixed-in-round-4 | refused pair | potassium permanganate, permanganate with magnesium, zinc, iron, sugar, glucose, sulphur, concentrated sulphuric acid, ethanol | Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode. |  |
 | fire-EtOH-lid | frozen-ok | fire | Ethanol is on fire: lid -> puts it out | No air, no fire. Covering is the first thing to try on a small fire in a glass. |  |
 | fire-EtOH-sand | frozen-ok | fire | Ethanol is on fire: sand -> puts it out | Sand shuts out the air. |  |
@@ -353,7 +352,7 @@ Made by tools/table.mjs. frozen-ok: 506, fixed-in-round-4: 9.
 | page-na-water | frozen-ok | notebook page | Sodium + Water | Sodium meets water. Hint: A soft grey metal hates water. WARNING: Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection. |  |
 | page-k-water | frozen-ok | notebook page | Potassium + Water | Potassium meets water. Hint: Its bigger cousin is worse. WARNING: Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen. |  |
 | page-li-water | frozen-ok | notebook page | Lithium + Water | Lithium meets water. Hint: The calm one of the family |  |
-| page-pop | frozen-ok | notebook page | Zinc + Dilute hydrochloric acid + tool: splint | Squeaky pop. Hint: Metal in acid, then a flame at the mouth. WARNING: Hydrogen burns. A teacher lights it, a little at a time. |  |
+| page-pop | fixed-in-round-4 | notebook page | Zinc + Dilute hydrochloric acid + tool: splint | Squeaky pop. Hint: Metal in acid. A teacher brings the flame. WARNING: Hydrogen burns. A teacher lights it, a little at a time. |  |
 | page-mg | frozen-ok | notebook page | Magnesium ribbon + tool: splint | Blinding white. Hint: A shiny ribbon and a flame. WARNING: Burning magnesium is very bright. Teacher only, with eye protection; do not look straight at it. |  |
 | page-blue-flame | frozen-ok | notebook page | Ethanol + tool: splint | The flame you can miss. Hint: A flame you can barely see. WARNING: Ethanol burns with a nearly invisible flame. A teacher only, a small amount in a glass. |  |
 | page-spit | frozen-ok | notebook page | Concentrated sulphuric acid + Water | The spit. Hint: Acid goes into water, never the other way round. WARNING: Concentrated acid gets very hot and spits. Teacher only, with goggles. |  |
@@ -502,7 +501,7 @@ Made by tools/table.mjs. frozen-ok: 506, fixed-in-round-4: 9.
 | shelf-univ | frozen-ok | bottle label | indicator | Universal indicator |  |
 | shelf-cabbage | frozen-ok | bottle label | indicator | Red cabbage juice |  |
 | shelf-starch | frozen-ok | bottle label | (C₆H₁₀O₅)ₙ | Starch solution |  |
-| wire-1 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a metal tap or a second wire changes that. |  |
+| wire-1 | fixed-in-round-4 | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a second wire, or a metal tap whose pipes are earthed, changes that. |  |
 | wire-2 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, no fuse -> harm 0 of 3, power stays on | Almost no shock. The earth wire carries nearly all of the fault, so the casing is close to earth voltage. But nothing has switched off, so the earth wire can overheat and the fault is still there. |  |
 | wire-5 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, no fuse -> harm 3 of 3, power stays on | Chappals did not help. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. That current can stop the heart. |  |
 | wire-8 | frozen-ok | electricity | rubber chappals, dry floor, touching a live and a neutral wire, cooler not earthed, no fuse -> harm 3 of 3, power stays on | A shock, and nothing trips. In through one hand and out through the other, across the chest and through the heart. That can stop the heart. |  |
