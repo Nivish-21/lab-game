@@ -30,7 +30,7 @@ export const ACTS={
   // something is burning: back, wide eyes, open hands up at shoulder height. Alarm, not a cheer
   fire:{hold:1.4,most:6,len:s=>1.2+s*1.3,keys:[[0,p({z:-.24,y:.05,nod:-.12,brow:1,lid:-.35,open:.5,smile:-.4,sho:.06,L:[-.78,1.22,.50],R:[.78,1.22,.50]})],[1.2,p({z:-.20,y:.02,brow:.8,lid:-.2,open:.15,smile:-.4,L:[-.72,.98,.58],R:[.72,.98,.58]})]],at:[]},
   // it is out: the back of a hand over the forehead, and a long breath
-  phew:{len:()=>3,keys:[[0,p({y:.02,tilt:.08,brow:.4,lid:.9,smile:.1,R:[-.22,1.50,.66],F:[-.24,.25,.42]})],[.55,p({y:.02,tilt:-.08,brow:.4,lid:.9,smile:.1,R:[.36,1.50,.62],F:[.30,.25,.40]})],[1.15,p({y:-.06,nod:.12,brow:.3,lid:1,smile:.3,open:.35,sho:-.12})],[2.1,p({y:.03,brow:.4,lid:.05,smile:.9})]],at:[[1.2,'sigh']]},
+  phew:{again:8,len:()=>3,keys:[[0,p({y:.02,tilt:.08,brow:.4,lid:.9,smile:.1,R:[-.22,1.50,.66],F:[-.24,.25,.42]})],[.55,p({y:.02,tilt:-.08,brow:.4,lid:.9,smile:.1,R:[.36,1.50,.62],F:[.30,.25,.40]})],[1.15,p({y:-.06,nod:.12,brow:.3,lid:1,smile:.3,open:.35,sho:-.12})],[2.1,p({y:.03,brow:.4,lid:.05,smile:.9})]],at:[[1.2,'sigh']]},
   // too bright to look at: head away, arm across the eyes, then spots
   flare:{hold:1.2,most:99,len:s=>1.9+s*1.2,keys:[[0,p({z:-.16,turn:.5,nod:.10,brow:-.6,lid:1,smile:-.5,R:[-.20,1.24,.68],F:[-.24,.07,.50]})],[1.35,p({z:-.10,turn:.15,brow:.7,lid:.1,smile:-.2,open:.12})]],at:[[1.45,'spots'],[1.6,'blink'],[2.0,'blink']]},
   // hugs himself and shivers slowly; a little blue, his breath showing
@@ -76,7 +76,18 @@ export const ACTS={
 };
 // the strongest fact wins; a weaker one waits, and plays only if it is still true
 // spills, cracks and the rest of the bench. What a page or an award brings waits until the reaction itself has been acted out
-export const RANK={crack:73,spill:72,refuse:65,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:45,odd:40};
+export const RANK={crack:73,spill:72,refuse:65,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:61,odd:40};
+// None of these while a harmful gas is in the air: they are pleased, amused or at ease, and beside a poison gas that is a lie
+export const HAPPY=new Set(['thumb','hooray','dance','laugh','clap','marvel','sweet','phew','pop','fizz','turn','know','gone','coat','peer','look','shrug','yawn']);
+// how he stands for as long as the gas is there, by its kind. again: seconds between the small signs. Nothing here that the gas's own source does not list
+export const GUARD={
+  cough:{again:4.2,sign:'cough',pose:p({z:-.20,turn:.16,nod:.06,brow:-.35,lid:.35,smile:-.6,R:[.16,.94,.74],F:[.05,-.25,.53]})},
+  dust:{again:5.5,sign:'cough',pose:p({z:-.14,turn:.12,brow:-.2,lid:.3,smile:-.4,R:[.16,.94,.74],F:[.05,-.25,.53]})},
+  sting:{again:3.4,sign:'blink',pose:p({z:-.28,turn:.42,brow:-.55,lid:.62,smile:-.8})},
+  tears:{again:4.0,sign:'tear',pose:p({z:-.24,turn:.24,brow:-.3,lid:.48,smile:-.6,R:[.06,.56,.70]})},
+  rotten:{again:9e9,sign:'',pose:p({z:-.20,tilt:-.08,brow:-.4,lid:.4,smile:-1,R:[.05,1.17,.60],F:[.02,-.20,.53]})},
+  numb:{again:3.6,sign:'blink',pose:p({z:-.26,brow:.85,lid:-.05,open:.18,smile:-.5,R:[.60,1.62,.42]})}, // the nose no longer warns him: a hand stays up for the teacher
+};
 // who waits: the strongest first, four at most, each name once
 export const line=(q,x)=>[...q.filter(p=>p.name!==x.name),x].sort((a,b)=>RANK[b.name]-RANK[a.name]).slice(0,4);
 // a pose at part of its size: half way back to how he stands

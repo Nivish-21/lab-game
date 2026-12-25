@@ -8,7 +8,7 @@ export function ofGas(a,n){ const l=levelOf(a,n), x=(name,strength=1)=>({name,st
 export const GASES=AIR.filter(a=>!HOLD.has('air-'+a.id)); // he is silent on a fact no reviewer has passed
 // something that happens on the bench, as an act. all: also the ones no reviewer has passed yet, only for looking at them on this Mac
 export function ofEvent(e,all){ const r=e.row||{}, x=(name,strength=1)=>DOES[name]&&(all||!HOLD.has('act-'+name))?[{name,strength}]:[];
-  if(e.t==='ignite') return e.fuel==='Mg'?x('flare'):x('fire');
+  if(e.t==='ignite') return e.fuel==='Mg'?x('flare'):x('fire',e.fuel==='S'?.45:1); // burning sulphur chokes: the alarm is short, the cough must come
   if(e.t==='pool') return x('fire');
   if(e.t==='doused') return e.ok>0?x('phew'):[]; // never after water that made it worse
   if(e.t==='ice'||e.t==='hot'||e.t==='steam') return x({ice:'cold'}[e.t]||e.t);
@@ -38,6 +38,9 @@ export function shows(r){ const made=Object.keys(r.makes||{}), used=Object.keys(
 export const hotNow=(s,was)=>heatedHot(s)||was&&s.T>COOL;
 export const heatedHot=s=>s.T>=HOT&&!!(s.burner||s.bath); // he sweats beside the flame or the bath, never at a warm glass alone
 export const steaming=s=>(s.flux?.steam||0)>0||(s.head.steam||0)>.05;
+// The air decides how he stands between acts. bad: the worst harmful gas above its own threshold, or null. A lid keeps a gas in, once what had already come out has had time to go.
+const WORST={rotten:5,cough:4,sting:3,tears:2,dust:1}, LID_HOLDS=6;
+export function badAir(glasses,gases=GASES){ let worst=null; for(const a of gases){ const n=glasses.reduce((m,v)=>m+(v.lid&&(v.life||0)-(v.lidAt??-99)>LID_HOLDS?0:(v.n[a.id]||0)+(v.head[a.id]||0)),0); if(n<a.from*(a.kind==='dust'?3.5:1)) continue; /* a thin haze of dust does not trouble him, a cloud of it does */ const b={gas:a.id,kind:a.kind,n,numb:a.kind==='rotten'&&n>=a.dizzy}; if(!worst||WORST[b.kind]>WORST[worst.kind]) worst=b; } return worst; }
 export const inAir=glasses=>GASES.flatMap(a=>ofGas(a,amountOf(glasses,a.id)));
 // a smell that a reaction gives off without a harmful gas behind it
 export const ofSmell=(r,all)=>{ const s=r.stink&&SMELLS.find(s=>r.stink.startsWith(s.smell)); return s&&!s.held&&(all||!HOLD.has('smell-'+s.smell.split(' ')[0]))?[{name:s.kind,strength:1}]:[]; };

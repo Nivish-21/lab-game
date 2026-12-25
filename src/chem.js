@@ -260,7 +260,7 @@ export function fight(v,how) {
   const f=v.fire; if (!f) return null; const [ok,why]=FIRES[f][how];
   if (how==='water' && v.fought===how) return null;
   v.fought=how; const res={t:'fight',how,fuel:f,ok,why};
-  if (how==='lid') { v.lid=true; v.air=1; }
+  if (how==='lid') { v.lid=true; v.air=1; v.lidAt=v.life||0; }
   else if (ok>0) { v.fire=null; if (how==='sand') { v.n={}; v.sand=1; v.messy=v.messy||'sand'; } else if (how==='water') v.T=Math.min(v.T,60); else v.T=Math.min(v.T,90); }
   v.ev.push(res);
   if (ok===-1 && how==='water') { slip(v,'splash',.3); if (f==='EtOH') v.ev.push({t:'pool',amount:1.2}); }

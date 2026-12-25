@@ -702,13 +702,13 @@ export const WORDS = {
 
 // What the air does to the assistant. Amounts are game measures: from is a whiff, green is the middle amount, dizzy is too much. Only where the source says so. says: what he does, read by the reviewers.
 export const AIR = [
-  {id:'H2S',kind:'rotten',from:.05,green:.25,dizzy:.75,says:'A whiff: he pinches his nose. More of it: he turns green, as if about to be sick, and never is. Too much: he lets go of his nose, puzzled, then goes dizzy, steps back and calls the teacher.'},
-  {id:'Cl2',kind:'cough',from:.05,dizzy:1.2,tears:1,says:'He coughs, his eyes water and he steps back. Too much: he feels sick and goes dizzy, then steps back and calls the teacher. Never green.'},
-  {id:'SO2',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. No tears. Never green, never dizzy.'},
-  {id:'HClg',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. No tears. Never green, never dizzy.'},
-  {id:'NH3g',kind:'sting',from:.05,says:'His head snaps back, his eyes squeeze shut and he pulls away. No cough, no tears. Never green, never dizzy.'},
-  {id:'I2g',kind:'tears',from:.05,tears:1,says:'His eyes water, he winces, steps back and puts a hand to his chest. No cough. Never green, never dizzy.'},
-  {id:'white',kind:'dust',from:.1,says:'White smoke is a fine dust. One cough, and he waves it away. No smell face, no tears. Never green, never dizzy.'},
+  {id:'H2S',kind:'rotten',from:.05,green:.25,dizzy:.75,says:'A whiff: he pinches his nose. More of it: he turns green, as if about to be sick, and never is. Too much: he lets go of his nose, puzzled, then goes dizzy, steps back and calls the teacher. For as long as the gas is there he keeps his nose pinched, or, when there is too much, keeps a hand up for the teacher. He does not smile.'},
+  {id:'Cl2',kind:'cough',from:.05,dizzy:1.2,tears:1,says:'He coughs, his eyes water and he steps back. Too much: he feels sick and goes dizzy, then steps back and calls the teacher. For as long as the gas is there he keeps his hand over his mouth, coughs now and then and does not smile. Never green.'},
+  {id:'SO2',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. For as long as the gas is there he keeps his hand over his mouth, coughs now and then and does not smile. No tears. Never green, never dizzy.'},
+  {id:'HClg',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. For as long as the gas is there he keeps his hand over his mouth, coughs now and then and does not smile. No tears. Never green, never dizzy.'},
+  {id:'NH3g',kind:'sting',from:.05,says:'His head snaps back, his eyes squeeze shut and he pulls away. For as long as the gas is there he stays turned away with his eyes narrowed and does not smile. No cough, no tears. Never green, never dizzy.'},
+  {id:'I2g',kind:'tears',from:.05,tears:1,says:'His eyes water, he winces, steps back and puts a hand to his chest. For as long as the gas is there his eyes go on watering and he does not smile. No cough. Never green, never dizzy.'},
+  {id:'white',kind:'dust',from:.1,says:'White smoke is a fine dust. One cough, and he waves it away. In a thick cloud of it he keeps his hand over his mouth and coughs now and then. No smell face, no tears. Never green, never dizzy.'},
 ];
 // What a thing on the bench makes him do. when: the fact that starts it. says: what he does, read by the reviewers
 export const HOT=44, COOL=40;
@@ -717,7 +717,7 @@ export const LOVELY=['CuNH3','FeSCN','I2st','AgM','PbI2X'];
 export const DOES={
   pop:{when:'hydrogen goes off with a small pop at a lit splint',says:'He jumps, then grins. No soot.'},
   fire:{when:'something catches fire, or a glowing splint relights',says:'He leans back with wide eyes and both hands up. He does not cheer.'},
-  phew:{when:'the fire is out: covered, or put out the right way',says:'He wipes his forehead and breathes out. Never when water has made the fire worse.'},
+  phew:{when:'the fire is out: covered, or put out the right way',says:'He wipes his forehead and breathes out. Never when water has made the fire worse, and never while a harmful gas is still in the air.'},
   flare:{when:'magnesium burns, or a metal glows as it reacts',says:'He turns away with his arm across his eyes, then blinks at the spots.'},
   cold:{when:'a glass is put in ice, or a mixture that takes in heat',says:'He hugs himself and shivers slowly, his face goes a little blue and his breath shows.'},
   hot:{when:`while the burner or the hot bath is on and the glass has reached ${HOT} °C`,says:'He leans back, tugs at his collar and sweats. No fan.'},
