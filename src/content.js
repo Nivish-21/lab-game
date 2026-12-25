@@ -714,3 +714,12 @@ export const SMELLS = [
   {smell:'pear drops',kind:'sweet',says:GOOD}, {smell:'toffee',kind:'sweet',says:GOOD}, {smell:'bread and beer',kind:'sweet',says:GOOD},
   {smell:'old hospital',kind:'odd',held:1,says:'A strange smell: he sniffs twice and looks puzzled.'},
 ];
+
+// How a gas looks. Only a gas with a colour of its own is drawn as a cloud. A gas with none is seen as bubbles, and its smell as a sign: thin wavy lines.
+const NONE='It has no colour, so no cloud is drawn.';
+export const GAS_LOOK = {
+  Cl2:{col:'#e6eda0',says:'A pale yellow-green cloud.'}, I2g:{col:'#8d50c6',says:'A purple cloud.'},
+  H2S:{says:NONE}, SO2:{says:NONE}, NH3g:{says:NONE}, HClg:{says:NONE}, CO2:{says:NONE}, H2:{says:NONE}, O2:{says:NONE}, fruit:{says:NONE}, sweet:{says:NONE},
+};
+// Not gases: drops or fine solids hanging in the air, which can be seen
+export const IN_AIR=['steam','white','smoke','rust'];

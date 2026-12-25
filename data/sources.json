@@ -16,5 +16,15 @@
  "air-NH3g": "https://www.cdc.gov/niosh/npg/npgd0028.html (irritated eyes, nose and throat, hard breathing; dizziness is not listed)",
  "smell-pear": "https://pubchem.ncbi.nlm.nih.gov/compound/8857 (ethyl ethanoate: ether-like, fruity odor)",
  "smell-toffee": "https://pubchem.ncbi.nlm.nih.gov/compound/8369 (maltol, which browned sugar gives off: caramel-like odor)",
- "smell-bread": "https://knowledge.carolina.com/timeless-tips/yeasts-in-the-classroom/ (the alcoholic odor of raw bread dough as yeast works)"
+ "smell-bread": "https://knowledge.carolina.com/timeless-tips/yeasts-in-the-classroom/ (the alcoholic odor of raw bread dough as yeast works)",
+ "look-Cl2": "https://www.cdc.gov/niosh/npg/npgd0115.html (\"Greenish-yellow gas\")",
+ "look-H2S": "https://www.cdc.gov/niosh/npg/npgd0337.html (\"Colorless gas\")",
+ "look-SO2": "https://www.cdc.gov/niosh/npg/npgd0575.html (\"Colorless gas\")",
+ "look-NH3g": "https://www.cdc.gov/niosh/npg/npgd0028.html (\"Colorless gas\")",
+ "look-HClg": "https://www.cdc.gov/niosh/npg/npgd0332.html (\"Colorless to slightly yellow gas\")",
+ "look-CO2": "https://www.cdc.gov/niosh/npg/npgd0103.html (\"Colorless, odorless gas\")",
+ "look-H2": "https://periodic-table.rsc.org/element/1/hydrogen (\"A colourless, odourless gas\")",
+ "look-O2": "https://periodic-table.rsc.org/element/8/oxygen (\"A colourless, odourless gas\")",
+ "look-I2g": "https://periodic-table.rsc.org/element/53/iodine (\"When heated, iodine sublimes to form a purple vapour\")",
+ "look-fruit": "https://www.cdc.gov/niosh/npg/npgd0260.html (ethyl ethanoate: \"Colorless liquid\"; the page does not speak of its vapour)"
 }

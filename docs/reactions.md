@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 594.
+Made by tools/table.mjs. frozen-ok: 605.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -533,6 +533,17 @@ Made by tools/table.mjs. frozen-ok: 594.
 | smell-toffee | frozen-ok | what the assistant acts out | smell: toffee | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://pubchem.ncbi.nlm.nih.gov/compound/8369 (maltol, which browned sugar gives off: caramel-like odor) |
 | smell-bread | frozen-ok | what the assistant acts out | smell: bread and beer | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://knowledge.carolina.com/timeless-tips/yeasts-in-the-classroom/ (the alcoholic odor of raw bread dough as yeast works) |
 | smell-old | frozen-ok | what the assistant acts out | smell: old hospital | A strange smell: he sniffs twice and looks puzzled. |  |
+| look-Cl2 | frozen-ok | how a gas is drawn | chlorine | A pale yellow-green cloud. | https://www.cdc.gov/niosh/npg/npgd0115.html ("Greenish-yellow gas") |
+| look-I2g | frozen-ok | how a gas is drawn | iodine vapour | A purple cloud. | https://periodic-table.rsc.org/element/53/iodine ("When heated, iodine sublimes to form a purple vapour") |
+| look-H2S | frozen-ok | how a gas is drawn | hydrogen sulphide | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0337.html ("Colorless gas") |
+| look-SO2 | frozen-ok | how a gas is drawn | sulphur dioxide | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0575.html ("Colorless gas") |
+| look-NH3g | frozen-ok | how a gas is drawn | ammonia | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0028.html ("Colorless gas") |
+| look-HClg | frozen-ok | how a gas is drawn | hydrogen chloride | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0332.html ("Colorless to slightly yellow gas") |
+| look-CO2 | frozen-ok | how a gas is drawn | carbon dioxide | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0103.html ("Colorless, odorless gas") |
+| look-H2 | frozen-ok | how a gas is drawn | hydrogen | It has no colour, so no cloud is drawn. | https://periodic-table.rsc.org/element/1/hydrogen ("A colourless, odourless gas") |
+| look-O2 | frozen-ok | how a gas is drawn | oxygen | It has no colour, so no cloud is drawn. | https://periodic-table.rsc.org/element/8/oxygen ("A colourless, odourless gas") |
+| look-fruit | frozen-ok | how a gas is drawn | fruity smell | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0260.html (ethyl ethanoate: "Colorless liquid"; the page does not speak of its vapour) |
+| look-sweet | frozen-ok | how a gas is drawn | caramel smell | It has no colour, so no cloud is drawn. |  |
 | word-bin | frozen-ok | word on screen | name of the tool that empties the glass in hand into the waste bin | Bin |  |
 | word-undo | frozen-ok | word on screen | button, five seconds after a glass is emptied: puts the contents back | Undo |  |
 | word-heat | frozen-ok | word on screen | heading over the tools Burner, Hot bath, Ice bath and Flame | Heat and cool |  |
