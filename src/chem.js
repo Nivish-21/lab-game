@@ -184,7 +184,7 @@ export function tick(v,dt) {
   for (let i=0;i<RUN.length;i++) { const r=RUN[i]; if (!(KEY[i]&&!(v.n[KEY[i]]>0)) && ready(v,r)) { if (run(v,r,dt)==='bang') return clear(v); } else if (v.clock[r.key||r.id]) v.clock[r.key||r.id]=Math.max(0,v.clock[r.key||r.id]-dt*2); }
   const rush=((v.flux.CO2||0)+(v.flux.H2||0)+(v.flux.O2||0))/dt; if (rush>.55 && vol(v)/v.cap>.55 && v.busy && !v.busy.move && !v.told.foam) { v.told.foam=1; slip(v,'foam',.1); }
   if (v.fire && v.lid) { v.air=(v.air??1)-dt*.9; if (v.air<=0 && FIRES[v.fire].lid[0]>0) { v.fire=null; v.ev.push({t:'out',how:'lid'}); } }
-  if (v.fire && !ROWS.some(r=>r.fire===v.fire && ready(v,r))) { v.fire=null; v.ev.push({t:'out',how:'wait'}); }
+  if (v.fire && !RUN.some(r=>r.fire===v.fire && ready(v,r))) { v.fire=null; v.ev.push({t:'out',how:'wait'}); }
   indicators(v,dt);
   if ((v.grown||0)>.25 && (v.fast||0)>v.grown*.6 && amt(v,'alumX')>.2 && !v.told.snow) { v.told.snow=1; found(v,'snow'); v.ev.push({t:'row',row:{id:'snow',...SAYS.snow}}); }
 }
