@@ -22,7 +22,8 @@ export function ofEvent(e,all){ const r=e.row||{}, x=(name,strength=1)=>DOES[nam
   return []; }
 // a line of the table, by what it makes, gives off and does. Never by its name or its words. Fire, bangs and smells come as events of their own
 const DRY=new Set(['smoke','white','rust']), gasesOf=r=>Object.keys(r.makes||{}).filter(s=>['g','v'].includes(SPECIES[s]?.p)&&!DRY.has(s)), MERRY=['CO2','CO2v','O2']; // v: a gas so heavy that it lies in the glass, chlorine for one
-function ofRow(r,x){ const gas=gasesOf(r), merry=gas.length>0&&gas.every(g=>MERRY.includes(g));
+function ofRow(r,x){ const nose=smellGas(r); if(nose&&!(r.makes||{})[nose.id]&&!r.fire&&!r.burn&&r.fuse===undefined&&!HOLD.has('air-'+nose.id)) return ofGas(nose,nose.from); // it stings although no gas is counted
+  const gas=gasesOf(r), merry=gas.length>0&&gas.every(g=>MERRY.includes(g));
   if(r.dye) return x('know'); if(r.fire) return x(r.fire==='Mg'?'flare':'fire',.6); if(r.hot) return x('fire',.6);
   if(r.pop) return x('pop'); if(r.glow) return x('flare',.7); if(r.relight||r.puff) return x('fire',.6);
   if(r.heat<0) return [...(merry?x('laugh'):[]),...x('cold')]; // the volcano: first the laugh, then the cold
@@ -49,10 +50,13 @@ const FUSES=RUN.filter(r=>r.fuse!==undefined), ALKALI=['NaM','KM','LiM'], EATEN=
 export function dangerIn(v,ruined){ const n=s=>v.n[s]||0;
   for(const r of FUSES){ const c=v.clock[r.key||r.id]; if(c>0) return {kind:'fuse',grave:1,k:Math.min(1,c/r.fuse)}; }
   if(v.fire&&!v.lid) return {kind:'fire',grave:1,k:0}; if(ALKALI.some(m=>n(m)>.01)&&(n('H2O')>.05||n('EtOH')>.05)) return {kind:'metal',grave:1,k:.2};
-  if(ruined||(v.head.smoke||0)>SMOKES) return {kind:'burnt',grave:0,k:0}; if(AIR.some(a=>a.kind!=='dust'&&v.born?.[a.id])) return {kind:'gas',grave:0,k:0}; // only just starting, still under its line
+  if(ruined||(v.head.smoke||0)>SMOKES||v.burner&&n('caramel')>.01&&v.T>205) return {kind:'burnt',grave:0,k:0}; if(AIR.some(a=>a.kind!=='dust'&&v.born?.[a.id])) return {kind:'gas',grave:0,k:0}; // only just starting, still under its line
   if(EATEN.some(m=>n(m)>.02)&&(v.flux?.H2||0)>0) return {kind:'eaten',grave:0,k:0}; return null; }
 const GRAVE=['eaten','gas','burnt','metal','fire','fuse'];
 export const danger=(glasses,ruined=()=>false,pool=false)=>[...glasses.map(v=>dangerIn(v,ruined(v))),pool?{kind:'fire',grave:1,k:0}:null].filter(Boolean).sort((a,b)=>GRAVE.indexOf(b.kind)-GRAVE.indexOf(a.kind)||b.k-a.k)[0]||null;
+// A bad smell that is on the screen is bad air for as long as it shows, even where the engine holds the gas dissolved (ammonia water over copper). The smell line itself names the gas
+export const smellGas=r=>r?.stink&&!r.nice?AIR.find(a=>r.stink.includes(SPECIES[a.id].name)):null;
+export const smellAir=r=>{ const a=smellGas(r); return a?{gas:a.id,kind:a.kind,n:a.from,numb:false,ill:false}:null; };
 export const inAir=glasses=>GASES.flatMap(a=>ofGas(a,amountOf(glasses,a.id)));
 // a smell that a reaction gives off without a harmful gas behind it
 export const ofSmell=(r,all)=>{ const s=r.stink&&SMELLS.find(s=>r.stink.startsWith(s.smell)); return s&&!s.held&&(all||!HOLD.has('smell-'+s.smell.split(' ')[0]))?[{name:s.kind,strength:1}]:[]; };
