@@ -350,7 +350,7 @@ export const ROWS = [
   {id:'el-i',power:1,needs:{I:2},min:{I:.1},makes:{I2:1,H2:1,OH:2},rate:.03,t:'Brown streams from one rod',why:'The current pulls electrons off iodide and sets iodine free.'},
   {id:'el-cu',power:1,needs:{Cu:1},min:{Cu:.08},makes:{CuM:1,Cu:1},rate:.03,t:'Copper grows on one rod',eq:'Cu²⁺ + 2e⁻ → Cu',why:'The current pushes electrons onto copper in the water, and it settles as metal. Copper is refined this way.'},
   {id:'el-ag',power:1,needs:{Ag:1},min:{Ag:.08},makes:{AgM:1,Ag:1},rate:.04,t:'Silver grows on one rod',why:'Silver plating is done this way.'},
-  {id:'el-salt',power:1,needs:{Cl:2},min:{Cl:.35},w:{H2O:.4},makes:{Cl2:1,H2:1,OH:2},rate:.05,t:'Salt water comes apart',eq:'2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂',why:'Chlorine leaves at one rod, hydrogen at the other, and caustic soda stays in the water.',danger:'Chlorine is a poison gas and the liquid is caustic. Fume cupboard only.',stink:'swimming pool: chlorine',book:'electro'},
+  {id:'el-salt',power:1,needs:{Cl:2},min:{Cl:.35},w:{H2O:.4},makes:{Cl2:1,H2:1,OH:2},rate:.05,t:'Salt water comes apart',eq:'2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂',why:'Chlorine leaves at one rod, hydrogen at the other, and caustic soda stays in the water.',danger:'Chlorine is a poison gas. The caustic soda in the water burns skin and eyes. Fume cupboard only. Goggles on.',stink:'swimming pool: chlorine',book:'electro'},
   {id:'el-water',power:1,needs:{H2O:1},w:{H2O:.4},ions:1,makes:{H2:1,O2:.5},rate:.05,t:'Water comes apart',eq:'2H₂O → 2H₂ + O₂',why:'With ions in it, water carries current. Hydrogen leaves at one rod and oxygen at the other.'},
   {id:'el-none',power:1,needs:{},w:{H2O:.4},noions:1,makes:{},delay:.5,t:'Hardly any current',why:'Pure water has almost no charged particles to carry it. Add salt. Sweaty skin carries current for the same reason.'},
 
@@ -445,7 +445,7 @@ export const BOOK = [
     ['na-water','Sodium meets water','A soft grey metal hates water',['sodium','water'],'Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection.'],
     ['k-water','Potassium meets water','Its bigger cousin is worse',['potassium','water'],'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen.'],
     ['li-water','Lithium meets water','The calm one of the family',['lithium','water']],
-    ['pop','Squeaky pop','Metal in acid. A teacher brings the flame.',['zinc','hcl','splint'],'Hydrogen burns. A teacher lights it, a little at a time.'],
+    ['pop','Squeaky pop','Metal in acid. A teacher brings the flame.',['zinc','hcl','splint'],'Hydrogen burns. A teacher lights it, from a small test tube held mouth down.'],
     ['mg','Blinding white','A shiny ribbon and a flame',['magnesium','splint'],'Burning magnesium is very bright. Teacher only, with eye protection; do not look straight at it.'],
     ['blue-flame','The flame you can miss','A flame you can barely see',['ethanol','splint'],'Ethanol burns with a nearly invisible flame. A teacher only, a small amount in a glass.'],
     ['spit','The spit','Acid goes into water, never the other way round.',['h2so4','water'],'Concentrated acid gets very hot and spits. Teacher only, with goggles.']]},
@@ -534,7 +534,7 @@ export const BOOK = [
     ['f-iron','Iron sparks','Loop: a grey powder',['iron','loop']]]},
 ];
 BOOK.push({g:'The wet floor',e:[
-    ['w-dry','Rubber only helps while everything stays dry: a wet floor, a second wire, or a metal tap whose pipes are earthed, changes that','Chappals on, everything dry.',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','A very dangerous way to stand','No chappals, one puddle',[]],
+    ['w-dry','Rubber only helps while everything stays dry: a wet floor, a second wire at a different voltage such as the neutral, or a metal tap whose pipes are earthed, changes that','Chappals on, everything dry.',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','A very dangerous way to stand','No chappals, one puddle',[]],
     ['w-tap','Chappals did not help','A metal tap can be another road to earth, if its pipes are earthed.',[]],['w-both','Nothing trips','A breaker cannot stop this one.',[]],['w-fuse','The fuse did nothing','A fuse guards the wire, not you.',[]],['w-rccb','A jolt, then off','Fit the box that counts what comes back',[]],['w-earth','You felt little or nothing, because the fault took the earth wire','Give the fault an easier road to earth than your body is.',[]]]});
 export const BOOK_IDS = BOOK.flatMap(g=>g.e.map(e=>e[0]));
 
@@ -572,7 +572,7 @@ export const REFUSE = [
   {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on zinc, magnesium, iron sulphide or hot iron gives off choking gas and spits. Acid goes into water, never the other way round.'},
   {id:'x-zn-s',dry:1,a:['ZnM','MgM'],b:['sulphur'],a2:['S','Smelt'],b2:['zinc','magnesium'],why:'Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns.'},
   {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O'],b:['ammonia'],a2:['NH3','CuNH3'],b2:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
-  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
+  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
 ];
 
 // What happens when you push it. why is what the caption says; the engine decides when.
