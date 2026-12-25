@@ -1,5 +1,5 @@
 // Writes every line of chemistry the game can say, for a chemist to read, with where each line stands. node tools/table.mjs [--json]
-import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {ROWS,SPECIES,FLAMES,REFUSE,FIRES,SLIPS,SAYS,CLUES,PAGE,CHEMICALS,AWARDS,WORDS,AIR,SMELLS,GAS_LOOK} from '../src/content.js'; import {trace,CHOICES,BIRD,RESCUE} from '../src/wire.js';
+import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {ROWS,SPECIES,FLAMES,REFUSE,FIRES,SLIPS,SAYS,CLUES,PAGE,CHEMICALS,AWARDS,WORDS,AIR,SMELLS,DOES,GAS_LOOK} from '../src/content.js'; import {trace,CHOICES,BIRD,RESCUE} from '../src/wire.js';
 const read=p=>{try{return JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));}catch{return {};}};
 export const SOURCES=read('../data/sources.json'); // where a line about history comes from
 export const REF=read('../data/refs.json');
@@ -20,6 +20,7 @@ export const lines=()=>{ const L=[];
   for(const p of Object.values(PAGE)) L.push({id:'page-'+p.id,from:'notebook page',text:p.mix.map(nam).join(' + '),says:`${p.name}${p.name.endsWith('?')?'':'.'} Hint: ${p.hint}${p.warn?(/[.?!]$/.test(p.hint)?' ':'. ')+'WARNING: '+p.warn:''}`});
   for(const c of CHEMICALS) L.push({id:'shelf-'+c.id,from:'bottle label',text:c.of||c.f,says:c.name});
   for(const a of AIR) L.push({id:'air-'+a.id,from:'what the assistant acts out',text:`${SPECIES[a.id].name} in the air, from ${a.from} of a measure${a.green?`; green from ${a.green}`:''}${a.dizzy?`; dizzy from ${a.dizzy}`:'; never dizzy'}. These amounts are the game's own settings, not measured ones`,says:a.says}); for(const s of SMELLS) L.push({id:'smell-'+s.smell.split(' ')[0],from:'what the assistant acts out',text:'smell: '+s.smell,says:s.says});
+  for(const k in DOES) L.push({id:'act-'+k,from:'what the assistant acts out',text:'when '+DOES[k].when,says:DOES[k].says});
   for(const k in GAS_LOOK) L.push({id:'look-'+k,from:'how a gas is drawn',text:SPECIES[k].name,says:GAS_LOOK[k].says});
   for(const k in WORDS) L.push({id:'word-'+k,from:'word on screen',text:WORDS[k][0],says:WORDS[k].slice(1).join(WORDS[k][1].endsWith('.')?' ':'. ')});
   const seen=new Set(); for(const guard of ['none','fuse','rccb'])for(const [stand] of CHOICES.stand.opts)for(const [hand] of CHOICES.hand.opts)for(const earth of [false,true]){const r=trace({stand,hand,earth,guard});if(!seen.has(r.id)){seen.add(r.id);L.push({id:r.id,from:'electricity',text:`${stand==='bare'?'bare feet, wet floor':'rubber chappals, '+stand+' floor'}, touching ${{cooler:'the faulty cooler',tap:'the faulty cooler and a metal tap',live:'a live wire',both:'a live and a neutral wire'}[hand]}, cooler ${earth?'earthed':'not earthed'}, ${guard==='none'?'no fuse':guard} -> harm ${r.harm} of 3, ${r.trip?'power cuts out':'power stays on'}`,says:`${r.title}. ${r.why}`});}}

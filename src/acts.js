@@ -20,10 +20,28 @@ export const ACTS={
   rotten:{len:()=>6.4,keys:[[0,p({z:-.2,y:.08,nod:-.2,brow:.6,lid:-.1,smile:-.6})],[.4,p({z:.06,tilt:-.12,brow:-.55,smile:-1,lid:.55,R:[.05,1.17,.60],F:[.02,-.20,.53],L:[-.92,1.0,.45]})],[2.3,p({x:.22,y:-.10,tilt:-.26,brow:.7,lid:-.1,smile:-.5,puff:1,R:[.72,.10,.70],L:[-.55,.10,.62]})],[2.95,p({x:.44,y:-.26,tilt:-.42,nod:.22,brow:.8,lid:.25,smile:-.6,puff:1,R:[.42,.86,.72],F:[.02,-.27,.52],L:[-.62,.10,.66]})],[4.5,p({x:.1,y:-.05,tilt:-.1,brow:.3,lid:.9,smile:-.5,puff:.25,R:[.55,.10,.66]})],[5.2,p({y:-.02,brow:.35,open:.28,smile:-.1,lid:.5})]],at:[[.45,'green'],[2.3,'gulp'],[3.15,'heave'],[3.75,'heave'],[4.5,'gulp'],[5.2,'sigh']],wave:[.5,2.2]},
   // the scent drifts to him, he does not go to it: one sniff that lifts his shoulders, then a long breath out that drops them, eyes shut, hands together, head rolling from side to side. It has to read on a phone from his outline
   sweet:{len:()=>6.2,keys:[[0,p({nod:-.10,brow:.6,lid:-.05,smile:.3})],[.45,p({y:.07,z:-.06,nod:-.30,tilt:.10,brow:.7,lid:1,smile:.8,sho:.09,L:[-.20,.74,.56],R:[.20,.74,.56]})],[2.0,p({y:-.03,z:-.06,nod:-.12,tilt:-.20,brow:.5,lid:1,smile:1,open:.12,sho:-.12,L:[-.17,.72,.58],R:[.17,.72,.58]})],[3.5,p({y:-.03,z:-.06,nod:-.10,tilt:.20,brow:.5,lid:1,smile:1,sho:-.12,L:[-.17,.72,.58],R:[.17,.72,.58]})],[5.0,p({y:.02,brow:.5,smile:1,lid:.05})]],at:[[.1,'wisp'],[.55,'sniff'],[1.0,'sparkle'],[2.05,'sigh']]},
+  // iodine vapour: the eyes water and the chest is tight. The source lists no cough
+  wince:{len:()=>3.1,keys:[[0,p({z:-.20,y:.05,nod:-.08,turn:.35,brow:-.6,lid:.85,smile:-.8})],[.5,p({z:-.20,nod:.10,turn:.2,brow:-.6,lid:1,smile:-.8,R:[.06,.56,.70]})],[1.9,p({z:-.24,turn:.1,brow:.3,lid:.4,smile:-.4,R:[.06,.56,.70]})]],at:[[.4,'tear']]},
+  // a fine white dust: one cough, one wave of the hand
+  dust:{len:()=>2.5,keys:[[0,p({z:-.12,turn:.3,brow:-.3,lid:.6,smile:-.4})],[.32,p({z:.05,nod:.24,brow:-.5,open:.7,smile:-.4,lid:1,R:[.16,.94,.74],F:[.05,-.25,.53]})],[.95,p({z:-.14,turn:.12,brow:.3,lid:.25,smile:-.2,L:[-.62,1.25,.55]})]],at:[[.42,'cough']],wave:[.95,2.0]},
+  // a small pop: a hop, the glasses jump, and then he likes it
+  pop:{len:()=>2.2,keys:[[0,p({y:.17,brow:1,lid:-.3,open:.4,smile:-.1,sho:.10,L:[-.56,.62,.55],R:[.56,.62,.55]})],[.26,p({y:-.04,brow:.8,lid:-.2,open:.25,smile:.1})],[.6,p({y:.05,brow:.5,lid:.05,smile:1})]],at:[[.02,'hop']]},
+  // something is burning: back, wide eyes, open hands up at shoulder height. Alarm, not a cheer
+  fire:{len:s=>1.2+s*1.3,keys:[[0,p({z:-.24,y:.05,nod:-.12,brow:1,lid:-.35,open:.5,smile:-.4,sho:.06,L:[-.78,1.22,.50],R:[.78,1.22,.50]})],[1.2,p({z:-.20,y:.02,brow:.8,lid:-.2,open:.15,smile:-.4,L:[-.72,.98,.58],R:[.72,.98,.58]})]],at:[]},
+  // it is out: the back of a hand over the forehead, and a long breath
+  phew:{len:()=>3,keys:[[0,p({y:.02,tilt:.08,brow:.4,lid:.9,smile:.1,R:[-.22,1.50,.66],F:[-.24,.25,.42]})],[.55,p({y:.02,tilt:-.08,brow:.4,lid:.9,smile:.1,R:[.36,1.50,.62],F:[.30,.25,.40]})],[1.15,p({y:-.06,nod:.12,brow:.3,lid:1,smile:.3,open:.35,sho:-.12})],[2.1,p({y:.03,brow:.4,lid:.05,smile:.9})]],at:[[1.2,'sigh']]},
+  // too bright to look at: head away, arm across the eyes, then spots
+  flare:{len:s=>1.9+s*1.2,keys:[[0,p({z:-.16,turn:.5,nod:.10,brow:-.6,lid:1,smile:-.5,R:[-.20,1.24,.68],F:[-.24,.07,.50]})],[1.35,p({z:-.10,turn:.15,brow:.7,lid:.1,smile:-.2,open:.12})]],at:[[1.45,'spots'],[1.6,'blink'],[2.0,'blink']]},
+  // hugs himself and shivers slowly; a little blue, his breath showing
+  cold:{len:()=>3.2,keys:[[0,p({y:-.05,sho:.10,nod:.08,brow:.5,open:.15,smile:-.5,lid:.2,shiver:2,L:[.30,.52,.55],R:[-.30,.56,.58]})],[2.5,p({y:-.02,brow:.4,smile:-.2,lid:.1,L:[.26,.48,.56],R:[-.26,.52,.58]})]],at:[[.15,'frost'],[.8,'breath'],[1.9,'breath'],[2.6,'thaw']]},
+  // warm work: leans back, a finger in the collar, beads on the forehead
+  hot:{len:()=>3.2,keys:[[0,p({z:-.18,y:.04,brow:.6,lid:-.1,smile:-.4})],[.35,p({z:-.12,nod:-.16,tilt:-.14,brow:.5,lid:.45,open:.22,smile:-.5,L:[-.15,.80,.56]})],[2.4,p({z:-.06,brow:.3,lid:.2,smile:.1})]],at:[[.25,'sweat']],wave:[.5,2.2,.06]},
+  // steam: a flinch, white glasses, then each glass wiped clear with a finger
+  steam:{len:()=>3.6,keys:[[0,p({z:-.26,y:.05,turn:.2,brow:.6,lid:.6,smile:-.5})],[.6,p({z:-.12,brow:.9,lid:0,smile:-.4,open:.12,tilt:.08})],[1.45,p({z:-.10,brow:.5,lid:.3,smile:-.2,R:[-.14,1.24,.68],F:[-.15,.04,.53]})],[2.1,p({z:-.10,brow:.5,lid:.3,smile:-.2,R:[.18,1.24,.68],F:[.17,.04,.53]})],[2.8,p({brow:.4,lid:.05,smile:.5})]],at:[[.12,'fog'],[1.75,'clearL'],[2.35,'clearR']]},
   // one more look, two small sniffs, a puzzled face at the player
   odd:{len:()=>3.6,keys:[[0,p({y:.05,z:.1,nod:-.12,brow:.5,lid:.3,smile:-.1})],[1.5,p({y:.05,z:.12,tilt:.24,nod:.02,brow:.8,lid:.05,smile:-.35})]],at:[[.3,'sniff'],[.8,'sniff']]},
 };
 // the strongest fact wins; a weaker one waits, and plays only if it is still true
-export const RANK={bang:100,dizzy:85,dulled:85,harm:80,sting:80,rotten:78,pinch:62,sweet:45,odd:40};
+export const RANK={bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:61,hot:60,cold:60,dust:50,sweet:45,odd:40};
 export function poseAt(name,t){ const k=ACTS[name].keys; let i=0; while(i<k.length-1&&t>=k[i+1][0]) i++; return k[i][1]; }
 export function choose(now,next,still=()=>true){ if(!now) return {play:next}; if(now.name==='rotten'&&next.name==='dulled') return {play:now,wait:next}; /* first the smell, then the head */ if(RANK[next.name]>RANK[now.name]&&!(now.name==='bang')) return {play:next}; return {play:now,wait:next}; }

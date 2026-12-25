@@ -707,7 +707,20 @@ export const AIR = [
   {id:'SO2',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. No tears. Never green, never dizzy.'},
   {id:'HClg',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. No tears. Never green, never dizzy.'},
   {id:'NH3g',kind:'sting',from:.05,says:'His head snaps back, his eyes squeeze shut and he pulls away. No cough, no tears. Never green, never dizzy.'},
+  {id:'I2g',kind:'tears',from:.05,tears:1,says:'His eyes water, he winces, steps back and puts a hand to his chest. No cough. Never green, never dizzy.'},
+  {id:'white',kind:'dust',from:.1,says:'White smoke is a fine dust. One cough, and he waves it away. No smell face, no tears. Never green, never dizzy.'},
 ];
+// What a thing on the bench makes him do. when: the fact that starts it. says: what he does, read by the reviewers
+export const HOT=44, COOL=40;
+export const DOES={
+  pop:{when:'hydrogen goes off with a small pop at a lit splint',says:'He jumps, then grins. No soot.'},
+  fire:{when:'something catches fire, or a glowing splint relights',says:'He leans back with wide eyes and both hands up. He does not cheer.'},
+  phew:{when:'the fire is out: covered, or put out the right way',says:'He wipes his forehead and breathes out. Never when water has made the fire worse.'},
+  flare:{when:'magnesium burns, or a metal glows as it reacts',says:'He turns away with his arm across his eyes, then blinks at the spots.'},
+  cold:{when:'a glass is put in ice, or a mixture that takes in heat',says:'He hugs himself and shivers slowly, his face goes a little blue and his breath shows.'},
+  hot:{when:`a glass being heated reaches ${HOT} °C`,says:'He leans back, tugs at his collar and sweats. No fan.'},
+  steam:{when:'steam comes off a glass',says:'He flinches back, his glasses fog up, and he wipes them. No smell face.'},
+};
 // Smells that no harmful gas stands behind, by the word the smell line begins with. held: no source yet, so he does not act it
 const GOOD='A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in.';
 export const SMELLS = [

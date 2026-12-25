@@ -1,20 +1,21 @@
 // The controller: what a finger does, what the engine says, and what the bench shows.
 import * as T from '../vendor/three.js';
 import * as C from './chem.js';
-import {GAS_LOOK,IN_AIR,CHEMICALS,SPECIES,SLIPS,FIRES,PAGE,REFUSE,SAYS,CLUES,FLAMES} from './content.js';
+import {AIR,GAS_LOOK,IN_AIR,CHEMICALS,SPECIES,SLIPS,FIRES,PAGE,REFUSE,SAYS,CLUES,FLAMES} from './content.js';
 import {Lab,mesh,MAT,kindOf,drawLabel,burner,tripod,iceBath,hotBath,splint,loopTool,burette,straw,stillHead,battery,funnel,lidTool,bucket,extinguisher,binTool,magnetTool,balloonTool} from './lab.js';
 import {Vessel,formGeo,solidMat,glassMat} from './glass.js';
 import {SmellLines,Particles,Blobs,Marks,Shards,flame,LIT,TIME,PUFF,SPARK,BUBBLE,TONGUE,DROP} from './fx.js';
 import {Helper} from './helper.js';
 import {WetFloor} from './wetfloor.js';
-import {ELECTRICITY,BLAST_FACE} from './rooms.js';
-import {GASES,amountOf,ofGas,levelOf,ofSmell,ofBang} from './feel.js';
+import {ELECTRICITY,BLAST_FACE,MORE_ACTS} from './rooms.js';
+import {GASES,amountOf,ofGas,levelOf,ofSmell,ofBang,ofEvent,hotNow,steaming} from './feel.js';
 import {keep as keepPhoto,awardLine,PW,PH} from './share.js';
 import * as snd from './sound.js';
 import * as ui from './ui.js';
 import {VERSION} from './version.js';
 import {HOLD} from './hold.js';
 const {S}=snd, {$}=ui, V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), R=Math.random, hexC=new T.Color(), DBG=new URLSearchParams(location.search).has('debug');
+const LOOKING=DBG&&new URLSearchParams(location.search).has('acts'), MORE=MORE_ACTS||LOOKING; // LOOKING: on this Mac, also the acts that wait for a reviewer
 const FACE=BLAST_FACE||DBG&&new URLSearchParams(location.search).has('blast');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -47,7 +48,7 @@ function heat(u,kind,n=1){ // burner, bath, ice or nothing
   if(kind&&u.heat!==kind){ if(kind==='burner'){ u.liftTo=u.kind==='tube'?.92:G.tripod.top-u.base+.03; bring(G.tripod,u.x,0,Z); bring(G.burner,u.x,0,Z,.42).then(()=>{S.thud();S.strike();}); if(u.kind==='tube')G.tripod.visible=true; } else { u.liftTo=kind==='ice'?.09:.09; bring(G[kind],u.x,0,Z,.4).then(()=>S.tink(.7)); } }
   if(!kind) u.liftTo=0;
   u.heat=kind;u.heatN=kind==='burner'?n:0;u.s.burner=u.heatN;u.s.ice=kind==='ice';u.s.bath=kind==='bath';
-  if(kind==='burner') G.burner.flame.set(1); repipe(); refresh(); }
+  if(kind==='ice') sees({t:'ice'}); if(kind==='burner') G.burner.flame.set(1); repipe(); refresh(); }
 function detach(u){ if(buretteOn===u){buretteOn=null;away(G.burette);} if(strawOn===u){strawOn=null;away(G.straw);} if(batteryOn===u){batteryOn=null;u.s.power=false;away(G.battery);} if(balloonOn?.u===u) letGo(true); if(lidOn===u) liftLid(); if(tubeOn?.a===u||tubeOn?.b===u) unplug(); if(stillOn?.a===u||stillOn?.b===u) unstill(); }
 function liftLid(){ if(!lidOn)return; lidOn.s.lid=false; lidOn=null; away(G.lid); S.lid(); refresh(); }
 let balloonOn=null; // {u, b: the gases in it, all, k: size}
@@ -176,7 +177,7 @@ function slipFx(u,e){ const W=SLIPS[e.kind]; if(!W) return; const t=TIME.value; 
 
 function drain(u,force){ const ev=u.s.ev; if(!ev.length) return; const list=ev.splice(0); let rowN=null, stamp=null, page=null; const s=u.s;
   for(const e of list) if(e.t==='page'){ const st=ui.foundPage(e); if(st&&(!stamp||st.ok)){stamp=st;page=e.id;} }
-  for(const e of list){ upset(e); switch(e.t){
+  for(const e of list){ upset(e); sees(e); if(e.t==='out'&&e.how==='lid') sees({t:'doused',ok:1}); switch(e.t){
     case 'row': { const r=e.row; if(r.fuse) u.bangKey=r.book||r.id; if(r.id==='ca-soda'&&!s.messy) s.ash=1; else if((r.id==='chalk-h'||r.id==='chalk-a')&&s.ash===1) s.ash=2; if(!rowN||(!rowN.book&&(r.book||!r.dull))||(page&&r.book===page)) rowN=r; if(r.stink){ stink(u,r); } if(r.ruin)u.ruined=1; react(r); break; }
     case 'bang': if(e.row.id==='metal-fire') ui.note({t:'Worse',why:e.row.why,bad:1,p:3}); bang(u,e.size); break;
     case 'flash': bang(u,e.size,true); break;
@@ -206,8 +207,8 @@ async function fight(how){ if(how==='water') wetFire=true; const u=U.find(o=>o.s
   if(how==='co2'){ await bring(G.co2,x-1.25,.02,top.z+.5,.32); S.co2(); lab.tween(1.3,()=>{for(let i=0;i<3;i++){hexC.set('#f4f8fa');P.emit(PUFF,x-.85,.75,top.z+.6,(top.x-x+.85)*2.2+R()*.5,(top.y-.75)*2+(R()-.3)*.5,-.8+(R()-.5)*.4,.9+R()*.6,.25,.9,hexC.r,hexC.g,hexC.b,.5,0,0,1.4);}}).then(()=>away(G.co2)); await lab.tween(.55,()=>{}); }
   if(how==='water'){ const h=lab.hands.find(h=>!h.job); S.splash(); for(let i=0;i<26;i++)P.emit(DROP,x+.6+(R()-.5)*.3,top.y+1.1,top.z+(R()-.5)*.3,-1.4+(R()-.5)*.6,-.6,(R()-.5)*.4,.8,.06+R()*.04,0,.75,.88,.94,.9,0,-9,0,1e3,.02); await lab.tween(.35,()=>{}); }
   const say=()=>ui.note({t:ok>0?(how==='lid'?'Covered':'It is out'):ok<0?'Worse':'Still burning',why:HOLD.has(`fire-${fuel}-${how}`)?'':why,bad:ok<=0,gold:ok>0,p:3});
-  if(onPool){ if(ok>0){pools=[];S.hiss();ui.save.n.covered+=how==='lid'&&!wetFire?1:0;helper.set('cheer',2);}else if(ok<0){p.wide=Math.min(2,p.wide*1.7);p.amt+=.7;S.whoosh();helper.set('duck',1);} say(); }
-  else if(u.s.fire===fuel){ if(how==='lid'){C.fight(u.s,'lid');u.s.ev=u.s.ev.filter(e=>e.t!=='fight');if(ok<=0){say();setTimeout(liftLid,900);}} else { C.fight(u.s,how); u.s.ev.forEach(upset); u.s.ev=u.s.ev.filter(e=>e.t!=='slip'); /* the fire's own line speaks, not 'poured too fast' */ if(ok>0){S.hiss();helper.set('cheer',1.8);} else if(ok===-1){for(let i=0;i<20;i++)spark(top.x,top.y,top.z,f.col,1.3);S.whoosh();helper.set('duck',1);} if(ok>-2)say(); drain(u); if(ok>0) u.lastFire=null; } }
+  if(onPool){ if(ok>0){pools=[];S.hiss();ui.save.n.covered+=how==='lid'&&!wetFire?1:0;sees({t:'doused',ok});helper.set('cheer',2);}else if(ok<0){p.wide=Math.min(2,p.wide*1.7);p.amt+=.7;S.whoosh();helper.set('duck',1);} say(); }
+  else if(u.s.fire===fuel){ if(how==='lid'){C.fight(u.s,'lid');u.s.ev=u.s.ev.filter(e=>e.t!=='fight');if(ok<=0){say();setTimeout(liftLid,900);}} else { C.fight(u.s,how); u.s.ev.forEach(upset); u.s.ev=u.s.ev.filter(e=>e.t!=='slip'); /* the fire's own line speaks, not 'poured too fast' */ if(ok>0){S.hiss();sees({t:'doused',ok});helper.set('cheer',1.8);} else if(ok===-1){for(let i=0;i<20;i++)spark(top.x,top.y,top.z,f.col,1.3);S.whoosh();helper.set('duck',1);} if(ok>-2)say(); drain(u); if(ok>0) u.lastFire=null; } }
   refresh(); for(const a of ui.newAwards()) setTimeout(()=>{S.award();ui.note({t:a.name,why:a.line,gold:1,p:3,share:awardLine(a.id),stamp:{ok:1,rank:4,label:'Award',line:'Added to your notebook'}});},1500); }
 
 // ---------- buttons over the tray for the glass in hand
@@ -280,8 +281,9 @@ let binAsk=false; function binStep(dt){ const ask=ready&&spent(act)&&!jobs.lengt
   const want=binOpen?1.9:held?1.25:ask?.35+.3*Math.max(0,Math.sin(TIME.value*5)):0; binSwing+=(want-binSwing)*(1-Math.exp(-dt*12)); G.bin.lid.rotation.x=-binSwing; }
 
 // ---------- what the assistant senses: the gases really in the air, four times a second
-const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='smoke') fume.show('#efece8',2.4); else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='sparkle'&&R()<.16){ const an=R()*6.28; hexC.set(R()<.5?'#ffd98a':'#ffc2d4'); P.emit(SPARK,p.x+Math.cos(an)*(.5+R()*.22),p.y+.12+Math.sin(an)*.42,p.z+.25,0,.16,0,.7+R()*.5,.15+R()*.10,-.1,hexC.r,hexC.g,hexC.b,1,1,0,.4); } };
-function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const now=()=>U.filter(u=>!u.gone).map(u=>u.s), G=now(); for(const a of GASES){ const n=amountOf(G,a.id), lv=levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6) felt[a.id]=0; if(lv<=was) continue; felt[a.id]=lv; const need=a.green||a.from, still=()=>amountOf(now(),a.id)>=need; for(const x of ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) helper.feel(x.name,x.strength,still,x.tears); } }
+const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='breath'){for(let i=0;i<5;i++)puff(p.x,p.y,p.z,'#f3f8fb',.34,.18,.18,1.1);} else if(k==='spots'){for(let i=0;i<5;i++){hexC.set('#ffffff');P.emit(SPARK,p.x-.45+R()*.9,p.y-.1+R()*.5,p.z+.1,0,.02,0,1.1,.10+R()*.05,0,hexC.r,hexC.g,hexC.b,.9,1,0,.2);}} else if(k==='smoke') fume.show('#efece8',2.4); else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='sparkle'&&R()<.16){ const an=R()*6.28; hexC.set(R()<.5?'#ffd98a':'#ffc2d4'); P.emit(SPARK,p.x+Math.cos(an)*(.5+R()*.22),p.y+.12+Math.sin(an)*.42,p.z+.25,0,.16,0,.7+R()*.5,.15+R()*.10,-.1,hexC.r,hexC.g,hexC.b,1,1,0,.4); } };
+function sees(e){ if(!MORE) return; for(const a of ofEvent(e,LOOKING)) helper.feel(a.name,a.strength); } // called before the older poses, which stand aside while an act plays
+function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const now=()=>U.filter(u=>!u.gone).map(u=>u.s), G=now(); if(MORE) for(const u of U){ if(u.gone) continue; const h=hotNow(u.s,u.wasHot), st=steaming(u.s); if(h&&!u.wasHot) sees({t:'hot'}); if(st&&!(u.steamT>TIME.value)) sees({t:'steam'}); u.wasHot=h; if(st) u.steamT=TIME.value+4; } /* steam that comes and goes is one spell of steam */ for(const a of LOOKING?AIR:GASES){ if(!MORE&&['tears','dust'].includes(a.kind)) continue; const n=amountOf(G,a.id), lv=levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6) felt[a.id]=0; if(lv<=was) continue; felt[a.id]=lv; const need=a.green||a.from, still=()=>amountOf(now(),a.id)>=need; for(const x of ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) helper.feel(x.name,x.strength,still,x.tears); } }
 
 // five seconds to change your mind: the glass comes back exactly as it was
 let kept=null, keptT=0; const copy=u=>{const {ev,...s}=u.s;return {s:{...structuredClone(s),burner:0,ice:false,bath:false,power:false,ev:[]},hasMyst:u.hasMyst,ruined:u.ruined,lastName:u.lastName,mystSpent};};
