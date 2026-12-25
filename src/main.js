@@ -32,7 +32,7 @@ let act=U[1]; const other=u=>U.filter(o=>o!==u&&!o.gone);
 // ---------- tools: one of each, and it moves to the glass you choose
 const tool=(mk)=>{const o=mk();o.visible=false;lab.scene.add(o);return o;};
 const G={burner:tool(burner),tripod:tool(tripod),ice:tool(iceBath),bath:tool(hotBath),splint:tool(splint),loop:tool(loopTool),burette:tool(burette),straw:tool(straw),battery:tool(battery),funnel:tool(funnel),lid:tool(lidTool),sand:tool(bucket),co2:tool(extinguisher)};
-G.magnet=tool(magnetTool); G.balloon=tool(balloonTool); G.flameB=tool(burner); G.splint.rotation.z=2.35; G.straw.rotation.z=-.28;
+G.magnet=tool(magnetTool); G.bung=tool(()=>mesh(new T.CylinderGeometry(1,.94,.16,32),MAT.cork)); G.balloon=tool(balloonTool); G.flameB=tool(burner); G.splint.rotation.z=2.35; G.straw.rotation.z=-.28;
 const bring=(o,x,y,z,dur=.34)=>{const n=o.v=(o.v||0)+1;o.visible=true;return lab.tween(dur,k=>{if(o.v===n)o.position.set(x,y+(1-k)*3.2,z+(1-k)*.6);});};
 const away=(o,dur=.3)=>{const p=o.position.clone(),n=o.v=(o.v||0)+1;return lab.tween(dur,(e,k)=>{if(o.v===n)o.position.set(p.x,p.y+k*k*4,p.z+k*.8);}).then(()=>{if(o.v===n)o.visible=false;});};
 let tubeOn=null, tubeMesh=null, stillOn=null, stillMesh=null, buretteOn=null, buretteKind='acid', strawOn=null, batteryOn=null, lidOn=null;
@@ -75,19 +75,21 @@ function useTool(id,down){ if(!ready) return; const u=act,s=u.s; ui.unhint(id); 
   if(id==='empty') return empty(u);
 }
 // a caption from the reviewed list; only its plain title until the line has passed
+// one card for the page and its explanation, the way a reaction does it
+const toldPage=(u,k,book)=>{ C.found(u.s,book); u.s.ev.push({t:'row',row:{id:k,...SAYS[k],book}}); drain(u,true); };
 const told=(k,p,o)=>ui.note({...SAYS[k],...(HOLD.has('say-'+k)?{why:'',danger:undefined}:{}),...o,p});
 async function useMagnet(u){ if(u.busy) return; if(C.isEmpty(u.s)){ui.note({t:'Nothing to pull',why:'The glass is empty.',p:1});return;} u.busy=1; if(balloonOn?.u===u) letGo(true); countTest(u); const p=mouthOf(u), g=G.magnet; await bring(g,p.x,p.y+.12,p.z,.34); S.thud(); const r=C.magnet(u.s);
   if(r.fe){ const at=u.m.surface(V3()); S.grain(); await lab.tween(.55,(e,k)=>{ for(let i=0;i<3;i++){hexC.set('#4b4d52');P.emit(DROP,at.x+(R()-.5)*u.m.radius,at.y+k*.2,at.z+(R()-.5)*.3,(R()-.5)*.2,2.2+R()*1.4,0,.5,.035,0,hexC.r,hexC.g,hexC.b,1,0,1.5);} g.fur.scale.setScalar(.01+k); }); S.tink(.6); helper.set('wow',1.6); }
-  drain(u,true); told(r.say,2); refresh(); await lab.tween(.8,()=>{}); await away(g); g.fur.scale.setScalar(.01); u.busy=0; }
+  if(r.say==='magnet') toldPage(u,'magnet','magnet'); else { drain(u,true); told(r.say,2); } refresh(); await lab.tween(.8,()=>{}); await away(g); g.fur.scale.setScalar(.01); u.busy=0; }
 function tieBalloon(u){ if(u.busy) return; if(tubeOn?.a===u) unplug(); if(stillOn?.a===u) unstill(); if(lidOn===u) liftLid(); if(strawOn===u||buretteOn===u) detach(u); balloonOn={u,b:{},all:0,k:0,side:0}; const g=G.balloon; g.v=(g.v||0)+1; g.visible=true; S.tink(.5); refresh(); }
 // off it comes: hydrogen goes up, carbon dioxide goes down, anything else is just put away
 function letGo(quiet){ const q=balloonOn; if(!q) return; balloonOn=null; const g=G.balloon, n=g.v=(g.v||0)+1, p=g.position.clone(), big=q.all>.3; refresh();
-  if(!big||quiet||!(q.up||q.down)){ away(g); return; } S.click(); if(q.up){ C.found(q.u.s,'balloon-h2'); drain(q.u,true); told('balloonUp',3); helper.set('cheer',2.4); } else told('balloonDown',2);
+  if(!big||quiet||!(q.up||q.down)){ away(g); return; } S.click(); if(q.up){ toldPage(q.u,'balloonUp','balloon-h2'); helper.set('cheer',2.4); } else told('balloonDown',2);
   const y0=p.y, floor=.12+.3*q.k; lab.tween(q.up?3:1.5,(e,k)=>{ if(g.v!==n) return; if(q.up) g.position.set(p.x+Math.sin(k*7)*.16,y0+k*k*6,p.z+.2*k); else { const f=Math.min(1,k*1.5); g.position.set(p.x+.55*k,Math.max(floor,y0-(y0-floor)*f*f),p.z+.75*k); g.rotation.z=-1.5*f; } }).then(()=>{ if(g.v===n&&q.up) g.visible=false; else if(g.v===n) setTimeout(()=>{if(g.v===n)away(g);},1800); }); }
 function balloonStep(dt){ const q=balloonOn; if(!q) return; const {u}=q, g=G.balloon, was=q.all; Object.assign(q,C.catchGas(u.s,q.b)); const pouring=jobs.some(j=>j.u===u&&j.st!=='out'); q.side+=((pouring?1:0)-q.side)*Math.min(1,dt*9); q.k+=(Math.min(1.12,Math.cbrt(q.all/C.FULL))-q.k)*Math.min(1,dt*5);
-  if(was<=.3&&q.all>.3){ if(q.down) C.found(u.s,'balloon-co2'); told('balloon',2); helper.set('wow',1.8); }
+  if(was<=.3&&q.all>.3){ if(q.down) toldPage(u,'balloon','balloon-co2'); else told('balloon',2); helper.set('wow',1.8); }
   if(q.all>C.FULL){ balloonOn=null; upset({t:'burst'}); g.v=(g.v||0)+1; g.visible=false; const p=g.position; for(let i=0;i<22;i++) spark(p.x,p.y+.4,p.z,'#e5402f',1.1); S.pop(); helper.set('duck',1); told('balloonPop',3); refresh(); } }
-function placeBalloon(){ const q=balloonOn; if(!q) return; const g=G.balloon, p=mouthOf(q.u), k=Math.max(.16,q.k); g.position.set(p.x+q.side*.75,p.y+q.side*.25,p.z); g.rotation.z=(1-Math.min(1,q.k*3))*1.1-q.side*.4+Math.sin(TIME.value*2.1)*.04*q.k; g.skin.scale.set(k,k*(1+.12*q.k),k); }
+function placeBalloon(){ const q=balloonOn; G.bung.visible=!!q; if(!q) return; const g=G.balloon, p=mouthOf(q.u), k=q.k, limp=Math.max(0,1-k*2.6), r=q.u.m.shape.mouth+.015; G.bung.scale.set(r,1,r); G.bung.position.set(p.x+q.side*.75,p.y+.02+q.side*.3,p.z); g.position.copy(G.bung.position).y+=.1; g.rotation.z=limp*1.75-q.side*.4+Math.sin(TIME.value*2.1)*.04*k; g.skin.scale.set(Math.max(.2,k),Math.max(.36,k*(1+.12*k)),Math.max(.11,k)); /* empty, it hangs flat over the edge */ }
 const mouthY=u=>u.base+u.liftTo+u.m.shape.h;
 const target=(u,dry)=>{const o=other(u);return (dry?o.filter(x=>C.vol(x.s)<.05):o.filter(x=>C.vol(x.s)>.05))[0]||o.find(x=>x.kind!=='tube')||o[0]||U.find(x=>x!==u);};
 function burKind(k){buretteKind=k;const a=act.s; const l=G.burette.liq; l.scale.y=1; refresh();}
@@ -169,7 +171,7 @@ function slipFx(u,e){ const W=SLIPS[e.kind]; if(!W) return; const t=TIME.value; 
   if(hot) for(let i=0;i<10;i++) puff(p.x,p.y,p.z,'#dfe6ea',.4,.5,1.1); hot?(S.hiss(),S.splash()):S.splash(); marks.put(u.x+(R()-.5)*.5,Z+.55,1.0+R()*.5,liquidHex(u.lk),0,.6); helper.set(hot?'duck':'wow',1.1); lab.shake=Math.max(lab.shake,.12); }
 
 function drain(u,force){ const ev=u.s.ev; if(!ev.length) return; const list=ev.splice(0); let rowN=null, stamp=null, page=null; const s=u.s;
-  for(const e of list) if(e.t==='page'){ const st=ui.foundPage(e); if(e.id==='milky'&&e.ok&&tubeOn?.b===u&&tubeOn.a.s.ash===2&&!tubeOn.a.s.messy){ui.save.n.chain++;ui.store();} if(st&&(!stamp||st.ok)){stamp=st;page=e.id;} }
+  for(const e of list) if(e.t==='page'){ const st=ui.foundPage(e); if(st&&(!stamp||st.ok)){stamp=st;page=e.id;} }
   for(const e of list){ upset(e); switch(e.t){
     case 'row': { const r=e.row; if(r.id==='ca-soda'&&!s.messy) s.ash=1; else if((r.id==='chalk-h'||r.id==='chalk-a')&&s.ash===1) s.ash=2; if(!rowN||(!rowN.book&&(r.book||!r.dull))||(page&&r.book===page)) rowN=r; if(r.stink){ stink(u,r); } react(r); break; }
     case 'bang': if(e.row.id==='metal-fire') ui.note({t:'Worse',why:e.row.why,bad:1,p:3}); bang(u,e.size); break;
@@ -228,7 +230,7 @@ const hintFor=id=>HOLD.has('clue-'+id)?'':CLUES[id];
 function sim(dt){ for(const j of [...jobs]) pourStep(j,dt); holdStep(dt); if(!holdC||holdC.k!=='blow') snd.level('boil',boilLvl,240);
   boilLvl=0; let fizz=0,fl=0; for(const u of U){ if(u.gone) continue; const s=u.s; if(u.shaking){ u.power=Math.min(1,u.power+dt*.42); u.shT=(u.shT||0)-dt; if(u.shT<=0){u.shT=.34;const h=C.act(s,'shake',u.power);} }
     C.tick(s,dt); if(s.busy||s.ev.length) u.saidSince=1; if(s.fire) u.lastFire=s.fire; drain(u); if(u.gone) continue; titreCheck(u);
-    if(tubeOn?.a===u){ const g=C.gasOf(s); let any=0; for(const k in g){any+=g[k];} if(any>0){ const b=tubeOn.b; if(k0(g,'NH3')&&C.refuse(b.s,'ammonia')){ui.note({t:'Not on this bench',why:C.refuse(b.s,'ammonia').why,bad:1,p:3});unplug();} else {const scaled={};for(const k in g)scaled[k]=g[k]*.95;C.add(b.s,scaled,1,{});b.s.depth=Math.max(b.s.depth||0,0);b.pipe=TIME.value;} } }
+    if(tubeOn?.a===u){ const g=C.gasOf(s); let any=0; for(const k in g){any+=g[k];} if(any>0){ const b=tubeOn.b; if(k0(g,'NH3')&&C.refuse(b.s,'ammonia')){ui.note({t:'Not on this bench',why:C.refuse(b.s,'ammonia').why,bad:1,p:3});unplug();} else {const scaled={};for(const k in g)scaled[k]=g[k]*.95;C.add(b.s,scaled,1,{});b.s.depth=Math.max(b.s.depth||0,0);b.pipe=TIME.value; if(s.ash===2&&!s.messy&&k0(g,'CO2aq')&&!b.s.chained&&b.s.pages.has('milky')&&C.amt(b.s,'CaCO3p')>.05&&C.verdict(b.s,'milky').ok){b.s.chained=1;ui.save.n.chain++;ui.store();b.s.ev.push({t:'chain'});} } } }
     if(stillOn?.a===u&&u.heat==='bath'===false){ const d=C.distil(s); if(d){ C.add(stillOn.b.s,d,1,{}); stillOn.got+=Object.values(d)[0]; stillOn.drip=TIME.value; if(stillOn.got>.45&&!stillOn.told){stillOn.told=1;C.found(s,'distil');s.ev.push({t:'row',row:{id:'distil',...(s.n.EtOH>.05?SAYS.distilE:SAYS.distil),book:'distil'}});} } }
     const lk=u.lk=C.look(s); if(u.hold!=null) lk.vol=u.hold; const f=s.flux; let gas=0; for(const k in f) if(k!=='steam'&&k!=='smoke'&&k!=='white') gas+=f[k]; lk.fizz=Math.min(1,gas/dt*2.2); lk.boil=s.boiled?1:Math.max(0,Math.min(.35,(s.T-82)/40))*(lk.vol>.1?1:0); if(s.boiled)boilLvl=Math.max(boilLvl,.16*(u.heatN===2?1.3:.8)); lk.glow=s.busy?.glow?1:0; lk.fast=(s.fast||0)/Math.max(.05,s.grown||0); fizz=Math.max(fizz,lk.fizz); if(s.fire){fl=1;if(!u.low&&s.fire==='EtOH'&&(s.n.EtOH||0)+(s.n.Ester||0)<.35&&!s.lid){u.low=1;ui.note({t:FIRES.EtOH.name,why:FIRES.EtOH.wait,p:2});}}else u.low=0;
     gasFx(u,f,dt,tubeOn?.a===u); if(u.quiet&&u.lastAdd&&TIME.value-u.lastAdd>1.15){ u.quiet=0; if(!s.busy&&Object.keys(s.added).length>1&&!u.saidSince) nothing(u); } }
