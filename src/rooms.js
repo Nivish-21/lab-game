@@ -2,8 +2,8 @@
 export const ELECTRICITY=false;
 // The sink and the waste jar beside the bin, and the rule for which one. Off: one bin takes everything, as before.
 export const DISPOSAL=true;
-// Share, Post on X and Post on Threads: off until the buttons and every preview picture have been seen in a browser.
-export const SHARING=false;
+// Share: the card with the picture, Copy, Post on X and Post on Threads. Off: no Share button anywhere.
+export const SHARING=true;
 // The new face after a blast (black with soot, wiped off with a sleeve). Off, the blast looks as it did before: smudges, hair on end, a peek over the bench.
 export const BLAST_FACE=true;
 // The next acts: pop, fire, relief, flare, cold, heat, steam, iodine vapour and white smoke. Off, he does what he did before.

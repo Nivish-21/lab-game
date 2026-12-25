@@ -4,6 +4,7 @@ import * as snd from './sound.js';
 import {HOLD} from './hold.js';
 import {fresh,read} from './saved.js';
 import {inPlay,SHARING} from './rooms.js';
+import {shareCard} from './sharecard.js';
 import {caption,picture,photo,lineOf,awardLine,POST} from './share.js';
 // the notebook shows and counts only the pages that reviewers have passed
 const AWARDS=ALL_AWARDS.filter(a=>!HOLD.has('award-'+a.id));
@@ -69,29 +70,26 @@ $('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dare
 
 // ---------- captions
 let cur=null,q=[],tm=0;
+const stays=n=>SHARING&&n.share?5000:n.p>2?3600:1900; // a card with a button on it stays long enough to reach the button
 export function note(n){ if(!n.t) return; // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
-  n.p??=2; const t=performance.now(); if(n.now){ if(cur&&!cur.bad&&cur.stamp&&t-cur.at<2500) q.push({...cur}); return show(n); } /* the answer to a tap never waits; a card it pushes aside comes back after it */ if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
+  n.p??=2; const t=performance.now(); if(n.now){ if(cur&&!cur.bad&&cur.stamp&&t-cur.at<2500) q.push({...cur}); return show(n); } /* the answer to a tap never waits; a card it pushes aside comes back after it */ if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,stays(cur)-(t-cur.at)));} return; } show(n); }
 function pump(){const n=q.shift();if(n)show(n);else hide();}
 function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp, sh=SHARING&&n.share&&word('share');
   e.innerHTML=`<h2><span>${esc(n.t)}</span>${s?`<b class="tag ${s.ok?'r'+s.rank:'luck'}">${s.ok&&s.label!=='Award'&&/^Page/.test(s.line)?'+1 ':''}${esc(s.label)}</b>`:''}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq&&!sh?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s&&!s.ok?`<div class="stamp luck"><span>${esc(s.line)}</span></div>`:''}${sh?`${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}<div class="ft">${shareBtn('card')}</div>`:''}`;
-  document.body.classList.add('noted'); document.documentElement.style.setProperty('--noteh',e.offsetHeight+'px'); clearTimeout(tm); tm=setTimeout(pump,q.length?3000:5200+((n.why||'').length+(n.danger||'').length)*32); }
+  document.body.classList.add('noted'); document.documentElement.style.setProperty('--noteh',e.offsetHeight+'px'); clearTimeout(tm); tm=setTimeout(pump,q.length?Math.max(3000,stays(n)):5200+((n.why||'').length+(n.danger||'').length)*32); }
 // WHAT THE PLAYER IS BEING SHOWN. The assistant reads this before he is pleased. card: a red care note. bad: a refusal, a mishap, a fire, a bad smell.
 let soon=null; export const expect=n=>{ if(n.danger||n.bad) soon={till:performance.now()+900,danger:!!n.danger,bad:!!n.bad}; }; // a card that is on its way counts already
 export function showing(){ const all=[cur&&$('#note').classList.contains('on')?cur:null,...q,soon&&performance.now()<soon.till?soon:null].filter(Boolean); return {card:!!$('#note.on .dg')||all.some(n=>n.danger),bad:!!$('#note.on.bad')||all.some(n=>n.bad)||smellBad&&$('#stink').classList.contains('on')||!!$('#ctl .fireh')}; }
 // the fire is out: a red card that spoke of it ('Worse') is no longer true, and goes
 export function overNow(){ q=q.filter(n=>!n.bad); if(cur?.bad) hide(); }
 export function hide(){cur=null;$('#note').classList.remove('on');document.body.classList.remove('noted');}
-$('#note').addEventListener('click',e=>{ const to=e.target.closest('[data-post]'); if(to){ if(cur?.share) post(to.dataset.post,cur.share); return; } if(e.target.closest('[data-share-one]')){ if(cur?.share){const s=cur.share;clearTimeout(tm);tm=setTimeout(pump,6000);shareOne(s);} return; } q=[];hide();});
+$('#note').addEventListener('click',e=>{ if(e.target.closest('[data-share-one]')){ if(cur?.share) openShare(cur.share); return; } q=[];hide();});
 // one tap: a picture of that moment and a caption made only of lines the reviewers passed
 const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-const shareBtn=key=>SHARING&&word('share')&&word('shareFound')&&word('shareIn')&&word('sharePlay')?`<button class="shr" data-share-one="${esc(key)}" >${SHARE}<span>${word('share')}</span></button>${['x','threads'].map(k=>word(k==='x'?'postX':'postThreads')).every(Boolean)?`<button class="shr" data-post="x" data-key="${esc(key)}">${word('postX')}</button><button class="shr" data-post="threads" data-key="${esc(key)}">${word('postThreads')}</button>`:''}`:'';
-const post=(k,s)=>{ snd.S.click(); window.open(POST[k](s),'_blank','noopener'); }, ofKey=k=>k.startsWith('award-')?awardLine(k.slice(6)):lineOf(k);
-let bench=null, sharing=false; export const setBench=f=>bench=f;
-let tt=0; const toast=t=>{ if(!t) return; const e=$('#toast'); e.textContent=t; e.showPopover?.(); e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{try{e.hidePopover?.();}catch{/* already closed */}},300);},1900); };
-export async function shareOne(s){ if(sharing) return; sharing=true; snd.S.click(); const text=caption(s), touch=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare; const copy=touch?null:navigator.clipboard?.writeText(text).then(()=>1,()=>0); // asked for at once, while the tap still counts
-  try{ const f=await picture(s,bench); if(touch&&navigator.canShare({files:[f]})){ try{await navigator.share({files:[f],text});return;}catch(e){if(e.name==='AbortError')return;console.warn(e);} }
-    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000); const ok=await(copy||navigator.clipboard.writeText(text).then(()=>1,()=>0)); ok?toast(word('copied')):cap('noCopy',{p:3}); }
-  catch(e){console.warn(e);cap('noCopy',{p:3});} finally{sharing=false;} }
+const shareBtn=key=>SHARING&&['share','shareFound','shareIn','sharePlay'].every(k=>word(k))?`<button class="shr" data-share-one="${esc(key)}">${SHARE}<span>${word('share')}</span></button>`:'';
+const ofKey=k=>k.startsWith('award-')?awardLine(k.slice(6)):lineOf(k);
+let bench=null; export const setBench=f=>bench=f;
+export const openShare=shareCard({word,caption,post:POST,draw:s=>picture(s,bench),click:()=>snd.S.click(),failed:()=>cap('noCopy',{p:3})});
 let st=0; let smellBad=false; export function stink(text,nice){ smellBad=!nice;const e=$('#stink');e.textContent=text[0].toUpperCase()+text.slice(1);e.classList.add('on');clearTimeout(st);st=setTimeout(()=>e.classList.remove('on'),4200);}
 
 // ---------- finding a page
@@ -128,7 +126,7 @@ export function book(version){ const tot=BOOK_IDS.length, aw=AWARDS.filter(a=>sa
    <div class="grp left"><h2>${word('stillToFind')}<span>${n}</span></h2>${n?`<p class="say">${word('tapLit')}</p>`:''}${left.map(g=>`<h3>${esc(g.g)}<span>${g.e.length}</span></h3>${g.e.map(([id])=>`<button class="pg no" data-pg="${id}"><span class="ths"><i class="qm">?</i></span><span><small>${esc(PAGE[id].hint)}</small></span></button>`).join('')}`).join('')}</div>
    <div class="grp"><h2>Awards<span>${aw}/${AWARDS.length}</span></h2><div class="aw">${AWARDS.map(a=>`<div class="${save.awards.includes(a.id)?'got':''}"><b>${esc(a.name)}</b><span>${esc(a.line)}</span>${save.awards.includes(a.id)?`<div class="ft">${shareBtn('award-'+a.id)}</div>`:''}</div>`).join('')}</div></div>`,
    e=>{if(sharing_(e))return;const o=e.target.closest('[data-open]');if(o){bookAt=inn.scrollTop;return page(o.dataset.open,version);}const p=e.target.closest('[data-pg]');if(p){const id=p.dataset.pg;closeSheet();if(id.startsWith('w-')){onWire();note({t:'Find this one here',why:PAGE[id].hint+'.',p:3});return;}find(id);}else if(e.target.closest('[data-share]'))shareBook();else if(e.target.closest('[data-about]'))about(version);}); }
-function sharing_(e){ const to=e.target.closest('[data-post]');if(to){post(to.dataset.post,ofKey(to.dataset.key));return true;}const o=e.target.closest('[data-share-one]');if(o){shareOne(ofKey(o.dataset.shareOne));return true;}return false; }
+function sharing_(e){ const o=e.target.closest('[data-share-one]'); if(o) openShare(ofKey(o.dataset.shareOne)); return !!o; }
 const find=id=>{const P=PAGE[id],s=save.pages[id];hint(P.mix);note({t:s?P.name:word('lit'),why:(s?'':WORDS.lit[2]+' ')+P.hint+(/[?.!]$/.test(P.hint)?'':'.'),danger:P.warn,p:3});};
 // one page of the notebook, to read again: the photograph taken when it was made, the line, the equation, the warning
 function page(id,version){ const P=PAGE[id], s=save.pages[id], l=lineOf(id); sheet(`<button data-back aria-label="Back to the notebook">‹</button><span>${esc(P.name)}</span>`,`<div class="one"><img alt="" hidden><div class="pad">${rankTag(s)}${s.clean?'':`<p class="how">${esc(word('seenHow'))}</p>`}${l.why?`<p class="ln">${esc(l.why)}</p>`:''}${l.eq?`<p class="eq">${esc(l.eq)}</p>`:''}${warnLine(l.danger)}<div class="names">${P.mix.map(m=>`<button data-lit>${th(m)}${esc(nameOf(m))}</button>`).join('')}</div><div class="ft">${shareBtn(id)}</div></div></div>`,

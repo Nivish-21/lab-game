@@ -1,7 +1,7 @@
 {
- "version": 27,
- "sum": "a84277d30c75",
- "lines": 683,
+ "version": 28,
+ "sum": "dfed272a20a9",
+ "lines": 684,
  "verdicts": [
   {
    "file": "GAME-TABLE-VERDICTS-6.json",
@@ -110,6 +110,10 @@
   {
    "file": "GAME-TABLE-BATCH-22-VERDICTS.json",
    "sha": "75f0e565dcf6"
+  },
+  {
+   "file": "GAME-TABLE-BATCH-23-VERDICTS.json",
+   "sha": "23232fa52698"
   }
  ]
 }

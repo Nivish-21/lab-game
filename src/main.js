@@ -377,7 +377,7 @@ $('#mystBtn').innerHTML=`<span>?</span><small>${ui.word('mystery')}</small>`; co
 $('#muteBtn').onclick=()=>{ui.save.mute=!ui.save.mute;snd.wake();snd.mute(ui.save.mute);ui.store();paintMute();}; snd.mute(ui.save.mute); paintMute();
 // Any button answers to a second finger while the first holds a bottle. A sheet that opens over the bench lets go of everything held.
 const letAllGo=()=>{ if(td)tup({type:'pointercancel',pointerId:td.pid}); if(drag)up({pointerId:drag.pid}); holdC=null; };
-secondFinger({own:e=>td?.pid===e.pointerId,after:()=>{ if($('#sheet').open) letAllGo(); }});
+secondFinger({own:e=>td?.pid===e.pointerId,after:()=>{ if(document.querySelector('dialog[open]')) letAllGo(); }});
 $('#bookBtn').onclick=()=>{ if(!ready||$('#sheet').open) return; snd.wake();S.click(); letAllGo(); ui.book(VERSION); };
 $('#mystBtn').onclick=()=>{snd.wake();S.click();openMyst();};
 
