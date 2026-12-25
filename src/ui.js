@@ -7,7 +7,7 @@ const AWARDS=ALL_AWARDS.filter(a=>!HOLD.has('award-'+a.id));
 const BOOK=ALL_BOOK.map(g=>({...g,e:g.e.filter(e=>!HOLD.has('page-'+e[0]))})).filter(g=>g.e.length), BOOK_IDS=BOOK.flatMap(g=>g.e.map(e=>e[0]));
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='do-not-mix-1';
-const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0},streak:0,clean:0,awards:[],mute:false,days:{},best:0,seen:false});
+const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0,chain:0},streak:0,clean:0,awards:[],mute:false,days:{},best:0,seen:false});
 export const save=(()=>{ try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.pages?{...fresh(),...s,n:{...fresh().n,...s.n}}:fresh();}catch{return fresh();} })();
 export const store=()=>{ try{localStorage.setItem(KEY,JSON.stringify(save));}catch{/* private window: the game still plays, it just forgets */} };
 
@@ -59,7 +59,7 @@ export function foundPage(e){ if(!PAGE[e.id]||HOLD.has('page-'+e.id)) return nul
   if(e.ok){ const first=!had.clean, up=had.clean&&e.score>had.score; if(first){save.clean++;setTimeout(()=>{const b=$('#bookBtn');b.classList.remove('up');void b.offsetWidth;b.classList.add('up');},700);} if(!e.id.startsWith('w-')) save.streak++; had.clean=1; had.score=Math.max(had.score||0,e.score); const rk=rankOf(e.score); if(first||up) s={ok:1,rank:rk,label:RANKS[rk].name,line:first?'Page':'Made from scratch, so the rank goes up'}; }
   else if(!had.clean) s={ok:0,label:'Seen',line:WHY[e.why](e)};
   store(); badge(); if(e.ok) dare(); return s; }
-export function newAwards(){ const got=AWARDS.filter(a=>!save.awards.includes(a.id)&&a.test(save)); if(got.length){save.awards.push(...got.map(a=>a.id));store();} return got; }
+export function newAwards(){ const got=AWARDS.filter(a=>!save.awards.includes(a.id)&&a.test(save,a)); if(got.length){save.awards.push(...got.map(a=>a.id));store();} return got; }
 const top=()=>rankOf(Math.max(1,...Object.values(save.pages).filter(p=>p.clean).map(p=>p.score||1)));
 export function badge(){$('#count').textContent=`${save.clean}/${BOOK_IDS.length}`;$('#rank').textContent=RANKS[save.clean?top():0].name;$('#bookBtn').setAttribute('aria-label',`Lab notebook: ${save.clean} of ${BOOK_IDS.length} found`);}
 
@@ -69,7 +69,7 @@ export function sheet(title,html,on){ inn.innerHTML=`<div class="sh"><h1>${title
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 export const closeSheet=()=>dlg.close();
 let onWire=()=>{}; export const wireRoom=f=>onWire=f;
-export function book(version){ const tot=BOOK_IDS.length, aw=save.awards.length;
+export function book(version){ const tot=BOOK_IDS.length, aw=AWARDS.filter(a=>save.awards.includes(a.id)).length;
   const pg=id=>{const P=PAGE[id],s=save.pages[id],c=s?.clean,rk=c?rankOf(s.score):0;return `<button class="pg${s?'':' no'}" data-pg="${id}"><span class="ths">${s?(P.mix.length?P.mix.slice(0,innerWidth<500?2:4).map(th).join(''):'<i class="qm">⚡</i>'):'<i class="qm">?</i>'}</span><span>${s?`<b>${esc(P.name)}</b>`:''}<small>${esc(s&&!c?'Seen by accident. Do it cleanly for the rank.':P.hint)}</small>${s&&P.warn?`<small class="wn">${esc(P.warn)}</small>`:''}</span>${c?`<span class="rk r${rk}">${RANKS[rk].name}</span>`:s?'<span class="rk luck">Seen</span>':''}</button>`;};
   sheet('Lab notebook',`<div class="stats"><div><b>${save.clean}/${tot}</b><span>clean pages</span></div><div><b>${save.streak}</b><span>in a row</span></div><div><b>${aw}/${AWARDS.length}</b><span>awards</span></div></div>
    <div class="pad"><p>A page counts when you make it cleanly: only what it needs, sensible amounts, nothing spilled. Tap a page and its bottles light up.</p><div class="row"><button class="big" data-share>Share my notebook</button><button class="big alt" data-about>About this lab</button></div></div>

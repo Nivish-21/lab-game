@@ -185,8 +185,8 @@ export const ROWS = [
   {id:'fes-h',needs:{FeS:1,H:2},makes:{Fe2:1,H2S:1},rate:.13,t:'Rotten eggs',eq:'FeS + 2HCl → FeCl₂ + H₂S',why:'Acid frees hydrogen sulphide, the same gas that rotting eggs give off.',danger:'It is poisonous, and at high levels you stop smelling it. Fume cupboard only.',stink:'rotten eggs: hydrogen sulphide',book:'h2s'},
 
   // --- metals and acid
-  {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen.',book:'metal-acid',danger:'Hydrogen burns. A teacher lights it, a little at a time.'},
-  {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid.',danger:'Hydrogen burns. A teacher lights it, a little at a time.',book:'metal-acid'},
+  {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen.',book:'metal-acid',danger:'Hydrogen burns. A teacher lights it, from a small test tube held mouth down.'},
+  {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid.',danger:'Hydrogen burns. A teacher lights it, from a small test tube held mouth down.',book:'metal-acid'},
   {id:'fe-h',needs:{FeM:1,H:2},makes:{Fe2:1,H2:1},rate:.05,t:'Iron fizzes slowly',eq:'Fe + 2HCl → FeCl₂ + H₂',why:'Iron is less eager than zinc, so the bubbles come slowly and the water turns faintly green.',book:'metal-acid'},
   {id:'mg-a',needs:{MgM:1,HAc:2},makes:{Mg:1,Ac:2,H2:1},rate:.12,t:'Magnesium in vinegar',why:'Weak acid, same gas: hydrogen, a little slower.',book:'metal-acid'},
   {id:'zn-a',needs:{ZnM:1,HAc:2},makes:{Zn:1,Ac:2,H2:1},rate:.015,t:'Zinc in vinegar',why:'A few lazy bubbles of hydrogen.'},
@@ -515,7 +515,7 @@ export const BOOK = [
     ['cold','It gets cold','A white salt that chills water',['kcl','water']],
     ['salt-pan','The salt pan','Boil salt water dry',['salt','water','burner']],
     ['violet','Violet vapour','Free the iodine, then warm it',['ki','peroxide','hcl','burner']],
-    ['distil','Clean water from ink','Boil it, and catch the steam',['cuso4','still']],
+    ['distil','Clean water from copper sulphate solution','Boil it, and catch the steam',['cuso4','still']],
     ['magnet','Unmix the mixture','Grey powder, yellow powder, one magnet',['iron','sulphur','magnet']]]},
   {g:'What one thing becomes',e:[
     ['fes','Iron takes sulphur','Heat a grey powder with a yellow one',['iron','sulphur','burner'],'Sulphur burns to choking gas. Fume cupboard only.'],
@@ -607,25 +607,23 @@ export const FIRES = {
 };
 
 // Awards. test gets the save: pages {id:{clean}}, and counts of things done.
+// An award says only what the pupil really did. pages: earned by clean pages; n: the number its line may name (tests hold both to the table).
+const byPages=(...pages)=>({pages,test:s=>pages.every(p=>s.pages[p]?.clean)});
 export const AWARDS = [
   {id:'first',name:'Hello, chemistry',line:'Your first clean result.',test:s=>s.clean>=1},
-  {id:'bang',name:'Eyebrows optional',line:'Survived three bangs.',test:s=>s.n.bang>=3},
-  {id:'streak',name:'Quiet bench',line:'Ten clean results in a row, not a drop spilled.',test:s=>s.streak>=10},
+  {id:'bang',name:'Eyebrows optional',line:'Survived three bangs.',n:3,test:(s,a)=>s.n.bang>=a.n},
+  {id:'streak',name:'Quiet bench',line:'Ten clean results in a row, with no fire, spill or bang.',n:10,when:'ten clean results in a row; any fire, spill, crack or bang starts the count again',test:(s,a)=>s.streak>=a.n},
   {id:'fire',name:'Fire marshal',line:'Covered a spirit fire and never touched the water.',test:s=>s.n.covered>=1},
-  {id:'flames',name:'Flame detective',line:'All six flame colours.',test:s=>['f-na','f-li','f-k','f-ca','f-cu','f-iron'].every(p=>s.pages[p]?.clean)},
-  {id:'salt',name:'Salt of the earth',line:'Metal and poison gas to salt, salt to baking soda, baking soda to soda ash.',test:s=>['salt-made','solvay','washing-soda'].every(p=>s.pages[p]?.clean)},
-  {id:'lime',name:'Full circle',line:'Limestone to quicklime to slaked lime and back to chalk.',test:s=>['quicklime','slaked','milky'].every(p=>s.pages[p]?.clean)},
-  {id:'stink',name:'Clear the room',line:'Every bad smell on the shelf.',test:s=>['h2s','so2','ammonia','hcl-gas','smoke'].every(p=>s.pages[p]?.clean)},
-  {id:'crystal',name:'Crystal keeper',line:'Grew blue crystals and alum crystals, and left them alone.',test:s=>['crystals','blue-crystals'].every(p=>s.pages[p]?.clean)},
-  {id:'chain',name:'Clean chain',line:'Soda ash to chalk, chalk to gas, gas to milky limewater.',test:s=>['chalk','marble','milky'].every(p=>s.pages[p]?.clean)},
+  {id:'flames',name:'Flame detective',line:'All five flame colours.',n:5,...byPages(...FLAMES.filter(f=>!f.sparks).map(f=>f.book))},
+  {id:'salt',name:'Salt of the earth',line:'Watched salt and baking soda made, then heated baking soda to soda ash yourself.',...byPages('salt-made','solvay','washing-soda')},
+  {id:'lime',name:'Full circle',line:'Marble to quicklime to slaked lime, then back to chalk with carbon dioxide.',...byPages('quicklime','slaked','milky')},
+  {id:'crystal',name:'Crystal keeper',line:'Grew alum crystals and blue crystals, and left them alone.',...byPages('crystals','blue-crystals')},
+  {id:'chain',name:'Clean chain',line:'Soda ash to chalk with calcium chloride, chalk to gas with acid, gas to milky limewater.',when:'done as one chain: the chalk just made in a glass meets acid there, and the gas tube carries that gas into limewater until it turns milky',test:s=>s.n.chain>=1},
   {id:'drop',name:'Steady hand',line:'Stopped a titration on the very drop.',test:s=>!!s.pages.endpoint?.clean},
-  {id:'grounded',name:'Grounded',line:'Every page of the wet floor.',test:s=>BOOK_IDS.filter(p=>p.startsWith('w-')).every(p=>s.pages[p]?.clean)},
-  {id:'mystery',name:'Label maker',line:'Named three mystery bottles.',test:s=>s.n.mystery>=3},
-  {id:'week',name:'Seven labels',line:'Named the mystery bottle seven days in a row.',test:s=>(s.best||0)>=7},
+  {id:'mystery',name:'Label maker',line:'Named three mystery bottles.',n:3,test:(s,a)=>s.n.mystery>=a.n},
+  {id:'week',name:'Seven labels',line:'Named the mystery bottle seven days in a row.',n:7,test:(s,a)=>(s.best||0)>=a.n},
   {id:'one',name:'One look',line:'Named the mystery bottle of the day with a single test and no wrong guess.',test:s=>Object.values(s.days||{}).some(d=>d.t===1&&!d.w)},
-  {id:'air',name:'Party supplies',line:'Filled a balloon that sinks and a balloon that floats.',test:s=>['balloon-co2','balloon-h2'].every(p=>s.pages[p]?.clean)},
-  {id:'worm',name:'Certified bookworm',line:'A Bookworm result. Please drink some water.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=5)},
-  {id:'ency',name:'From scratch',line:'Made the ingredients, then made the thing.',test:s=>Object.values(s.pages).some(p=>p.clean&&p.score>=6)},
+  {id:'air',name:'Party supplies',line:'Filled a balloon that sinks and a balloon that floats.',...byPages('balloon-co2','balloon-h2')},
 ];
 
 // Everything else the game says about chemistry, kept here so that the reviewers read it too.

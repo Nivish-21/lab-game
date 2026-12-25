@@ -169,12 +169,12 @@ function slipFx(u,e){ const W=SLIPS[e.kind]; if(!W) return; const t=TIME.value; 
   if(hot) for(let i=0;i<10;i++) puff(p.x,p.y,p.z,'#dfe6ea',.4,.5,1.1); hot?(S.hiss(),S.splash()):S.splash(); marks.put(u.x+(R()-.5)*.5,Z+.55,1.0+R()*.5,liquidHex(u.lk),0,.6); helper.set(hot?'duck':'wow',1.1); lab.shake=Math.max(lab.shake,.12); }
 
 function drain(u,force){ const ev=u.s.ev; if(!ev.length) return; const list=ev.splice(0); let rowN=null, stamp=null, page=null; const s=u.s;
-  for(const e of list) if(e.t==='page'){ const st=ui.foundPage(e); if(st&&(!stamp||st.ok)){stamp=st;page=e.id;} }
+  for(const e of list) if(e.t==='page'){ const st=ui.foundPage(e); if(e.id==='milky'&&e.ok&&tubeOn?.b===u&&tubeOn.a.s.ash===2&&!tubeOn.a.s.messy){ui.save.n.chain++;ui.store();} if(st&&(!stamp||st.ok)){stamp=st;page=e.id;} }
   for(const e of list){ switch(e.t){
-    case 'row': { const r=e.row; if(!rowN||(!rowN.book&&(r.book||!r.dull))||(page&&r.book===page)) rowN=r; if(r.stink){ stink(u,r); } react(r); break; }
+    case 'row': { const r=e.row; if(r.id==='ca-soda'&&!s.messy) s.ash=1; else if((r.id==='chalk-h'||r.id==='chalk-a')&&s.ash===1) s.ash=2; if(!rowN||(!rowN.book&&(r.book||!r.dull))||(page&&r.book===page)) rowN=r; if(r.stink){ stink(u,r); } react(r); break; }
     case 'bang': if(e.row.id==='metal-fire') ui.note({t:'Worse',why:e.row.why,bad:1,p:3}); bang(u,e.size); break;
     case 'flash': bang(u,e.size,true); break;
-    case 'ignite': if(!pools.length) wetFire=false; S.whoosh(); if(e.whoosh){jet(mouthOf(u),'#6f9bff',.9);helper.set('duck',.9);} u.burnT=TIME.value; refresh(); break;
+    case 'ignite': streak0(); if(!pools.length) wetFire=false; S.whoosh(); if(e.whoosh){jet(mouthOf(u),'#6f9bff',.9);helper.set('duck',.9);} u.burnT=TIME.value; refresh(); break;
     case 'slip': slipFx(u,e); break;
     case 'crack': { S.crack(); const W=SLIPS[e.kind]; ui.note({t:W.t,why:W.why,bad:1,p:3}); streak0(); const et=(e.lost.EtOH||0)>.25&&(e.fire||e.burner); if(et&&!e.fire&&!pools.length) wetFire=false; smash(u,u.m.surface(V3()),.3); helper.set('wow',1.6); if(et) poolFire(u,1.4); break; }
     case 'pool': poolFire(u,e.amount); break;
@@ -301,7 +301,7 @@ function drawWire(){ import('./wire.js').then(({CHOICES})=>{ const s=wf.state; $
 $('#wire').addEventListener('click',e=>{ snd.wake(); const b=e.target.closest('[data-k]'); if(b&&!wireBusy){ S.click(); const v=b.dataset.v; wf.set({...wf.state,[b.dataset.k]:v==='true'?true:v==='false'?false:v}); drawWire(); } else if(e.target.closest('.sw')&&!wireBusy) switchOn(); });
 async function switchOn(){ const {trace,RESCUE}=await import('./wire.js'); const r=trace(wf.state); wireBusy=1; drawWire(); ui.hide(); S.click(); S.thud(); wf.run(r); await lab.tween(Math.max(.3,wf.hitAt+.05),()=>{}); let buzz=null; if(r.harm){ wf.shock(r.harm); buzz=S.buzz(r.trip?.35:1.7); lab.shake=calm?0:.18*r.harm; if(navigator.vibrate&&!calm)navigator.vibrate(r.trip?60:[80,40,80,40,160]); streak0(); } await lab.tween(r.trip?.35:r.harm?1.7:1.5,()=>{}); if(r.trip){ S.trip(); wf.trip(); }
   const st=r.page?ui.foundPage({id:r.page,ok:true,score:PAGE[r.page].score}):null; const hush=HOLD.has(r.id); ui.note({t:hush?(r.harm?'A shock':'No shock'):r.title,why:hush?'':r.why,bad:r.harm>1,gold:!r.harm,p:3,stamp:st,danger:r.harm>1&&!HOLD.has('wire-rescue')?RESCUE:undefined}); if(st)S.page(); wf.shock(0); if(r.trip||r.harm) wf.off(); else setTimeout(()=>{if(wf.res===r&&!wireBusy)wf.off();},1500); for(const a of ui.newAwards()) setTimeout(()=>{S.award();ui.note({t:a.name,why:a.line,gold:1,p:3,stamp:{ok:1,rank:4,label:'Award',line:'Added to your notebook'}});},2600); wireBusy=0; drawWire(); }
-async function tapWire(x,y){ if(!wf) return; const q=wf.bird.getWorldPosition(V3()).project(lab.cam), bx=(q.x+1)/2*innerWidth, by=(1-q.y)/2*innerHeight; if(Math.hypot(x-bx,y-by)<56){ const {BIRD}=await import('./wire.js'); const st=ui.foundPage({id:BIRD.page,ok:true,score:1}); S.chirp(); ui.note({t:BIRD.title,why:BIRD.why,stamp:st,gold:!!st,p:3}); if(st)S.page(); } }
+async function tapWire(x,y){ if(!wf) return; const q=wf.bird.getWorldPosition(V3()).project(lab.cam), bx=(q.x+1)/2*innerWidth, by=(1-q.y)/2*innerHeight; if(Math.hypot(x-bx,y-by)<56){ const {BIRD}=await import('./wire.js'); const st=ui.foundPage({id:BIRD.page,ok:true,score:1}); S.chirp(); ui.note({t:BIRD.title,why:HOLD.has('wire-bird')?'':BIRD.why,stamp:st,gold:!!st,p:3}); if(st)S.page(); } }
 
 // ---------- opening: a lump of sodium, a beaker of water, a spotlight
 let ready=false, introDone=0, intro=null, held=null;

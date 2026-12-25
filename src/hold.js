@@ -1,2 +1,2 @@
 // Lines that no reviewer has passed yet. The game stays silent on them. Written by tools/freeze.mjs.
-export const HOLD=new Set(["say-magnet","say-magnetFe","say-magnetFeS","say-magnetNo","say-balloon","say-balloonUp","say-balloonDown","say-balloonPop","say-tube","say-still","say-noFilter","award-first","award-bang","award-streak","award-fire","award-flames","award-salt","award-lime","award-stink","award-crystal","award-chain","award-drop","award-grounded","award-mystery","award-week","award-one","award-air","award-worm","award-ency","page-balloon-co2","page-balloon-h2","page-magnet"]);
+export const HOLD=new Set(["mg-h","zn-h","award-streak","award-flames","award-salt","award-lime","award-crystal","award-chain","page-distil","wire-bird"]);
