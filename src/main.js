@@ -4,7 +4,7 @@ import * as C from './chem.js';
 import {AIR,GAS_LOOK,IN_AIR,CHEMICALS,SPECIES,SLIPS,FIRES,PAGE,REFUSE,SAYS,CLUES,FLAMES} from './content.js';
 import {Lab,mesh,MAT,kindOf,drawLabel,burner,tripod,iceBath,hotBath,splint,loopTool,burette,straw,stillHead,battery,funnel,lidTool,bucket,extinguisher,binTool,magnetTool,balloonTool} from './lab.js';
 import {Vessel,formGeo,solidMat,glassMat} from './glass.js';
-import {SmellLines,Particles,Blobs,Marks,Shards,flame,LIT,TIME,PUFF,SPARK,BUBBLE,TONGUE,DROP} from './fx.js';
+import {SmellLines,Particles,Blobs,Marks,Shards,flame,LIT,TIME,PUFF,WHITE,SPARK,BUBBLE,TONGUE,DROP} from './fx.js';
 import {Helper} from './helper.js';
 import {WetFloor} from './wetfloor.js';
 import {ELECTRICITY,BLAST_FACE,MORE_ACTS} from './rooms.js';
@@ -152,7 +152,7 @@ function moveJobs(dt){ let any=0; for(let i=0;i<jobs.length;i++){ const j=jobs[i
   snd.level('pour',any?.05+.09*Math.min(2,any):0,600+any*420); const drag=jobs.find(j=>j.held&&j.st==='pour'); const M=$('#meter'); if(drag&&drag.c.liq){ const q=lab.project(mouthOf(drag.u),V3()); M.style.left=Math.min(innerWidth-24,q.x+58)+'px'; M.style.top=(q.y-60)+'px'; const f=Math.min(1,drag.flow/2.6); M.firstElementChild.style.height=f*100+'%'; M.className='on'+(drag.flow>1.65?' fast':''); } else M.className=''; }
 
 // ---------- pictures for what the engine reports
-const puff=(x,y,z,col,a=.4,size=.4,vy=.55,life=2.4,lit=1)=>{hexC.set(col).multiplyScalar(lit);P.emit(PUFF,x+(R()-.5)*.15,y,z+(R()-.5)*.12,(R()-.5)*.25,vy*(.7+R()*.6),(R()-.5)*.15,life*(.7+R()*.6),size*(.7+R()*.6),size*.8,hexC.r,hexC.g,hexC.b,a,0,0,.6);};
+const puff=(x,y,z,col,a=.4,size=.4,vy=.55,life=2.4,kind=PUFF)=>{hexC.set(col);P.emit(kind,x+(R()-.5)*.15,y,z+(R()-.5)*.12,(R()-.5)*.25,vy*(.7+R()*.6),(R()-.5)*.15,life*(.7+R()*.6),size*(.7+R()*.6),size*.8,hexC.r,hexC.g,hexC.b,a,0,0,.6);};
 const spark=(x,y,z,col,p=1)=>{hexC.set(col);const a=R()*6.28,u=R();P.emit(SPARK,x,y,z,Math.cos(a)*u*1.7*p,(1+R()*2.6)*p,Math.sin(a)*u*1.3*p,.35+R()*.8,.05+R()*.05,0,hexC.r*1.5,hexC.g*1.5,hexC.b*1.5,1,1,-6,.5,1e3,.03);};
 function jet(p,col,n){ hexC.set(col); for(let i=0;i<16+n*30;i++) P.emit(SPARK,p.x+(R()-.5)*.2,p.y,p.z+(R()-.5)*.2,(R()-.5)*1.4,1.5+R()*3.4*n,(R()-.5)*1.1,.12+R()*.32,.22+R()*.4*n,.6,hexC.r,hexC.g,hexC.b,.8,1,0,2); lab.flash.color.set(col); lab.flash.intensity=18+40*n; lab.flash.position.set(p.x,p.y+.3,p.z+.4); }
 let slow=1, dimT=0;
@@ -257,7 +257,7 @@ function gasFx(u,f,dt,piped){ const m=u.m,p=mouthOf(u),lk=u.lk,wet=lk.vol>.15; l
   if(wet&&lk.boil>.1) for(let i=0;i<(lk.boil>.9?(u.heatN===2?6:3):1);i++) if(R()<.75) bubble(u,.05+R()*.07*lk.boil);
   if(piped){ if(n>0){const b=tubeOn.b;for(let i=0;i<Math.min(3,n/dt*7);i++){const e=tubeMesh.userData.end;P.emit(BUBBLE,e.x+(R()-.5)*.06,e.y,e.z+(R()-.5)*.06,0,.8,0,2,.05+R()*.05,.02,1,1,1,.9,0,0,.3,b.base+b.lift+b.m.level-.01);}} return; }
   if(stillOn?.a!==u&&f.steam>0&&R()<Math.min(1,f.steam/dt*2.4+.15)) puff(p.x,p.y+.03,p.z,'#dfe6ea',.20,.32,.7,1.9);
-  for(const k in f){ const col=GAS_LOOK[k]?.col||(IN_AIR.includes(k)&&SPECIES[k].col); if(!col||k==='steam') continue; const q=f[k]/dt; const c=Math.min(3,q*(k==='white'||k==='smoke'||k==='rust'?6:5)); for(let i=0;i<c;i++) if(R()<c-i) puff(p.x,p.y,p.z,col,k==='white'?.5:.42,.42,.55,3.2,k==='white'?1.3/Math.max(.3,lab.dim):1); }
+  for(const k in f){ const col=GAS_LOOK[k]?.col||(IN_AIR.includes(k)&&SPECIES[k].col); if(!col||k==='steam') continue; const q=f[k]/dt; const c=Math.min(3,q*(k==='white'||k==='smoke'||k==='rust'?6:5)); for(let i=0;i<c;i++) if(R()<c-i) puff(p.x,p.y,p.z,col,k==='white'?.5:.42,.42,.55,3.2,k==='white'?WHITE:PUFF); }
   const cl=u.s.n.Cl2; if(cl>.03){const y=u.base+u.lift+m.level+R()*.55*Math.min(1,cl+.4);hexC.set(GAS_LOOK.Cl2.col);P.emit(PUFF,p.x+(R()-.5)*m.shape.r(.4),y+.1,p.z+(R()-.5)*.4,0,.02,0,1.6,.46,.1,hexC.r,hexC.g,hexC.b,.34*Math.min(1,cl+.4),0,0,1);}
   const b=u.s.busy; if(b?.move==='foam'||b?.move==='gush'||b?.move==='froth'||(u.s.n.soap>.2&&n/dt>.12)){ const c=b?.move==='foam'?7:2; for(let i=0;i<c;i++){const a=R()*6.28,rr=m.shape.mouth*.6*R();blobs.spawn(p.x+Math.cos(a)*rr,p.y-(b?.move==='foam'?.25:.05),p.z+Math.sin(a)*rr,Math.cos(a)*(.3+R()*.7),(b?.move==='froth'?.6:3.1)+R()*2.2,Math.sin(a)*(.3+R()*.7),(b?.move==='foam'?.13:.08)+R()*.13,b?.move==='gush'?'#f6d889':u.s.n.I2>.004||b?.id==='paste'?'#fff1d0':'#ffffff');} if(b?.move==='foam'&&R()<.3)puff(p.x,p.y+.5,p.z,'#e8eef0',.25,.5,.8); }
   if(b?.move==='snake') snake(u,dt); }
