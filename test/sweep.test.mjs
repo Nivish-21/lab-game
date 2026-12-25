@@ -83,3 +83,20 @@ test('water from the bottle on a fire gets the fire\'s own line, and fuel on a f
   assert.match(m, /if\(!\(wetted&&e\.kind==='splash'\)\) slipFx/);
   assert.match(m, /function binStep\(dt\)\{ if\(\$\('#bin'\)\.classList\.contains\('on'\)!==U\.some/, 'the panel follows the hand');
 });
+test('a refusal works both ways round, for every two bottles', () => {
+  const no = (a, b) => { const v = C.newVessel('beaker'); C.add(v, chem[a].give, 1, {id: a}); for (let i = 0; i < 10; i++) C.tick(v, .05); return !!C.refuse(v, b); };
+  const oneWay = [];
+  for (const a of ids) for (const b of ids) if (a < b && no(a, b) !== no(b, a)) oneWay.push(a + ' and ' + b);
+  assert.deepEqual(oneWay, []);
+});
+test('permanganate in hydrochloric acid warns of chlorine, and a boiled enzyme does nothing', () => {
+  assert.match(watch(['kmno4', 'hcl']).said.find(s => s.id === 'mn-cl')?.row.danger || '', /poison gas/);
+  assert.ok(watch(['potato', 'peroxide']).said.some(s => s.id === 'potato'));
+  const v = C.newVessel('beaker');
+  for (const id of ['potato', 'water']) C.add(v, chem[id].give, 1, {id});
+  v.burner = 2; for (let i = 0; i < 400; i++) C.tick(v, .05);
+  v.burner = 0; v.T = 25; v.ev.length = 0;
+  C.add(v, chem.peroxide.give, 1, {id: 'peroxide'});
+  for (let i = 0; i < 60; i++) C.tick(v, .05);
+  assert.ok(!v.ev.some(e => e.t === 'row' && e.row.id === 'potato'));
+});

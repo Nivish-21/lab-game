@@ -74,6 +74,7 @@ function ready(v,r,act) {
   if (r.fire && v.fire!==r.fire) return false;
   if (r.burner && !v.burner || r.hard && v.burner<2) return false;
   if (r.power && !v.power || r.nopower && v.power) return false;
+  if (r.raw && v.cooked) return false; // heat has spoiled the enzyme
   if (r.gassed!==undefined && !!v.co2!==!!r.gassed) return false;
   if ((r.ions||r.noions) && !!r.ions!==ions(v)) return false;
   if (r.minT!==undefined && v.T<r.minT) return false;
@@ -162,6 +163,7 @@ function run(v,r,dt) {
 
 // o.id: which bottle. o.fast: poured in a rush.
 export function add(v,give,scale=1,o={}) {
+  if (give.yeast||give.Potato) v.cooked=0; // a fresh piece
   const wet=(give.H2O||0)*scale, any=wet+(give.EtOH||0)*scale+(give.HAcL||0)*scale+(give.H2SO4c||0)*scale;
   if (v.T>300 && any>.03) { crack(v,'crackCold'); return; }
   if (o.id) { collapse(v); v.added[o.id]=(v.added[o.id]||0)+scale; if (DYES.includes(o.id)) { if (v.added[o.id]>2.01 && !v.told.strong) { v.told.strong=1; slip(v,'strong'); } if (DYES.filter(d=>v.added[d]).length>1 && !v.told.muddy) { v.told.muddy=1; slip(v,'muddy'); } } }
@@ -190,6 +192,7 @@ export function tick(v,dt) {
   const hard=v.burner>1; v.life=(v.life||0)+dt;
   if (v.burner) v.T+=(V>.06 ? (hard?17:9)/Math.max(.8,V*.45) : hard?150*(1-v.T/1080):60*(1-v.T/420))*dt;
   if (v.bath) v.T+=(74-v.T)*dt*.28;
+  if (v.T>68) v.cooked=1;
   if (v.ice) { if (v.T>300) return crack(v,'crackCold'); v.T+=(3-v.T)*dt*.22; }
   if (hard && v.T>620 && isEmpty(v)) return crack(v,'crackDry');
   if (!v.burner && !v.ice && !v.bath) v.T+=(AMBIENT-v.T)*dt*(V>.06?.075:.25);
@@ -238,7 +241,7 @@ export function flameTest(v) {
 export function gasOf(v) { // the gas a tube would carry off, and what it becomes in water
   const m={CO2:'CO2aq',NH3g:'NH3',H2S:'H2Saq',SO2:'SO2aq',HClg:'HClaq'}; const out={}; for (const g in v.flux) if (m[g]) out[m[g]]=(out[m[g]]||0)+v.flux[g]; return out;
 }
-export function clear(v) { v.n={}; v.spent=0; v.co2=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
+export function clear(v) { v.n={}; v.cooked=0; v.spent=0; v.co2=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
 
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }

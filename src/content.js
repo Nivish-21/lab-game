@@ -336,6 +336,7 @@ export const ROWS = [
   {id:'mn-h2s',needs:{MnO4:2,H2Saq:5,H:6},makes:{Mn:2,Sp:5},dull:1,t:'Purple vanishes',why:'Hydrogen sulphide turns into fine sulphur.'},
   {id:'mn-i-h',needs:{MnO4:1,I:5,H:8},makes:{Mn:1,I2:2.5},t:'Purple turns brown',why:'Permanganate takes electrons from iodide and sets brown iodine free.'},
   {id:'mn-i',needs:{MnO4:2,I:6},makes:{MnO2:2,I2:3,OH:8},rate:.3,t:'Purple turns brown',why:'Permanganate takes electrons from iodide and sets brown iodine free.'},
+  {id:'mn-cl',needs:{MnO4:2,Cl:10,H:16},min:{H:.3,Cl:.3},w:{H2O:.4},un:{Fe2:.02,H2O2:.02,I:.02,SO2aq:.02,H2Saq:.02},makes:{Mn:2,Cl2:5},rate:.03,t:'A little chlorine leaves',eq:'2MnO₄⁻ + 10Cl⁻ + 16H⁺ → 2Mn²⁺ + 5Cl₂ + 8H₂O',why:'Permanganate takes electrons from the chloride in the acid.',danger:'Chlorine is a poison gas. Fume cupboard only. Goggles on.',stink:'swimming pool: chlorine'},
   {id:'mn-heat',needs:{KMnO4s:2},dry:1,minT:200,makes:{O2:1,MnO2s:1,K2MnO4s:1},rate:.08,t:'Crackling oxygen',eq:'2KMnO₄ → K₂MnO₄ + MnO₂ + O₂',why:'Hot permanganate breaks up, crackles and gives off oxygen. Try a splint.',book:'o2-made',danger:'Hot permanganate can set fire to anything that burns. In a real lab only a teacher heats it, behind a screen.'},
   {id:'i2-starch',needs:{I2:1},w:{starch:.1},maxT:75,makes:{I2st:1},t:'Blue-black',why:'Iodine slips inside the coils of the starch. This is how you find starch in a potato.',book:'starch'},
   {id:'i2st-hot',needs:{I2st:1},minT:75,makes:{I2:1},rate:.3,t:'The blue fades when hot',why:'Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back.'},
@@ -361,9 +362,9 @@ export const ROWS = [
   {id:'bened-h',needs:{Bened:1,H:2},makes:{Cu:1},t:'Blue reagent gives blue copper(II) ions in acid',why:'',dull:1},
   {id:'biuret-h',needs:{Biuret:1,H:2},makes:{Cu:1},t:'Blue reagent gives blue copper(II) ions in acid',why:'',dull:1},
   {id:'biuret',needs:{Biuret:1,protein:.5},makes:{BiuP:1},rate:.4,t:'Blue turns violet',why:'Copper holds on to the links that join a protein together. Violet means protein.',danger:'The reagent holds caustic soda, which burns skin and eyes. Goggles on.',book:'biuret'},
-  {id:'ferment',needs:{sugarAq:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',eq:'C₁₂H₂₂O₁₁ + H₂O → 4C₂H₅OH + 4CO₂',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
-  {id:'ferment-g',needs:{glucose:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
-  {id:'potato',needs:{H2O2:1},w:{Potato:.1},makes:{O2:1},rate:.16,move:'froth',t:'The potato foams',eq:'2H₂O₂ → 2H₂O + O₂',why:'An enzyme in the potato, catalase, breaks peroxide into water and oxygen. Your blood has it too.',book:'catalase'},
+  {id:'ferment',raw:1,needs:{sugarAq:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',eq:'C₁₂H₂₂O₁₁ + H₂O → 4C₂H₅OH + 4CO₂',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
+  {id:'ferment-g',raw:1,needs:{glucose:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
+  {id:'potato',raw:1,needs:{H2O2:1},w:{Potato:.1},makes:{O2:1},rate:.16,move:'froth',t:'The potato foams',eq:'2H₂O₂ → 2H₂O + O₂',why:'An enzyme in the potato, catalase, breaks peroxide into water and oxygen. Your blood has it too.',book:'catalase'},
 
   // --- plaster
   {id:'plaster-set',needs:{Plaster:1},w:{H2O:.2},makes:{Gypsum:1},rate:.14,delay:1.5,heat:9,t:'It sets hard',eq:'2CaSO₄·½H₂O + 3H₂O → 2CaSO₄·2H₂O',why:'Water goes back into the crystals and they lock together. It warms a little as it sets.',danger:'A thick lump gets hot enough to burn skin. Never put your hand in setting plaster.',book:'plaster'},
@@ -575,7 +576,7 @@ export const REFUSE = [
   {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on zinc, magnesium, iron sulphide or hot iron gives off choking gas and spits. Acid goes into water, never the other way round.'},
   {id:'x-zn-s',dry:1,a:['ZnM','MgM'],b:['sulphur'],a2:['S','Smelt'],b2:['zinc','magnesium'],why:'Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns.'},
   {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O','Ag2CO3','AgI','AgSCN','Ag2CrO4'],b:['ammonia','nh4cl'],a2:['NH3','CuNH3','ZnNH3','NH4','NH4Cls'],b2:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
-  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
+  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','Smelt','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
 ];
 
 // What happens when you push it. why is what the caption says; the engine decides when.
