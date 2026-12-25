@@ -605,10 +605,10 @@ export const FIRES = {
 // Emptying a glass. The first line whose substances are in the glass decides. to: where it goes; away: only a teacher clears it. DRAIN: the acidity a drain takes, as pH.
 // The words show when a glass is held over the wrong place: t is the card's title, why its one line.
 export const DRAIN=[4.5,10.5];
-// The only things a sink or a bin may take. Whatever is not named here, or above, goes in the jar: when in doubt, it is kept.
-export const HARMLESS=['H2O','H','OH','Na','K','Ca','Cl','SO4','NO3','HCO3','CO3','Ac','HAc','CO2aq','HClaq','SO2aq','CaCO3p','CaCO3','CaSO4','Gypsum','Plaster','NaCls','KCls','NaHCO3s','Na2CO3s','Na2CO3X','sugar','sugarAq','caramel','C','glucose','syrup','protein','starch','soap','yeast','Potato','cabbage','phph','litmus','univ','CO2v'];
+// The only things a sink or a bin may take, in small amounts. Allowed is not harmless: acid and alkali stand here because the acidity line and the boiled-dry line catch them first. Whatever is not named here, or above, goes in the jar.
+export const ALLOWED=['H2O','H','OH','Na','K','Ca','Cl','SO4','NO3','HCO3','CO3','Ac','HAc','CO2aq','CaCO3p','CaCO3','CaSO4','Gypsum','Plaster','NaCls','KCls','NaHCO3s','Na2CO3s','Na2CO3X','sugar','sugarAq','caramel','C','glucose','syrup','protein','starch','soap','yeast','Potato','cabbage','phph','litmus','univ','CO2v'];
 // Boiled dry, a thing is judged by what it is and not by being dry: an alkali still burns, a nitrate still feeds a fire.
-export const NOT_DRY=['OH','H','HAc','HClaq','SO2aq','NO3'];
+export const NOT_DRY=['OH','H','HAc','NO3','phph','univ','litmus']; // the three indicators are drops in alcohol or water, and bare drops are not for a bin
 export const BITS=['CaCO3','Potato','C','Gypsum','Plaster'];
 export const WASTE=[
   {id:'Pb',to:'jar',sp:['Pb','PbOH4','PbI2aq','PbOH2','PbCl2','PbSO4','PbCO3','PbSCN2','PbI2','PbS','PbCrO4','PbM','PbI2X'],t:'Lead goes in the waste jar',why:'Lead is poisonous and builds up in living things. None of it may go down a drain or into a bin.'},
@@ -632,10 +632,10 @@ export const WASTE=[
   {id:'pair',to:'away',t:'Not in any of these',why:'Shut up in a jar, this mix can heat up, catch fire or burst it. In a real lab only a teacher clears it.'},
   {id:'fuel',to:'jar',t:'Fuel goes in a waste jar of its own',why:'Ethanol catches fire easily, so this lab keeps it out of the drain, even thinned with water.'},
   {id:'caustic',to:'jar',t:'Caustic goes in a dry waste jar of its own',why:'An alkali boiled dry still burns skin and eyes.'},
-  {id:'ask',to:'jar',t:'When in doubt, the waste jar',why:'Schools differ on this one. Nobody guesses with a drain: it is kept in the jar until someone who knows has looked.'},
+  {id:'ask',to:'jar',t:'When in doubt, a waste jar of its own',why:'Schools differ on this one. Nobody guesses with a drain: it is kept until someone who knows has looked.'},
   {id:'acid',to:'jar',t:'Too acid for the sink',why:'School drains take only what is close to neutral. Neutralise it first, with a teacher, or use a waste jar for acids.'},
   {id:'base',to:'jar',t:'Too alkaline for the sink',why:'School drains take only what is close to neutral. Neutralise it first, with a teacher, or use a waste jar for alkalis.'},
-  {id:'dry',to:'bin',t:'Dry, and safe for the bin in small amounts',why:'Solids can block a sink.'}, {id:'dryJar',to:'bin',t:'Dry, and safe for the bin in small amounts',why:'The waste jar is for what can do harm.'},
+  {id:'dry',to:'bin',t:'Solids, safe for the bin in small amounts once any liquid is poured off',why:'They can block a sink.'}, {id:'dryJar',to:'bin',t:'Solids, safe for the bin in small amounts once any liquid is poured off',why:'The waste jar is for what can do harm.'},
   {id:'wet',to:'sink',t:'Safe for the sink in small amounts',why:'Wash it away with plenty of water. A bin is for dry things.'}, {id:'wetJar',to:'sink',t:'Safe for the sink in small amounts',why:'Wash it away with plenty of water. The waste jar is for what can do harm.'},
 ];
 

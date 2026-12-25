@@ -56,10 +56,10 @@
  "waste-unknown": "https://www.ase.org.uk/download/file/fid/18910",
  "waste-alkali": "https://edu.rsc.org/resources/alkali-metals/731.article https://york.ac.uk/biology/current-students-staff/health-safety/waste/summary-lab-waste-practices/chemical-waste-disposal/sink-disposal/sink-disposal-3",
  "waste-chlorine": "https://www.riskassess.co.nz/docs/DisposalOfChemicalWastes.pdf",
- "waste-gas": "https://www.flinnsci.com/api/library/Download/e19e4028b5c64bb587dc6e5d1b044a61",
- "waste-pair": "https://schoolsafety.idaho.gov/wp-content/uploads/2021/01/acs-secondary-Lab-safety-guidelines.pdf",
- "waste-ask": "https://www.ase.org.uk/download/file/fid/18910",
+ "waste-gas": "https://www.flinnsci.com/api/library/Download/e19e4028b5c64bb587dc6e5d1b044a61 https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON",
+ "waste-pair": "https://schoolsafety.idaho.gov/wp-content/uploads/2021/01/acs-secondary-Lab-safety-guidelines.pdf https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/516875/JSON",
+ "waste-ask": "https://www.ase.org.uk/download/file/fid/18910 https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/4764/JSON",
  "waste-wait": "https://edu.rsc.org/resources/alkali-metals/731.article",
- "waste-caustic": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-hydroxide",
+ "waste-caustic": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON",
  "word-oneJar": "https://www.riskassess.co.nz/docs/DisposalOfChemicalWastes.pdf https://www.ase.org.uk/download/file/fid/18910"
 }
