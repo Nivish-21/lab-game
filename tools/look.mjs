@@ -14,7 +14,7 @@ process.on('SIGTERM',()=>end(143));
 const limit=setTimeout(()=>{console.log('TIME LIMIT');end(2);},Math.min(110,+(process.env.LIMIT||110))*1000);
 let top=0;const hot=setInterval(()=>{if(threw>20){clearInterval(hot);console.log('STOPPED: the page keeps throwing');return end(4);}const l=os.loadavg()[0];top=Math.max(top,l);if(l>20){clearInterval(hot);console.log('STOPPED: load',l.toFixed(1));end(3);}},3000);
 const {targetId}=await raw('Target.createTarget',{url:'about:blank'});const {sessionId}=await raw('Target.attachToTarget',{targetId,flatten:true});const cdp=(m,p)=>raw(m,p,sessionId);
-await cdp('Page.enable');await cdp('Runtime.enable');if(process.env.CPU)await cdp('Emulation.setCPUThrottlingRate',{rate:+process.env.CPU});
+await cdp('Page.enable');await cdp('Runtime.enable');await cdp('Emulation.setFocusEmulationEnabled',{enabled:true}); if(process.env.CPU)await cdp('Emulation.setCPUThrottlingRate',{rate:+process.env.CPU});
 const A={sleep,errs,cdp,out,
   async size(w,h,dpr=2,touch=w<800){if(w*h*dpr*dpr>1.6e6)dpr=1;await cdp('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:dpr,mobile:touch});await cdp('Emulation.setTouchEmulationEnabled',{enabled:touch});A.touch=touch;},
   async open(q=''){await cdp('Page.navigate',{url:(process.env.SITE||'http://localhost:4179/')+q});for(let i=0;i<80;i++){await sleep(150);if(await A.ev('!!window.G').catch(()=>0))return;}console.log('page did not start');},
