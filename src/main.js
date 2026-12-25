@@ -7,7 +7,7 @@ import {Vessel,formGeo,solidMat,glassMat} from './glass.js';
 import {SmellLines,Particles,Blobs,Marks,Shards,flame,LIT,TIME,PUFF,SPARK,BUBBLE,TONGUE,DROP} from './fx.js';
 import {Helper} from './helper.js';
 import {WetFloor} from './wetfloor.js';
-import {ELECTRICITY} from './rooms.js';
+import {ELECTRICITY,BLAST_FACE} from './rooms.js';
 import {GASES,amountOf,ofGas,levelOf,ofSmell,ofBang} from './feel.js';
 import {keep as keepPhoto,awardLine,PW,PH} from './share.js';
 import * as snd from './sound.js';
@@ -160,8 +160,8 @@ function bang(u,size=1,keepGlass=false){ if(u.bangKey){shoot(u.bangKey,u,230);u.
   for(let i=0;i<70*size;i++) spark(p.x,p.y+.1,p.z,R()<.5?'#ffd27a':'#fff1cf',1.9*size);
   document.body.classList.add('lit'); if(size>.8&&!calm){ // the light sweeps up the shelves, and a ring of smoke runs out
     lab.tween(.62,(e,k)=>{lab.flash.position.set(p.x+(k-.5)*1.2,p.y+.4+k*5.2,-1.1+.6*(1-k));lab.flash.color.set('#ffb45a');lab.flash.intensity=Math.max(lab.flash.intensity,95*size*(1-k*.75));},.06); for(let i=0;i<30;i++){const a=i/30*6.283;hexC.set('#8d8781');P.emit(PUFF,p.x+Math.cos(a)*.3,p.y+.15,p.z+Math.sin(a)*.3,Math.cos(a)*4.4,.35,Math.sin(a)*3.2,.9+R()*.3,.34,1.1,hexC.r,hexC.g,hexC.b,.5,0,0,2.4);} }
-  for(let i=0;i<34*size;i++){ const a=R()*6.28; hexC.set(R()<.5?'#3a3735':'#6b6662'); P.emit(PUFF,p.x+(R()-.5)*.4,p.y+R()*.5,p.z+(R()-.5)*.4,Math.cos(a)*(.4+R()*1.8)-(lab.port?.55:0),.7+R()*2.1,Math.sin(a)*(.3+R()*1.2),lab.port?1.3+R()*1.5:2.2+R()*2.8,.55+R()*.6,.55,hexC.r,hexC.g,hexC.b,.62,0,.05,1.5); }
-  marks.put(u.x+(R()-.5)*.2,Z+.1,2.6*size+.5,'#0b0a0a',1,.55); for(const o of U) o.m.wave=.03; helper.set('duck',1.15); for(const a of ofBang(size)) helper.feel(a.name,a.strength); upset({t:'bang'}); if(navigator.vibrate&&!calm) navigator.vibrate(60*size);
+  for(let i=0;i<34*size;i++){ const a=R()*6.28; hexC.set(R()<.5?'#3a3735':'#6b6662'); P.emit(PUFF,p.x+(R()-.5)*.4,p.y+R()*.5,p.z+(R()-.5)*.4,Math.cos(a)*(.4+R()*1.8)-(BLAST_FACE&&lab.port?.55:0),.7+R()*2.1,Math.sin(a)*(.3+R()*1.2),BLAST_FACE&&lab.port?1.3+R()*1.5:2.2+R()*2.8,.55+R()*.6,.55,hexC.r,hexC.g,hexC.b,.62,0,.05,1.5); }
+  marks.put(u.x+(R()-.5)*.2,Z+.1,2.6*size+.5,'#0b0a0a',1,.55); for(const o of U) o.m.wave=.03; helper.set('duck',1.15); if(BLAST_FACE) for(const a of ofBang(size)) helper.feel(a.name,a.strength); else if(size>.7){ setTimeout(()=>helper.blacken(),250); setTimeout(()=>helper.set('peek',2.2),1200); } upset({t:'bang'}); if(navigator.vibrate&&!calm) navigator.vibrate(60*size);
   if(!keepGlass) smash(u,p,size); }
 function smash(u,p,size=1){ shards.burst(p.x,u.base+u.lift+.1,p.z,.8+size*.5,26+20*size); const lk=u.lk; if(lk.vol>.4){ hexC.set(liquidHex(lk)); for(let i=0;i<26;i++){const a=R()*6.28;P.emit(DROP,p.x,p.y,p.z,Math.cos(a)*(.6+R()*2.2),1+R()*3.4,Math.sin(a)*(.5+R()*1.6),1.2,.05+R()*.07,0,hexC.r,hexC.g,hexC.b,.95,0,-9,.2,1e3,.02);} setTimeout(()=>marks.put(u.x+.1,Z+.35,1.3+R()*.5,liquidHex(lk),0,.6),260); }
   const was=u.heat; if(was) heat(u,null); detach(u); u.gone=1.9; u.m.g.visible=false; reset(u); u.tiltTo=u.tilt=0; u.offTo.set(0,0,0); u.off.set(0,0,0); u.carry=null; refresh(); }
