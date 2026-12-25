@@ -80,7 +80,7 @@ test('water from the bottle on a fire gets the fire\'s own line, and fuel on a f
   C.add(u, chem.ethanol.give, 1, {id: 'ethanol'});
   assert.ok(u.ev.some(e => e.t === 'slip' && e.kind === 'fuel') && !u.ev.some(e => e.t === 'fight'));
   const m = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-  assert.match(m, /if\(!\(wetted&&e\.kind==='splash'\)\) slipFx/);
+  assert.match(m, /if\(e\.kind==='fuel'\|\|!\(wetted\|\|s\.fire\|\|pools\.length\|\|TIME\.value-\(u\.foughtT\?\?-99\)<9\)\) slipFx/, 'while something burns only the fire speaks');
   assert.match(m, /function binStep\(dt\)\{ if\(\$\('#bin'\)\.classList\.contains\('on'\)!==U\.some/, 'the panel follows the hand');
 });
 test('a refusal works both ways round, for every two bottles', () => {
@@ -129,6 +129,30 @@ test('warmed past its limit and cooled again, yeast and potato stay spent, until
   for (const [first, then, row] of [[['yeast', 'water'], ['sugar'], 'ferment'], [['yeast', 'water'], ['glucose'], 'ferment-g']]) { assert.ok(!ran(first, 60, then).includes(row), row); assert.ok(ran(first, 45, then).includes(row), row + ' warm'); assert.ok(ran(first, 60, ['yeast', ...then]).includes(row), row + ' fresh'); }
   assert.ok(!ran(['potato', 'water'], 61, ['peroxide']).includes('potato'));
   assert.ok(ran(['potato', 'water'], 50, ['peroxide']).includes('potato'));
+});
+test('boiled yeast and potato stay spent in any other glass, filter or bottle', () => {
+  const said = v => { const l = []; for (let i = 0; i < 80; i++) { C.tick(v, .05); l.push(...v.ev.splice(0).filter(e => e.t === 'row').map(e => e.row.id)); } return l; };
+  for (const [id, other, row] of [['yeast', 'sugar', /^ferment/], ['yeast', 'glucose', /^ferment/], ['potato', 'peroxide', /^potato$/]]) for (const hot of [false, true]) {
+    const a = C.newVessel('beaker'); for (const x of [id, 'water']) C.add(a, chem[x].give, 1, {id: x});
+    if (hot) { a.T = 70; C.tick(a, .01); } a.T = 25;
+    const kept = {...a.n}, b = C.newVessel('flask'); // what a pour, an own bottle and Undo carry: the contents
+    C.add(b, chem.water.give, 1, {id: 'water'}); C.add(b, chem[other].give, 1, {id: other}); C.add(b, kept, 1, {});
+    assert.equal(said(b).some(x => row.test(x)), !hot, id + ' and ' + other + (hot ? ' boiled' : ' fresh'));
+  }
+});
+test('the still calls water clean only when all the rest stays behind', () => {
+  const v = (...l) => { const v = C.newVessel('beaker'); for (const id of l) { C.add(v, chem[id].give, 1, {id}); for (let i = 0; i < 10; i++) C.tick(v, .05); } return C.staysBehind(v); };
+  for (const id of ['cuso4', 'soda', 'ki', 'naoh', 'fecl3', 'feso4', 'agno3']) assert.ok(v('water', id), id);
+  assert.ok(v('water', 'salt') && v('water', 'sugar') && v('water'));
+  for (const id of ['ammonia', 'chlorine', 'vinegar', 'hcl', 'fizzy', 'ethanoic', 'nh4cl', 'co2gas']) assert.ok(!v('water', id), id);
+  const m = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.match(m, /if\(!C\.staysBehind\(s\)\) stillOn\.mixed=1; stillOn\.got\+=/, 'asked at every drop, not only at the end');
+});
+test('no name stands twice in a table, and a titration of vinegar or sulphuric acid is a clean one', async () => {
+  const {PAGE} = await import('../src/content.js'), src = fs.readFileSync(new URL('../src/content.js', import.meta.url), 'utf8');
+  const alt = src.match(/const ALT=\{(.*?)\};/s)[1], names = [...alt.matchAll(/(?:^|,)\s*'?([\w-]+)'?:\[/g)].map(x => x[1]);
+  assert.equal(new Set(names).size, names.length, names.join());
+  assert.ok(PAGE.endpoint.allow.has('vinegar') && PAGE.endpoint.allow.has('h2so4d') && PAGE.endpoint.allow.has('hcl'));
 });
 test('with the battery off, no tool, page, tile, award or shared page speaks of it', async () => {
   const {BATTERY, inPlay} = await import('../src/rooms.js'), {BOOK_IDS, AWARDS, PAGE, ROWS: R} = await import('../src/content.js'), {shared} = await import('../tools/pages.mjs');

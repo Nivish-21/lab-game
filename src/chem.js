@@ -75,7 +75,6 @@ function ready(v,r,act) {
   if (r.fire && v.fire!==r.fire) return false;
   if (r.burner && !v.burner || r.hard && v.burner<2) return false;
   if (r.power && !v.power || r.nopower && v.power) return false;
-  if (r.spoil && (v.peak||0)>r.spoil) return false; // heat has spoiled the enzyme, for good
   if (r.gassed!==undefined && !!v.lime!==!!r.gassed) return false;
   if ((r.ions||r.noions) && !!r.ions!==ions(v)) return false;
   if (r.minT!==undefined && v.T<r.minT) return false;
@@ -98,6 +97,7 @@ function ready(v,r,act) {
   return true;
 }
 // A result is clean only when the glass holds exactly what the page needs, in sensible amounts, with no mishap on the way.
+const SPOILS=[['yeast',55],['Potato',60]]; // above this, for good
 const DYES=['phph','litmus','univ','cabbage'];
 export function verdict(v,id) {
   const P=PAGE[id], used=Object.keys(v.added).filter(x=>x!=='water');
@@ -169,7 +169,6 @@ function run(v,r,dt) {
 
 // o.id: which bottle. o.fast: poured in a rush.
 export function add(v,give,scale=1,o={}) {
-  if (give.yeast||give.Potato) v.peak=0; // a fresh piece
   const wet=(give.H2O||0)*scale, any=wet+(give.EtOH||0)*scale+(give.HAcL||0)*scale+(give.H2SO4c||0)*scale;
   if (v.T>300 && any>.03) { crack(v,'crackCold'); return; }
   if (o.id) { collapse(v); v.added[o.id]=(v.added[o.id]||0)+scale; if (DYES.includes(o.id)) { if (v.added[o.id]>2.01 && !v.told.strong) { v.told.strong=1; slip(v,'strong'); } if (DYES.filter(d=>v.added[d]).length>1 && !v.told.muddy) { v.told.muddy=1; slip(v,'muddy'); } } }
@@ -198,7 +197,7 @@ export function tick(v,dt) {
   const hard=v.burner>1; v.life=(v.life||0)+dt;
   if (v.burner) v.T+=(V>.06 ? (hard?17:9)/Math.max(.8,V*.45) : hard?150*(1-v.T/1080):60*(1-v.T/420))*dt;
   if (v.bath) v.T+=(74-v.T)*dt*.28;
-  if (!(v.T<=v.peak)) v.peak=v.T;
+  for (const [s,hot] of SPOILS) if (v.T>hot && v.n[s]) { const x=v.n[s]; delete v.n[s]; put(v,s+'X',x); }
   if (v.ice) { if (v.T>300) return crack(v,'crackCold'); v.T+=(3-v.T)*dt*.22; }
   if (hard && v.T>620 && isEmpty(v)) return crack(v,'crackDry');
   if (!v.burner && !v.ice && !v.bath) v.T+=(AMBIENT-v.T)*dt*(V>.06?.075:.25);
@@ -247,7 +246,7 @@ export function flameTest(v) {
 export function gasOf(v) { // the gas a tube would carry off, and what it becomes in water
   const m={CO2:'CO2aq',NH3g:'NH3',H2S:'H2Saq',SO2:'SO2aq',HClg:'HClaq'}; const out={}; for (const g in v.flux) if (m[g]) out[m[g]]=(out[m[g]]||0)+v.flux[g]; return out;
 }
-export function clear(v) { v.n={}; v.peak=0; v.spent=0; v.co2=0; v.lime=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
+export function clear(v) { v.n={}; v.spent=0; v.co2=0; v.lime=0; v.ash=0; v.chained=0; v.T=AMBIENT; v.head={}; v.flux={}; v.fire=null; v.clock={}; v.told={}; v.phSeen=new Set(); v.drops=0; v.endAt=null; v.grown=v.fast=0; v.nuc=0; v.busy=null; v.boiled=null; v.pHv=undefined; v.added={}; v.depth=0; v.messy=null; v.pages=new Set(); v.lid=false; v.air=1; v.fought=null; v.sand=0; v.wetAcid=0; v.rage=0; v.splashed=undefined; v.busyHeat=0; v.overT=undefined; v.boiled=null; }
 
 const byAmount=(v,ps)=>Object.keys(v.n).filter(s=>ps.includes(SPECIES[s].p)).sort((a,b)=>v.n[b]-v.n[a]);
 export function solidsOf(v) { return Object.fromEntries(byAmount(v,'sc').map(s=>[s,v.n[s]])); }
@@ -256,7 +255,7 @@ export function nameOf(v) {
   const solid=byAmount(v,'sc').filter(s=>v.n[s]>.03)[0], V=vol(v);
   if (V<.1 && !solid && amt(v,'Cl2')>.1) return 'chlorine';
   if (V<.1) return solid?SPECIES[solid].name:'a dry crust';
-  const strong=['FeSCN','CuNH3','Cr2O7','CrO4','Cr3','I2st','I2','MnO4'].find(s=>amt(v,s)>.03);
+  const strong=['FeSCN','CuNH3','Cr2O7','CrO4','Cr3','I2st','I2','MnO4','OCl'].find(s=>amt(v,s)>.03);
   let liq=strong?SPECIES[strong].name+' solution':null;
   if (!liq) { let best=.03; for (const [a,b,n] of SALTS) { const x=Math.min(amt(v,a),amt(v,b)); if (x>best) { best=x; liq=n; } } }
   if (!liq) liq=share(v,'EtOH')>.5?'ethanol':amt(v,'H2SO4c')>.2?'strong acid':amt(v,'HAc')>.1?'vinegar':amt(v,'NH3')>.1?'ammonia solution':'water';
@@ -276,6 +275,9 @@ export function filter(v) { // the liquid runs through, the solid stays
   for (const s in v.n) if (SPECIES[s].p==='c') v.cloudAge=99;
   collapse(v,true); v.fire=null; return out;
 }
+// What stays behind when water boils off. With anything else in the glass, nothing that comes over is called clean.
+const STAYS=new Set('H2O EtOH OH Na K Li Ca Mg Zn Al Cu Fe2 Fe3 Pb Ag Mn Cr3 Cl SO4 NO3 CO3 I SCN MnO4 CrO4 Cr2O7 AlOH4 ZnOH4 sugarAq glucose starch phph litmus univ cabbage'.split(' '));
+export const staysBehind = v => !(amt(v,'H')>.02&&(amt(v,'Cl')>.02||amt(v,'NO3')>.02||amt(v,'SCN')>.02||amt(v,'I')>.02)) && Object.keys(v.n).every(s=>v.n[s]<.005||STAYS.has(s)||'sc'.includes(SPECIES[s].p)&&!['Bleach','S','Smelt','Sp','NH4Cls','NaM','KM','LiM'].includes(s));
 export function distil(v) { // what boiled off this tick, as clean liquid
   return v.boiled ? {[v.boiled[0]]:v.boiled[1]} : null;
 }
