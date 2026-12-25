@@ -42,6 +42,6 @@ export const ACTS={
   odd:{len:()=>3.6,keys:[[0,p({y:.05,z:.1,nod:-.12,brow:.5,lid:.3,smile:-.1})],[1.5,p({y:.05,z:.12,tilt:.24,nod:.02,brow:.8,lid:.05,smile:-.35})]],at:[[.3,'sniff'],[.8,'sniff']]},
 };
 // the strongest fact wins; a weaker one waits, and plays only if it is still true
-export const RANK={bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:61,hot:60,cold:60,dust:50,sweet:45,odd:40};
+export const RANK={bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:45,odd:40};
 export function poseAt(name,t){ const k=ACTS[name].keys; let i=0; while(i<k.length-1&&t>=k[i+1][0]) i++; return k[i][1]; }
 export function choose(now,next,still=()=>true){ if(!now) return {play:next}; if(now.name==='rotten'&&next.name==='dulled') return {play:now,wait:next}; /* first the smell, then the head */ if(RANK[next.name]>RANK[now.name]&&!(now.name==='bang')) return {play:next}; return {play:now,wait:next}; }
