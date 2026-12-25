@@ -10,4 +10,4 @@ const ok=read('data/approved.json'), F=read('data/frozen.json'), wait=lines().fi
 fs.writeFileSync(at('src/hold.js'),`// Lines that no reviewer has passed yet. The game stays silent on them. Written by tools/freeze.mjs.\nexport const HOLD=new Set(${JSON.stringify(wait)});\n`);
 fs.writeFileSync(at('README.md'),fs.readFileSync(at('README.md'),'utf8').replace(/version \d+, checksum `\w+`, \d+ lines/,`version ${F.version}, checksum \`${F.sum}\`, ${F.lines} lines`));
 stamp({version:String(F.version),sum:F.sum,rows:ROWS.length,lines:F.lines});
-try { execFileSync(process.execPath,['--test',...fs.readdirSync(at('test')).filter(f=>f.endsWith('.mjs')).map(f=>at('test/'+f))],{stdio:'inherit'}); console.log(wait.length,'lines held back'); } catch { fail('Tests failed: the table is not stamped.'); }
+try { execFileSync(process.execPath,['--test','--test-concurrency=1', /* one core: the machine is shared */...fs.readdirSync(at('test')).filter(f=>f.endsWith('.mjs')).map(f=>at('test/'+f))],{stdio:'inherit'}); console.log(wait.length,'lines held back'); } catch { fail('Tests failed: the table is not stamped.'); }
