@@ -9,6 +9,7 @@ const S=new WebSocket(ws);await new Promise(r=>S.onopen=r);let id=0;const wait=n
 const raw=(method,params={},sessionId)=>new Promise((res,rej)=>{const i=++id;wait.set(i,[res,rej]);S.send(JSON.stringify({id:i,method,params,sessionId}));});
 S.onmessage=m=>{const d=JSON.parse(m.data);if(d.id){const[a,b]=wait.get(d.id);wait.delete(d.id);d.error?b(new Error(d.error.message)):a(d.result);}else if(d.method==='Runtime.exceptionThrown')errs.push((d.params.exceptionDetails.exception?.description||d.params.exceptionDetails.text).slice(0,600));else if(d.method==='Runtime.consoleAPICalled'&&['error','warning'].includes(d.params.type))errs.push(d.params.type+': '+d.params.args.map(a=>a.value||a.description).join(' ').slice(0,500));else if(d.method==='Page.screencastFrame'&&film){film.push([d.params.metadata.timestamp,d.params.data]);raw('Page.screencastFrameAck',{sessionId:d.params.sessionId},d.sessionId);}};
 const end=async c=>{try{await Promise.race([raw('Browser.close'),sleep(1500)]);}catch{}ch.kill('SIGKILL');srv.kill();await sleep(400);fs.rmSync(dir,{recursive:true,force:true});process.exit(c);};
+process.on('SIGTERM',()=>end(143));
 const limit=setTimeout(()=>{console.log('TIME LIMIT');end(2);},+(process.env.LIMIT||300)*1000);
 const {targetId}=await raw('Target.createTarget',{url:'about:blank'});const {sessionId}=await raw('Target.attachToTarget',{targetId,flatten:true});const cdp=(m,p)=>raw(m,p,sessionId);
 await cdp('Page.enable');await cdp('Runtime.enable');if(process.env.CPU)await cdp('Emulation.setCPUThrottlingRate',{rate:+process.env.CPU});

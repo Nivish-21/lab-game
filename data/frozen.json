@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "sum": "da77fb9cb391",
+ "lines": 514,
+ "verdicts": [
+  {
+   "file": "GAME-TABLE-VERDICTS-6.json",
+   "sha": "ee2c09c67040"
+  }
+ ]
+}

@@ -572,7 +572,7 @@ export const REFUSE = [
   {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on zinc, magnesium, iron sulphide or hot iron gives off choking gas and spits. Acid goes into water, never the other way round.'},
   {id:'x-zn-s',dry:1,a:['ZnM','MgM'],b:['sulphur'],a2:['S','Smelt'],b2:['zinc','magnesium'],why:'Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns.'},
   {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O'],b:['ammonia'],a2:['NH3','CuNH3'],b2:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
-  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
+  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
 ];
 
 // What happens when you push it. why is what the caption says; the engine decides when.

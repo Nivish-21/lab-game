@@ -85,7 +85,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--haz);outline-
 @media (max-width:819px){body.hasctl:not(.wireroom) #note{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));transform:translateY(-12px)}body.hasctl:not(.wireroom) #note.on{transform:none}}
 body.noted:not(.hasctl) #stink{bottom:calc(var(--tray,240px) + var(--noteh,120px) + 14px)}
 body.hasctl #stink{bottom:calc(var(--tray,240px) + 68px)}
-@media (max-width:819px){body.wireroom #note{top:auto;bottom:calc(8px + var(--safe));z-index:3;transform:translateY(20px)}body.wireroom #note.on{transform:none}}
+@media (max-width:819px){body.wireroom #note{top:auto;bottom:max(calc(8px + var(--safe)),min(calc(var(--tray,240px) + 8px),calc(100dvh - var(--noteh,120px) - 72px)));z-index:3;transform:translateY(20px)}body.wireroom #note.on{transform:none}}
 body.wireroom #tray,body.wireroom #ctl,body.wireroom #dare{display:none}
 
 dialog{border:0;padding:0;background:var(--label);color:var(--ink);width:min(100vw,760px);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;overflow:hidden}

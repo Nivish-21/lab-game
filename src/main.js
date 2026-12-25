@@ -218,7 +218,7 @@ function sim(dt){ for(const j of [...jobs]) pourStep(j,dt); holdStep(dt); if(!ho
   snd.level('fizz',fizz*.16); snd.level('flame',fl?.42:U.some(u=>u.heat==='burner')?.14:0,fl?520:360); }
 let boilLvl=0; const k0=(o,k)=>o[k]>0;
 // Says only what was seen, never that nothing reacted. Silent on pairs that do react in life but have no checked line.
-const UNSAID=[['KMnO4s','ZnM'],['KMnO4s','FeM'],['MnO4','ZnM'],['MnO4','FeM'],['PbCO3','H'],['PbCO3','HAc'],['PbCO3','Ac']];
+const UNSAID=[['PbCO3','H'],['PbCO3','HAc'],['PbCO3','Ac']];
 function nothing(u){ if(UNSAID.some(p=>p.every(x=>C.amt(u.s,x)>.01))) return; ui.note({t:'No reaction you can see',why:'Try the flame test, or tap DO NOT MIX for an idea.',p:1}); }
 const oldNote=ui.note; 
 const bubble=(u,sz)=>{const m=u.m,r=m.radius*.82*Math.sqrt(R()),a=R()*6.28,b=m.g.position,y=u.base+u.lift+.06+R()*.08; P.emit(BUBBLE,b.x+Math.cos(a)*r,y,b.z+Math.sin(a)*r,0,.75+R()*.6,0,2.4,sz,.02,1,1,1,.85,0,0,.3,u.base+u.lift+m.level-.01);};
