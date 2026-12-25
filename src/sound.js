@@ -29,7 +29,7 @@ export const S={
   page(){burst('bandpass',1500,3600,.16,.20,.8);tone('triangle',660,660,.14,.13,.05);tone('triangle',990,990,.26,.13,.15);},
   award(){[523,659,784,1047].forEach((f,i)=>tone('triangle',f,f,.38,.13,i*.09));},
   stink(){tone('sawtooth',230,120,.5,.09,0,.05);tone('sawtooth',233,95,.75,.09,.42,.05);},
-  cough(){burst('bandpass',900,300,.13,.5,1.1);burst('lowpass',500,140,.16,.35,.7,.02);}, sniff(){burst('highpass',2400,5200,.17,.13,.6);}, gulp(p=1){tone('sine',210*p,95*p,.13,.20);tone('sine',120*p,190*p,.08,.10,.12);}, sigh(){burst('bandpass',1500,420,.55,.10,.5);},
+  cough(){burst('bandpass',900,300,.13,.5,1.1);burst('lowpass',500,140,.16,.35,.7,.02);}, sniff(){burst('highpass',2400,5200,.17,.13,.6);}, clap(){burst('bandpass',1500,900,.05,.30,.9);burst('highpass',2600,1800,.03,.10,.7);}, gulp(p=1){tone('sine',210*p,95*p,.13,.20);tone('sine',120*p,190*p,.08,.10,.12);}, sigh(){burst('bandpass',1500,420,.55,.10,.5);},
   no(){tone('square',210,200,.11,.07);tone('square',165,150,.2,.07,.13);},
   meh(){tone('triangle',330,247,.25,.09);},
   co2(){burst('highpass',900,1600,1.5,.7,.3);}, sand(){burst('bandpass',1800,900,.7,.4,.5);}, lid(){tone('sine',720,690,.4,.16);tone('sine',1890,1850,.25,.08);},

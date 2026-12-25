@@ -1,5 +1,5 @@
 // What the assistant feels, worked out from the facts in the table: which gas is in the air and how much, a bang and its size, a smell. Never from the name of a reaction.
-import {AIR,SMELLS,DOES,HOT,COOL} from './content.js';
+import {AIR,SMELLS,DOES,HOT,COOL,LOVELY,SPECIES} from './content.js';
 import {HOLD} from './hold.js';
 export const amountOf=(glasses,g)=>glasses.reduce((n,v)=>n+(v.n[g]||0)+(v.head[g]||0),0);
 // one gas, by how much of it there is: 0 nothing, 1 a whiff, 2 the middle amount (only where that differs), 3 too much
@@ -12,8 +12,21 @@ export function ofEvent(e,all){ const r=e.row||{}, x=(name,strength=1)=>DOES[nam
   if(e.t==='pool') return x('fire');
   if(e.t==='doused') return e.ok>0?x('phew'):[]; // never after water that made it worse
   if(e.t==='ice'||e.t==='hot'||e.t==='steam') return x({ice:'cold'}[e.t]||e.t);
-  if(e.t==='row') return r.pop?x('pop'):r.glow?x('flare',.7):r.relight||r.puff?x('fire',.6):r.heat<0?x('cold'):[];
+  if(e.t==='slip') return x(['broken','strong','muddy'].includes(e.kind)?'oops':'spill');
+  if(e.t==='crack') return x('crack'); if(e.t==='burst') return x('spill'); if(e.t==='flame') return x('marvel');
+  if(e.t==='nothing') return x(e.n<3?'shrug':e.n===3?'stare':'fold'); if(e.t==='refused') return e.n>=3?x('fold'):[];
+  if(e.t==='page') return e.ok?x(e.up?'hooray':'thumb'):[]; if(e.t==='award') return x('dance');
+  if(e.t==='grab') return e.shelf==='cupboard'?x('wary'):[]; if(e.t==='mystery') return x('scratch'); if(e.t==='idle') return x('yawn');
+  if(e.t==='row'||e.t==='quiet') return ofRow(r,x);
   return []; }
+// a line of the table, by what it makes, gives off and does. Never by its name or its words. Fire, bangs and smells come as events of their own
+const DRY=new Set(['smoke','white','rust']), gasesOf=r=>Object.keys(r.makes||{}).filter(s=>['g','v'].includes(SPECIES[s]?.p)&&!DRY.has(s)), MERRY=['CO2','CO2v','O2']; // v: a gas so heavy that it lies in the glass, chlorine for one
+function ofRow(r,x){ const gas=gasesOf(r), merry=gas.length>0&&gas.every(g=>MERRY.includes(g));
+  if(r.pop) return x('pop'); if(r.glow) return x('flare',.7); if(r.relight||r.puff) return x('fire',.6);
+  if(r.heat<0) return [...(merry?x('laugh'):[]),...x('cold')]; // the volcano: first the laugh, then the cold
+  if(r.burn||r.fuse!==undefined||r.bang) return []; if(r.nice&&ofSmell(r).length) return [];
+  if(r.ruin) return x('oops'); if(r.grow) return x('clap'); if(Object.keys(r.makes||{}).some(s=>LOVELY.includes(s))) return x('marvel');
+  if(r.move) return x(merry?'laugh':'recoil'); return x('look'); }
 // a glass on the burner or in the bath crosses the line once; it must cool again before he feels it again
 export const hotNow=(s,was)=>heatedHot(s)||was&&s.T>COOL;
 export const heatedHot=s=>s.T>=HOT&&!!(s.burner||s.bath); // he sweats beside the flame or the bath, never at a warm glass alone

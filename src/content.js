@@ -712,6 +712,8 @@ export const AIR = [
 ];
 // What a thing on the bench makes him do. when: the fact that starts it. says: what he does, read by the reviewers
 export const HOT=44, COOL=40;
+// made in a reaction, these are worth shining eyes: complex blue, blood red, blue-black, silver, golden plates
+export const LOVELY=['CuNH3','FeSCN','I2st','AgM','PbI2X'];
 export const DOES={
   pop:{when:'hydrogen goes off with a small pop at a lit splint',says:'He jumps, then grins. No soot.'},
   fire:{when:'something catches fire, or a glowing splint relights',says:'He leans back with wide eyes and both hands up. He does not cheer.'},
@@ -720,6 +722,23 @@ export const DOES={
   cold:{when:'a glass is put in ice, or a mixture that takes in heat',says:'He hugs himself and shivers slowly, his face goes a little blue and his breath shows.'},
   hot:{when:`while the burner or the hot bath is on and the glass has reached ${HOT} °C`,says:'He leans back, tugs at his collar and sweats. No fan.'},
   steam:{when:'steam comes off a glass',says:'He flinches back, his glasses fog up, and he wipes them. No smell face.'},
+  spill:{when:'something overflows, splashes, boils over, foams over, slops out or spits, or a balloon bursts',says:'He winces, puts a hand over his eyes and peeks through his fingers.'},
+  crack:{when:'a glass cracks',says:'He winces, hides behind his hand, peeks through his fingers, then puts a hand up for the teacher.'},
+  oops:{when:'crystals are shaken to bits, a dye is too strong or two dyes are mixed, or a reaction is spoiled',says:'He pulls a face and shakes his head a little.'},
+  marvel:{when:'a deep colour or bright metal appears: golden rain, a silver tree, royal blue, blood red, blue-black, or a flame test',says:'His eyes shine and he smiles with his hands together. He does not lean in, and his mouth stays shut.'},
+  clap:{when:'crystals grow',says:'His eyes shine and he claps slowly, from where he stands.'},
+  laugh:{when:'a mixture foams or gushes and the only gas is carbon dioxide or oxygen, the volcano too',says:'He jerks back, then laughs.'},
+  recoil:{when:'an alkali metal is dropped into water or ethanol, or a mixture swells up and gives off anything besides carbon dioxide or oxygen',says:'He jerks back and stays wary. He does not laugh.'},
+  shrug:{when:'two things are mixed and nothing can be seen to happen',says:'He looks at the glass, looks at the player and shrugs.'},
+  stare:{when:'that happens a third time in the same glass',says:'He gives the player a flat stare.'},
+  fold:{when:'it happens again after that, or three refused mixes come in a row',says:'He folds his arms and slowly shakes his head.'},
+  thumb:{when:'a page is made cleanly',says:'A thumb up.'},
+  hooray:{when:'a clean page brings a higher rank',says:'Both arms up.'},
+  dance:{when:'an award is won',says:'A short dance.'},
+  wary:{when:'a bottle from the teacher\'s cupboard is picked up, once for each bottle',says:'He gulps, pulls his goggles down and moves half a step back.'},
+  scratch:{when:'the mystery bottle is poured, or a guess at it is wrong',says:'He scratches his head.'},
+  look:{when:'anything else is seen to change in a glass',says:'He looks at the glass, raises his eyebrows and nods.'},
+  yawn:{when:'nobody touches anything for half a minute',says:'He drums his fingers, then yawns, at most once a minute.'},
 };
 // Smells that no harmful gas stands behind, by the word the smell line begins with. held: no source yet, so he does not act it
 const GOOD='A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in.';

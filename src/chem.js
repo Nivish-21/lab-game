@@ -117,6 +117,7 @@ const swap=(o,m)=>Object.fromEntries(Object.entries(o||{}).filter(([s])=>m[s]!==
 export const RUN=ROWS.flatMap(r=>[r,r.also&&{...r,needs:swap(r.needs,r.also),w:swap(r.w,r.also),key:r.id+'+also',row:r},r.lit&&{...r,w:r.lit,minT:undefined,act:'lit',key:r.id+'+lit',row:r},r.flame&&{...r,act:undefined,minT:560,hard:1,key:r.id+'+flame',row:r}].filter(Boolean));
 const KEY=RUN.map(r=>r.act?null:Object.keys(r.needs)[0]||Object.keys(r.w||{})[0]||null); // a row cannot run without this one, so most rows are skipped at once
 function tell(v,r0) { const r=r0.row||r0;
+  if (r.q && !v.told[r.id]) { v.told[r.id]=1; v.ev.push({t:'quiet',row:r}); } // no words, but the assistant saw it
   if (r.q || v.told[r.id] || r.sayT && v.T<r.sayT) return;
   v.told[r.id]=1; v.ev.push({t:'row',row:r});
   if (r.book) found(v,r.book);
