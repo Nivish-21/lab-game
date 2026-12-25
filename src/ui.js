@@ -34,7 +34,7 @@ export function unhint(id){if(!hints.delete(id))return;for(const b of document.q
 // ---------- the DO NOT MIX card
 let dareId=null;
 export function dare(){ const next=DARES.find(d=>BOOK_IDS.includes(d)&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,2);
-  b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+`<s>${esc(tag(x))}</s>`).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
+  b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+`<s${tag(x).length>9?' class="lg"':''}>${esc(tag(x))}</s>`).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
 const tag=id=>{const c=CHEMICALS.find(c=>c.id===id);return !c?nameOf(id):/^[A-Z][A-Za-z₀-₉()]{0,6}$/.test(c.f)?c.f:c.name.replace(/ solution| \(.*|Concentrated |Dilute /g,'');};
 const nameOf=id=>[...CHEMICALS,...TOOLS].find(c=>c.id===id)?.name||id;
 $('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);if(!save.dared){save.dared=1;store();note({t:'Dare you',why:'It says do not mix. Their bottles are lit up in yellow below.',p:3});}}});

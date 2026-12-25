@@ -118,8 +118,8 @@ const LAB='A real lab never does this.';
 export const ROWS = [
 
   // --- things that go bang
-  {id:'na-water',needs:{NaM:1},w:{H2O:.3},makes:{Na:1,OH:1,H2:.5},rate:.24,heat:40,fuse:2.3,bang:1,move:'dart',flame:'#ffb43a',t:'Sodium meets water',eq:'2Na + 2H₂O → 2NaOH + H₂',why:'Sodium rips water apart. The heat sets off the hydrogen it makes.',danger:'Behind a screen, with a speck of metal, or not at all.',book:'na-water'},
-  {id:'k-water',needs:{KM:1},w:{H2O:.3},makes:{K:1,OH:1,H2:.5},rate:.5,heat:50,fuse:1.1,bang:1.35,move:'dart',flame:'#b98cff',t:'Potassium meets water',eq:'2K + 2H₂O → 2KOH + H₂',why:'Potassium holds its outer electron more loosely than sodium, so it lights at once, with a lilac flame.',danger:'A real lab never does this.',book:'k-water'},
+  {id:'na-water',needs:{NaM:1},w:{H2O:.3},makes:{Na:1,OH:1,H2:.5},rate:.24,heat:40,fuse:2.3,bang:1,move:'dart',flame:'#ffb43a',t:'Sodium meets water',eq:'2Na + 2H₂O → 2NaOH + H₂',why:'Sodium rips water apart. The heat sets off the hydrogen it makes.',danger:'Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection.',book:'na-water'},
+  {id:'k-water',needs:{KM:1},w:{H2O:.3},makes:{K:1,OH:1,H2:.5},rate:.5,heat:50,fuse:1.1,bang:1.35,move:'dart',flame:'#b98cff',t:'Potassium meets water',eq:'2K + 2H₂O → 2KOH + H₂',why:'Potassium holds its outer electron more loosely than sodium, so it lights at once, with a lilac flame.',danger:'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen.',book:'k-water'},
   {id:'li-water',needs:{LiM:1},w:{H2O:.3},makes:{Li:1,OH:1,H2:.5},rate:.16,heat:14,move:'float',t:'Lithium meets water',eq:'2Li + 2H₂O → 2LiOH + H₂',why:'Same family as sodium, calmer: it floats and fizzes but does not catch fire.',book:'li-water'},
   {id:'na-etoh',needs:{NaM:1},w:{EtOH:.3},makes:{Na:1,H2:.5},rate:.09,move:'sink',t:'Sodium in ethanol',eq:'2Na + 2C₂H₅OH → 2C₂H₅ONa + H₂',why:'Ethanol gives up hydrogen far more slowly than water, so sodium only fizzes.',danger:'Sodium can light its own hydrogen. Dry sand if it does, never water.'},
   {id:'k-etoh',needs:{KM:1},w:{EtOH:.3},makes:{K:1,H2:.5},rate:.2,move:'sink',t:'Potassium in ethanol',why:'It fizzes faster than sodium does, but ethanol is still much gentler than water.',danger:'Potassium can light its own hydrogen. Dry sand if it does, never water.',eq:'2K + 2C₂H₅OH → 2C₂H₅OK + H₂'},
@@ -151,7 +151,7 @@ export const ROWS = [
   {id:'dilute',needs:{H2SO4c:1},w:{H2O:.02},makes:{H:2,SO4:1},heat:42,t:'Strong acid into water',why:'Mixing gives out a lot of heat. Acid goes into water, never the other way round.',eq:'H₂SO₄ → 2H⁺ + SO₄²⁻'},
 
   // --- ethanol and friends
-  {id:'ester',needs:{EtOH:1,HAcL:1},w:{H2SO4c:.1},minT:46,makes:{Ester:1.8,fruit:1.4},rate:.05,t:'A smell of pear drops',eq:'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',why:'An acid and an alcohol join into an ester. Esters are why fruit smells of fruit. The strong acid only helps.',danger:'Warm it in a hot bath. Over a flame the ethanol vapour catches fire.',stink:'pear drops: an ester',nice:1,book:'ester'},
+  {id:'ester',needs:{EtOH:1,HAcL:1},w:{H2SO4c:.1},minT:46,makes:{Ester:1.8,fruit:1.4},rate:.05,t:'A smell of pear drops',eq:'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',why:'An acid and an alcohol join into an ester. Esters are why fruit smells of fruit. The strong acid only helps.',danger:'Warm it in a hot bath. Over a flame the ethanol vapour catches fire.',stink:'pear drops: an ester',nice:1,book:'ester',max:{Ester:1.15}},
   {id:'iodoform',needs:{I2:1,OH:1.2},w:{EtOH:.2},minT:40,makes:{CHI3:.5,I:1},rate:.1,t:'Yellow crystals that smell of hospitals',eq:'C₂H₅OH + 4I₂ + 6NaOH → CHI₃ + HCOONa + 5NaI + 5H₂O',why:'Iodine, alkali and ethanol make iodoform. Surgeons once dusted wounds with it.',stink:'old hospital: iodoform',nice:1,book:'iodoform',also:{I2:'IO3',OH:0}},
   {id:'blue-over',needs:{CuSO4A:1},dry:1,minT:660,makes:{CuOs:1,SO3:.5},rate:.1,t:'Overheated',why:'The white powder has broken down into black copper oxide.',ruin:1,eq:'CuSO₄ → CuO + SO₃'},
 
@@ -186,7 +186,7 @@ export const ROWS = [
 
   // --- metals and acid
   {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen.',book:'metal-acid',danger:'Hydrogen burns. A teacher lights it, a little at a time.'},
-  {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid. Try a flame at the mouth.',danger:'Hydrogen burns. A teacher lights it, a little at a time.',book:'metal-acid'},
+  {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid.',danger:'Hydrogen burns. A teacher lights it, a little at a time.',book:'metal-acid'},
   {id:'fe-h',needs:{FeM:1,H:2},makes:{Fe2:1,H2:1},rate:.05,t:'Iron fizzes slowly',eq:'Fe + 2HCl → FeCl₂ + H₂',why:'Iron is less eager than zinc, so the bubbles come slowly and the water turns faintly green.',book:'metal-acid'},
   {id:'mg-a',needs:{MgM:1,HAc:2},makes:{Mg:1,Ac:2,H2:1},rate:.12,t:'Magnesium in vinegar',why:'Weak acid, same gas: hydrogen, a little slower.',book:'metal-acid'},
   {id:'zn-a',needs:{ZnM:1,HAc:2},makes:{Zn:1,Ac:2,H2:1},rate:.015,t:'Zinc in vinegar',why:'A few lazy bubbles of hydrogen.'},
@@ -393,7 +393,7 @@ export const ROWS = [
   {id:'sugar-char',needs:{caramel:1},dry:1,minT:250,makes:{C:.7,smoke:.8},rate:.12,t:'Burnt to carbon',eq:'C₁₂H₂₂O₁₁ → 12C + 11H₂O',why:'Too hot. The water is driven out and black carbon is left.',ruin:1},
   {id:'etoh-lit',act:'lit',needs:{},w:{EtOH:.05},frac:{EtOH:.5},makes:{},burn:'EtOH',t:'Blue flame',eq:'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O',why:'Ethanol burns clean, so the flame is blue and hard to see.',danger:'You can miss a flame like this in daylight. Never pour ethanol near one.',book:'blue-flame'},
   {id:'etoh-hot',needs:{},w:{EtOH:.05},minT:13,burner:1,frac:{EtOH:.22},makes:{},burn:'EtOH',whoosh:1,delay:4,t:'Whoosh',why:'Hot ethanol gives off vapour. The vapour found the burner.',danger:'This is why a lab warms ethanol in a water bath, never over a flame.'},
-  {id:'etoh-burn',fire:'EtOH',needs:{EtOH:1},frac:{EtOH:.15},makes:{},rate:.16,heat:12,eq:'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O',t:'Blue flame',why:'Ethanol burns to carbon dioxide and water.',dull:1},
+  {id:'etoh-burn',fire:'EtOH',needs:{EtOH:1},frac:{EtOH:.15},makes:{},rate:.075,heat:12,eq:'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O',t:'Blue flame',why:'Ethanol burns to carbon dioxide and water.',dull:1},
   {id:'lime-nh4',needs:{CaOH2:1,NH4Cls:2},dry:1,minT:60,makes:{Ca:1,Cl:2,NH3g:2},rate:.12,t:'Sharp and stinging',eq:'2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O',why:'Lime takes the acid part away from ammonium, so ammonia gas escapes.',danger:'It burns the eyes and throat. Fume cupboard only.',stink:'sharp and stinging: ammonia',book:'ammonia'},
   {id:'nh4cl',needs:{NH4Cls:1},dry:1,minT:338,makes:{white:1},rate:.16,t:'A solid turns to smoke',eq:'NH₄Cl ⇌ NH₃ + HCl',why:'Heat splits it into two gases. Higher up, where it is cool, they join again as white dust.',danger:'The fumes sting. Fume cupboard only.',book:'smoke'},
   {id:'x-nh4cl',minT:90,needs:{NH4:1,Cl:1},max:{H2O:.12},makes:{NH4Cls:1},rate:.5,q:1},

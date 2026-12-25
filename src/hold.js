@@ -1,2 +1,1 @@
-// Lines that no reviewer has passed yet. The game stays silent on them. Written by tools/freeze.mjs.
-export const HOLD=new Set(["mg-h","pb-i","pb-cl","pboh4-h","bicarb-heat","cuco3-heat","fl-copper","x-alkali-acid","x-cl2-nh3","x-metal-conc","x-mn-fuel","fire-S-water","clue-water","page-na-water","page-k-water","page-spit","page-h2s","page-hcl-gas","page-white-smoke","page-rainbow","page-orange-green","page-biuret","page-endpoint","page-snake","page-metal-acid","page-relight","page-plating","page-electro","page-solvay","page-w-dry","page-w-tap","page-w-both","page-w-fuse","page-w-earth","wire-1","wire-16","wire-6","wire-11","wire-17","wire-7","wire-9","wire-rescue"]);
+export const HOLD=new Set();

@@ -14,7 +14,7 @@ const {targetId}=await raw('Target.createTarget',{url:'about:blank'});const {ses
 await cdp('Page.enable');await cdp('Runtime.enable');if(process.env.CPU)await cdp('Emulation.setCPUThrottlingRate',{rate:+process.env.CPU});
 const A={sleep,errs,cdp,out,
   async size(w,h,dpr=2,touch=w<800){await cdp('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:dpr,mobile:touch});await cdp('Emulation.setTouchEmulationEnabled',{enabled:touch});A.touch=touch;},
-  async open(q=''){await cdp('Page.navigate',{url:'http://localhost:4179/'+q});for(let i=0;i<80;i++){await sleep(150);if(await A.ev('!!window.G').catch(()=>0))return;}console.log('page did not start');},
+  async open(q=''){await cdp('Page.navigate',{url:(process.env.SITE||'http://localhost:4179/')+q});for(let i=0;i<80;i++){await sleep(150);if(await A.ev('!!window.G').catch(()=>0))return;}console.log('page did not start');},
   async ev(e){const r=await cdp('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description||'eval');return r.result.value;},
   async shot(n){const r=await cdp('Page.captureScreenshot',{format:'jpeg',quality:86});fs.writeFileSync(path.join(out,n+'.jpg'),Buffer.from(r.data,'base64'));},
   async down(x,y){A.p=[x,y];return A.touch?cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]}):cdp('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',buttons:1,clickCount:1});},

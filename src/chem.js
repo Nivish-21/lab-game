@@ -62,7 +62,7 @@ export function look(v) {
 const ions = v => saltOf(v)>.08*vol(v);
 const ION = new Set(['H','OH','Na','K','Li','Ca','Mg','Zn','Al','Pb','Cu','Fe2','Fe3','Ag','NH4','Ac','CO3','HCO3','CuNH3','CrO4','Cr2O7','Cr3']);
 const saltOf = v => Object.keys(v.n).filter(s=>ION.has(s)).reduce((a,s)=>a+v.n[s],0);
-const share = (v,s) => amt(v,s)/Math.max(vol(v),.01);
+const share = (v,s) => (amt(v,s)+(s==='EtOH'?amt(v,'Ester'):0))/Math.max(vol(v),.01); // ester vapour burns as ethanol's does
 function ready(v,r,act) {
   if (v.lid && r.act==='lit') return false;
   if ((r.act||null)!==(act||null)) return false;

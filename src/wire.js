@@ -28,7 +28,7 @@ export function trace(s) {
   return loop(s,['wire-16','wire-17','wire-18'],3,['wire','handfeet','floor'],'w-barewet','A very dangerous way to stand','Wet skin lets in far more current than dry skin, and a wet floor is a wide road to the ground. In through one hand, up the arm, across the chest, and out through both feet.');
 }
 function loop(s,ids,harm,path,page,title,why,end='') {
-  if (s.guard==='rccb') return R(ids[2],1,path,true,'w-rccb',s.hand==='tap'?'A jolt, then the RCCB cut it, if that pipe runs to earth':'A jolt, then the RCCB cut it',(s.hand==='tap'?why.replace(', if that pipe runs to earth',''):s.stand==='bare'?why.replace('In through one hand, up the arm, across the chest, and out through both feet.','Down one arm, through the chest, out of both feet.'):why)+' '+RCCB);
+  if (s.guard==='rccb') return R(ids[2],1,path,true,'w-rccb',s.hand==='tap'?'A jolt, then the RCCB cut it, if that pipe runs to earth':'A jolt, then the RCCB cut it',(s.hand==='tap'?why.replace(', if that pipe runs to earth',''):why)+' '+RCCB);
   if (s.guard==='fuse') return R(ids[1],harm,path,false,'w-fuse','The fuse did nothing',why+' '+FUSE);
   return R(ids[0],harm,path,false,page,title,why+end);
 }
