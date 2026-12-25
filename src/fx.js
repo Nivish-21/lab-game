@@ -27,7 +27,7 @@ export class Particles {
         void main(){vC=aC;vD=aD;vX=aX;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(700.,aD.x*uScale/-m.z);}`,
       fragmentShader:`uniform float uLit;varying vec3 vC;varying vec4 vD;varying float vX;${NOISE}
         void main(){vec2 q=gl_PointCoord*2.-1.;float s=sin(vD.w),c=cos(vD.w);vec2 p=mat2(c,-s,s,c)*q;float r=length(p),a=vD.y;vec3 col=vC;float k=vD.z;
-          if(k<.5){float n=fbm(p*1.7+vD.w*3.);float d=smoothstep(1.,.15,r+(n-.5)*.95);a*=d*d;col*=mix(k>.1?1.05:.62,k>.1?1.4:1.12,clamp(.5-q.y*.45+(n-.5)*.5,0.,1.));}
+          if(k<.5){float n=fbm(p*1.7+vD.w*3.);float d=smoothstep(1.,.15,r+(n-.5)*.95);a*=d*d;col*=mix(k>.1?.84:.62,k>.1?1.04:1.12,clamp(.5-q.y*.45+(n-.5)*.5,0.,1.));}
           else if(k<1.5){float d=max(0.,1.-r);a*=d*d*d*1.6;}
           else if(k<2.5){float ring=smoothstep(1.,.9,r)*(.10+.75*smoothstep(.62,.95,r));float hi=smoothstep(.28,.0,length(q-vec2(-.35,-.4)));a*=ring+hi;}
           else if(k<3.5){vec2 t=q;t.y=t.y*.9;float w=mix(.62,.05,smoothstep(.55,-1.,t.y));float d=smoothstep(w,w*.2,abs(t.x+(vn(vec2(q.y*3.,vD.w*9.))-.5)*.35))*smoothstep(1.,.5,t.y)*smoothstep(-1.,-.4,t.y);a*=d;}
