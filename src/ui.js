@@ -78,6 +78,8 @@ function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.classNa
 // WHAT THE PLAYER IS BEING SHOWN. The assistant reads this before he is pleased. card: a red care note. bad: a refusal, a mishap, a fire, a bad smell.
 let soon=null; export const expect=n=>{ if(n.danger||n.bad) soon={till:performance.now()+900,danger:!!n.danger,bad:!!n.bad}; }; // a card that is on its way counts already
 export function showing(){ const all=[cur&&$('#note').classList.contains('on')?cur:null,...q,soon&&performance.now()<soon.till?soon:null].filter(Boolean); return {card:!!$('#note.on .dg')||all.some(n=>n.danger),bad:!!$('#note.on.bad')||all.some(n=>n.bad)||smellBad&&$('#stink').classList.contains('on')||!!$('#ctl .fireh')}; }
+// the fire is out: a red card that spoke of it ('Worse') is no longer true, and goes
+export function overNow(){ q=q.filter(n=>!n.bad); if(cur?.bad) hide(); }
 export function hide(){cur=null;$('#note').classList.remove('on');document.body.classList.remove('noted');}
 $('#note').addEventListener('click',e=>{ const to=e.target.closest('[data-post]'); if(to){ if(cur?.share) post(to.dataset.post,cur.share); return; } if(e.target.closest('[data-share-one]')){ if(cur?.share){const s=cur.share;clearTimeout(tm);tm=setTimeout(pump,6000);shareOne(s);} return; } q=[];hide();});
 // one tap: a picture of that moment and a caption made only of lines the reviewers passed
