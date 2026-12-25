@@ -63,5 +63,10 @@
  "waste-caustic": "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/14798/JSON",
  "word-oneJar": "https://www.riskassess.co.nz/docs/DisposalOfChemicalWastes.pdf https://www.ase.org.uk/download/file/fid/18910",
  "waste-hot": "https://www.flinnsci.com/globalassets/flinn-scientific/all-free-pdfs/sn030-bunsen-burner-and-hot-plate-safety.pdf https://www.hse.gov.uk/healthservices/scalding-burning.htm https://en.wikipedia.org/wiki/Scalding",
- "x-ag-nh3": "https://en.wikipedia.org/wiki/Tollens%27_reagent"
+ "x-ag-nh3": "https://en.wikipedia.org/wiki/Tollens%27_reagent",
+ "say-ured": "https://en.wikipedia.org/wiki/Universal_indicator",
+ "say-uorange": "https://en.wikipedia.org/wiki/Universal_indicator",
+ "say-ublue": "https://en.wikipedia.org/wiki/Universal_indicator",
+ "say-uviolet": "https://en.wikipedia.org/wiki/Universal_indicator",
+ "eto-w": "https://en.wikipedia.org/wiki/Sodium_ethoxide"
 }

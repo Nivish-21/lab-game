@@ -21,7 +21,7 @@ export function pH(v) {
   const V=Math.max(vol(v)-amt(v,'EtOH'),.2), c=s=>amt(v,s)/V;
   if (c('H2SO4c')>.05) return 0;
   if (c('Cl2aq')>.01 && c('OH')<.01) return 2.6;
-  const h=c('H')+c('SO2aq')*.3, oh=c('OH');
+  const h=c('H')+c('SO2aq')*.3, oh=c('OH')+c('EtO');
   if (h>EPS*2) return Math.min(6.5,Math.max(0,1-Math.log10(h)));
   if (oh>EPS*2) return Math.max(7.5,Math.min(14,13+Math.log10(oh)));
   if (c('HAc')>.01) return Math.min(6.4,c('Ac')>.01 ? 4.76+Math.log10(c('Ac')/c('HAc')) : 2.9);

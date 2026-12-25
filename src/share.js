@@ -4,7 +4,12 @@ import {HOLD} from './hold.js';
 const W=k=>HOLD.has('word-'+k)?'':WORDS[k][1];
 const TOLD={pink:SAYS.pink,endpoint:SAYS.end,'balloon-co2':SAYS.balloonDown,'balloon-h2':SAYS.balloonUp,snow:SAYS.snow,distil:SAYS.distil,magnet:SAYS.magnet,spit:SLIPS.acid}; // pages made by a tool, not by a reaction
 // the frozen line behind a notebook page, with its warning
-export function lineOf(id){ const P=PAGE[id], r=ROWS.find(r=>r.book===id&&r.t&&r.why&&!r.q&&!HOLD.has(r.id))||FLAMES.find(f=>f.book===id)||TOLD[id]||{}; return {key:id,t:P.name,why:r.why||'',danger:r.danger||P.warn||'',eq:r.eq||''}; }
+// row: the reaction that really made it, where the notebook knows; else the one the page's own recipe makes
+const OWN={ammonia:'nh3-warm','orange-green':'cr-etoh','purple-gone':'mn-fe2',plating:'fe-cu',volcano:'c2'};
+const tells=(id,row)=>ROWS.find(r=>r.id===row&&r.book===id&&r.t&&r.why&&!r.q&&!HOLD.has(r.id));
+export function lineOf(id,row){ const P=PAGE[id], r=tells(id,row)||tells(id,OWN[id])||ROWS.find(r=>r.book===id&&r.t&&r.why&&!r.q&&!HOLD.has(r.id))||FLAMES.find(f=>f.book===id)||TOLD[id]||{}; return {key:id,t:P.name,why:r.why||'',danger:care(r.danger,P.warn),eq:r.eq||''}; }
+// a reaction's own warning and its page's: every sentence of both, each once
+export const care=(a,b)=>{ const cut=t=>(t||'').match(/[^.!?]+[.!?]+/g)?.map(x=>x.trim())||[t].filter(Boolean); return [...new Set([...cut(a),...cut(b)])].join(' '); };
 export const awardLine=id=>{const a=AWARDS.find(a=>a.id===id);return {key:'award-'+id,t:a.name,why:a.line,danger:'',won:1};};
 const stop=s=>s&&(/[.!?]$/.test(s)?s:s+'.');
 export const HOME='https://nivish-21.github.io/lab-game/';
