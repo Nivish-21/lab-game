@@ -135,7 +135,7 @@ dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translat
   #tray{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:0 0 calc(4px + var(--safe));width:100%;left:0;transform:none;bottom:0;border-radius:0}.dark #tray{transform:translateY(110%)}#shelfBox{min-width:0}#tabs{max-width:none;margin:0;grid-column:1/-1;grid-row:1;justify-content:center;padding:0 10px 3px}#tools{justify-content:flex-start}
   .t{height:54px}.t .th{width:34px;height:34px}.b{height:88px}.b .pic{height:38px}
   #ctl{left:auto;right:8px;max-width:58vw;justify-content:flex-end}#ctl.fire button{height:58px;min-width:62px;font-size:13px}#ctl.fire .th{width:32px;height:32px}#ctl .fireh{text-align:right;font-size:16px}body.hasctl #stink{left:auto;right:8px;width:58vw;text-align:right;transform:none}
-  body:not(.wireroom) #note{left:8px;right:auto;width:min(270px,38vw);margin:0;top:62px}#note h2{font-size:18px}#note p{font-size:14.5px}
+  body:not(.wireroom) #note{left:8px;right:auto;width:min(270px,38vw);margin:0;top:62px}body:not(.wireroom) #note .ft{position:absolute;left:calc(100% + 6px);top:-5px;margin:0}#note h2{font-size:18px}#note p{font-size:14.5px}
   #wire{grid-template-columns:1fr 1fr;gap:4px 14px}}
 .shr{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:3px 13px 0 10px;border-radius:3px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;font-stretch:85%;flex:none}.shr svg{width:20px;height:20px;margin-top:-4px}
 .ft{display:flex;gap:5px;margin-top:7px}.ft .shr{flex:0 1 auto;padding:3px 9px 0;font-size:14.5px;min-height:42px;white-space:nowrap}.ft .shr:first-child{background:var(--haz);color:var(--ink);padding-left:8px}
