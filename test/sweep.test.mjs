@@ -89,14 +89,62 @@ test('a refusal works both ways round, for every two bottles', () => {
   for (const a of ids) for (const b of ids) if (a < b && no(a, b) !== no(b, a)) oneWay.push(a + ' and ' + b);
   assert.deepEqual(oneWay, []);
 });
-test('permanganate in hydrochloric acid warns of chlorine, and a boiled enzyme does nothing', () => {
-  assert.match(watch(['kmno4', 'hcl']).said.find(s => s.id === 'mn-cl')?.row.danger || '', /poison gas/);
-  assert.ok(watch(['potato', 'peroxide']).said.some(s => s.id === 'potato'));
-  const v = C.newVessel('beaker');
-  for (const id of ['potato', 'water']) C.add(v, chem[id].give, 1, {id});
-  v.burner = 2; for (let i = 0; i < 400; i++) C.tick(v, .05);
-  v.burner = 0; v.T = 25; v.ev.length = 0;
-  C.add(v, chem.peroxide.give, 1, {id: 'peroxide'});
-  for (let i = 0; i < 60; i++) C.tick(v, .05);
-  assert.ok(!v.ev.some(e => e.t === 'row' && e.row.id === 'potato'));
+test('permanganate in hydrochloric acid warns of chlorine', () => {
+  assert.match(watch(['kmno4', 'hcl']).said.find(s => s.id === 'mn-cl')?.row.danger || '', /poison gas.*only a teacher/);
+  assert.ok(!watch(['kmno4', 'hcl', 'kscn']).said.some(s => s.id === 'mn-cl') || !watch(['kscn', 'kmno4', 'hcl']).said.some(s => s.id === 'mn-cl'));
+});
+const orders = l => l.length < 2 ? [l] : l.flatMap((x, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map(r => [x, ...r]));
+test('permanganate, hydrochloric acid and an ammonium salt or ammonia are refused in all six orders', () => {
+  for (const a of ['nh4cl', 'ammonia']) for (const o of orders(['kmno4', 'hcl', a])) assert.ok(watch(o).refused, o.join(' + '));
+});
+test('no route to chlorine ever meets ammonia: every three bottles with ammonia or ammonium chloride among them, in every order', () => {
+  const A = ['NH3', 'NH4', 'NH4Cls', 'CuNH3', 'ZnNH3'], G = ['Cl2', 'Cl2aq', 'OCl', 'Bleach'], bad = [];
+  let n = 0;
+  for (const am of ['ammonia', 'nh4cl']) for (const x of ids) for (const y of ids) for (const o of [[am, x, y], [x, am, y], [x, y, am]]) {
+    const v = C.newVessel('beaker'); n++;
+    for (const id of o) {
+      if (C.refuse(v, id)) break;
+      C.add(v, chem[id].give, 1, {id});
+      for (let i = 0; i < 12; i++) { C.tick(v, .1); v.ev.length = 0; if (A.some(s => v.n[s] > .01) && G.some(s => v.n[s] > .01)) { bad.push(o.join('+')); break; } }
+    }
+  }
+  console.log('mixes with ammonia tried', n);
+  assert.deepEqual([...new Set(bad)], []);
+});
+test('the gas tube, the filter, the still, the burette and a glass poured into a glass ask the same question', () => {
+  const m = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.equal(m.split('C.trap(').length - 1, 4);
+  assert.ok(C.trap({MnO4: .1, H: .5, Cl: .5}, {NH3: .001}) && C.trap({MnO4: .1, NH4: .5, Cl: .5}, {H: 1, Cl: 1}) && C.trap({H2SO4c: 1, NaCls: 1, Cr2O7: .2}, {NH4Cls: 1}));
+  assert.equal(C.trap({MnO4: .1, NH4: .5, Cl: .5}), null, 'without acid it is harmless');
+});
+test('warmed past its limit and cooled again, yeast and potato stay spent, until a fresh piece goes in', () => {
+  const ran = (first, warm, then) => {
+    const v = C.newVessel('beaker'), said = [];
+    const go = (id, s) => { C.add(v, chem[id].give, 1, {id}); for (let i = 0; i < s * 20; i++) { C.tick(v, .05); said.push(...v.ev.splice(0).filter(e => e.t === 'row').map(e => e.row.id)); } };
+    for (const id of first) go(id, .5);
+    v.T = warm; C.tick(v, .01); v.T = 30; said.length = 0; v.told = {};
+    for (const id of then) go(id, 4);
+    return said;
+  };
+  for (const [first, then, row] of [[['yeast', 'water'], ['sugar'], 'ferment'], [['yeast', 'water'], ['glucose'], 'ferment-g']]) { assert.ok(!ran(first, 60, then).includes(row), row); assert.ok(ran(first, 45, then).includes(row), row + ' warm'); assert.ok(ran(first, 60, ['yeast', ...then]).includes(row), row + ' fresh'); }
+  assert.ok(!ran(['potato', 'water'], 61, ['peroxide']).includes('potato'));
+  assert.ok(ran(['potato', 'water'], 50, ['peroxide']).includes('potato'));
+});
+test('with the battery off, no tool, page, tile, award or shared page speaks of it', async () => {
+  const {BATTERY, inPlay} = await import('../src/rooms.js'), {BOOK_IDS, AWARDS, PAGE, ROWS: R} = await import('../src/content.js'), {shared} = await import('../tools/pages.mjs');
+  if (BATTERY) return;
+  const powered = Object.values(PAGE).filter(p => p.mix.includes('battery')).map(p => p.id);
+  assert.deepEqual(powered.filter(inPlay), []);
+  assert.deepEqual(R.filter(r => r.power && r.book && inPlay(r.book)), []);
+  assert.ok(!AWARDS.some(a => a.pages?.some(p => !inPlay(p))));
+  assert.ok(!shared().some(x => /batter/i.test(x.t + x.why + x.danger)));
+  assert.ok(!fs.readdirSync(new URL('../p/', import.meta.url)).some(f => powered.includes(f.split('.')[0])));
+  assert.match(fs.readFileSync(new URL('../src/ui.js', import.meta.url), 'utf8'), /BATTERY\|\|t\.id!=='battery'/);
+  assert.match(fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'), /if\(id==='battery'\)\{ if\(!BATTERY\) return;/);
+  assert.equal(BOOK_IDS.filter(inPlay).length, 84);
+});
+test('chalk is the test for carbon dioxide only when the gas met limewater', () => {
+  assert.deepEqual(watch(['soda', 'fizzy', 'cacl2']).said.filter(s => s.id === 'ca-co3'), []);
+  assert.ok(watch(['limewater', 'co2gas']).said.some(s => s.id === 'ca-co3'));
+  assert.ok(watch(['limewater'], 'breath').said.some(s => s.id === 'ca-co3'));
 });

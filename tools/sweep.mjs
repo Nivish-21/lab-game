@@ -3,6 +3,7 @@
 import * as C from '../src/chem.js';
 import * as K from '../src/content.js';
 import {lineOf} from '../src/share.js';
+import {BATTERY} from '../src/rooms.js';
 const {CHEMICALS, SPECIES, FLAMES, SAYS, ROWS} = K;
 export const ids = CHEMICALS.map(c => c.id), chem = Object.fromEntries(CHEMICALS.map(c => [c.id, c]));
 
@@ -67,7 +68,7 @@ export function faults({said, seen, E, v, pages = []}) {
   if (!f && !C.isEmpty(v)) for (const e in COLOURS) { const l = Object.keys(v.n).filter(k => v.n[k] > .06 && new RegExp(e === 'Na' ? '^Na' : e === 'K' ? '^(K|alum)' : e === 'Li' ? '^Li' : e === 'Ca' ? '^(Ca|Bleach|Plaster|Gypsum)' : '^(Cu|Bened|Biu)').test(k)); if (l.length) out.push('no flame colour, with ' + l.join(',')); }
   return out.filter(x => !MEANT[x]);
 }
-export const STATES = ['poured', 'heated', 'titrated', 'battery', 'lit', 'dry', 'breath'];
+export const STATES = ['poured', 'heated', 'titrated', 'battery', 'lit', 'dry', 'breath'].filter(s => BATTERY || s !== 'battery');
 if (process.argv[1]?.endsWith('sweep.mjs')) {
   const [what = 'pairs', part = '1/1'] = process.argv.slice(2), [p, n] = part.split('/').map(Number), found = new Map(); let glasses = 0, i = 0;
   const go = mix => { if (i++ % n !== p - 1) return; for (const st of what === 'triples' ? STATES.slice(0, -1) : STATES) { const w = watch(mix, st); if (w.refused) return; glasses++; for (const f of faults(w)) { const g = found.get(f) || {n: 0, eg: mix.join('+') + ' ' + st}; g.n++; found.set(f, g); } } };

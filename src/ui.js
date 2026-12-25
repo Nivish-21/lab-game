@@ -3,7 +3,7 @@ import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS as ALL_AWARDS,
 import * as snd from './sound.js';
 import {HOLD} from './hold.js';
 import {fresh,read} from './saved.js';
-import {inPlay,SHARING} from './rooms.js';
+import {inPlay,SHARING,BATTERY} from './rooms.js';
 import {shareCard} from './sharecard.js';
 import {caption,picture,photo,lineOf,awardLine,POST} from './share.js';
 // the notebook shows and counts only the pages that reviewers have passed
@@ -29,7 +29,7 @@ export const th=id=>`<i class="th" style="${pos(id)}"></i>`;
 const SHELVES=[['liquid','Liquids'],['powder','Powders'],['metal','Metals'],['drops','Drops'],['cupboard',"Teacher's cupboard"]];
 export const mine=[]; export let myst=null; let shelf='liquid', hints=new Set(), leadId=null;
 export function setMyst(m){myst=m;shelf=m?'mine':'liquid';drawShelf();}
-const OUT=TOOLS.filter(t=>!t.say||!HOLD.has('say-'+t.say)).sort((a,b)=>(b.id==='empty')-(a.id==='empty')); // a tool waits in the drawer until its lines have passed; the bin comes first
+const OUT=TOOLS.filter(t=>BATTERY||t.id!=='battery').filter(t=>!t.say||!HOLD.has('say-'+t.say)).sort((a,b)=>(b.id==='empty')-(a.id==='empty')); // a tool waits in the drawer until its lines have passed; the bin comes first
 export function drawTools(on){ $('#tools').innerHTML=OUT.map(t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.id==='empty'&&word('bin')||t.name}</span></button>`).join(''); }
 export function markTools(on){ for(const b of $('#tools').children){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
 const groups=()=>[...(mine.length||myst?[['mine',word('yours')||'Yours',[...(myst?[myst]:[]),...mine]]]:[]),...SHELVES.map(([id,n])=>[id,n,CHEMICALS.filter(c=>c.shelf===id)])];

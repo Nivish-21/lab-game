@@ -78,4 +78,9 @@
 "fire-S-water":{"text":"Sulphur is on fire: water jet -> scatters it"},
 "sugar-acid":{"b":"carbon + water","if":"the acid takes the water out; the hot acid also gives sulphur dioxide"},
 "perox-mn":{"if":"with manganese dioxide"},
-"i2-vapour":{"a":"iodine","b":"iodine vapour","if":"warmed; sublimes slowly even when cold"}}
+"i2-vapour":{"a":"iodine","b":"iodine vapour","if":"warmed; sublimes slowly even when cold"},
+"potato":{"text":"hydrogen peroxide -> oxygen (with potato; not while the glass is above 60 C, and never again once it has been, until a fresh piece goes in)"},
+"ferment":{"text":"sugar -> ethanol + carbon dioxide (with yeast + water; above 20 C; below 48 C; never again once it has been above 55 C, until fresh yeast goes in)"},
+"ferment-g":{"text":"glucose -> ethanol + carbon dioxide (with yeast + water; above 20 C; below 48 C; never again once it has been above 55 C, until fresh yeast goes in)"},
+"mn-cl":{"text":"permanganate + chloride + hydrogen ions -> manganese(II) ions + chlorine (with water; not with iron(II) ions, hydrogen peroxide, iodide, sulphurous acid, hydrogen sulphide, ammonia, ammonium ions or thiocyanate; permanganate, hydrochloric acid and ammonia or an ammonium salt in one glass is refused, in every pouring order, with the words of x-cl2-nh3) | 2MnO₄⁻ + 10Cl⁻ + 16H⁺ → 2Mn²⁺ + 5Cl₂ + 8H₂O"}
+}

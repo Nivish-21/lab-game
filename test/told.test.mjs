@@ -4,15 +4,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {bench, C, K} from './bench.mjs';
 const {lineOf, care, caption, short, POST, weigh} = await import('../src/share.js');
+const {inPlay} = await import('../src/rooms.js');
 const {placeFor} = await import('../src/waste.js');
 const {ROWS, PAGE, CHEMICALS, SAYS, WORDS} = K;
-const told = ROWS.filter(r => r.book && r.t && r.why && !r.q);
+const told = ROWS.filter(r => r.book && r.t && r.why && !r.q && inPlay(r.book));
 const sentences = t => (t || '').match(/[^.!?]+[.!?]+/g)?.map(x => x.trim()) || [];
 
 test('a notebook page told without a history tells the reaction its own recipe makes', () => {
   const TOOLS = ['burner', 'bath', 'ice', 'splint', 'shake', 'battery'], wrong = [];
   let n = 0;
-  for (const P of Object.values(PAGE)) {
+  for (const P of Object.values(PAGE).filter(P => inPlay(P.id))) {
     if (!P.mix.every(m => CHEMICALS.some(c => c.id === m) || TOOLS.includes(m))) continue;
     const made = [], b = bench();
     b.v.ev.push = function (...e) { for (const x of e) if (x.t === 'row' && x.row.book === P.id && x.row.why) made.push(x.row.id); return Array.prototype.push.apply(this, e); };
