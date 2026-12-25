@@ -185,6 +185,11 @@ test('vinegar and pure ethanoic acid let chlorine out of bleach, with the warnin
     const w = watch(['naoh', 'chlorine', acid, acid, acid]);
     assert.match(w.said.find(s => s.id === 'ocl-a')?.row.danger || '', /The gas is poisonous/, acid);
   }
+  // every acid on the shelf onto bleach: a warning; with ammonia or its salt anywhere in the order: refused
+  for (const acid of ['hcl', 'h2so4d', 'h2so4', 'vinegar', 'ethanoic']) {
+    assert.ok(watch(['naoh', 'chlorine', acid, acid, acid]).said.some(s => /gas is poisonous/.test(s.row.danger || '')), acid + ' warns');
+    for (const am of ['ammonia', 'nh4cl']) for (const l of [['naoh', 'chlorine', acid, am], ['naoh', 'chlorine', am, acid], ['naoh', am, 'chlorine', acid], [acid, am, 'chlorine', 'naoh']]) assert.ok(watch(l).refused, l.join('+'));
+  }
   const said = l => watch(l).said.map(s => s.id);
   assert.ok(!said(['naoh', 'vinegar']).includes('ocl-a') && !said(['naoh', 'chlorine']).includes('ocl-a') && !said(['chlorine', 'vinegar']).includes('ocl-a'));
   const p = C.newVessel('beaker'); p.n = {H2O: 1, Bleach: .5, HAc: 2}; const l = []; for (let i = 0; i < 60; i++) { C.tick(p, .05); l.push(...p.ev.splice(0).filter(e => e.t === 'row').map(e => e.row.id)); }
