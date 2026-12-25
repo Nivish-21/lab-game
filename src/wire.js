@@ -6,7 +6,7 @@ export const CHOICES = {
   earth:{name:'Cooler earthed',opts:[[false,'No'],[true,'Yes']]},
   guard:{name:'Fuse box',opts:[['none','Nothing'],['fuse','Fuse'],['rccb','RCCB']]},
 };
-const FUSE='A fuse melts, and an MCB trips, when the current stays above its rating for long enough, or jumps far above it. What goes through a person is a fraction of an amp, far below any fuse or MCB rating, and more than enough to kill.';
+const FUSE='A fuse melts, and an MCB trips, when the current stays above its rating for long enough, or jumps far above it. What goes through a person is a fraction of an amp, far below the rating of a house fuse or MCB, and more than enough to kill.';
 const RCCB='The RCCB saw that some current was not coming back and switched off in a blink.';
 const R=(id,harm,path,trip,page,title,why)=>({id,harm,path,trip,page,title,why});
 // The cooler has a fault: inside it, a live wire has come loose and touches the metal body.

@@ -475,14 +475,14 @@ export const BOOK = [
     ['yellow','Sudden yellow','Two clear liquids',['pbno3','ki'],'Lead is poisonous. Gloves, and no sink.'],
     ['purple-gone','Purple vanishes','Purple, acid and pale green iron',['kmno4','water','h2so4d','feso4']],
     ['cu-iodide','Blue turns muddy','Blue copper meets an iodide',['cuso4','ki']],
-    ['endpoint','The exact drop','Stop at the first faint pink that stays after swirling.',['hcl','naoh','phph','burette']]]},
+    ['endpoint','The exact drop','Stop at the first faint pink that stays after swirling.',['hcl','naoh','phph','burette'],'Sodium hydroxide burns the eyes. Goggles on.']]},
   {g:'Fizz and foam',e:[
     ['paste','Elephant toothpaste','Peroxide, soap, iodide',['peroxide','soap','ki'],'Use weak peroxide and wear goggles. The strong kind burns skin.'],
     ['volcano','Volcano','From the kitchen: a powder and a sour liquid',['bicarb','vinegar']],
     ['shake','Shaken fizzy drink','You already know this one',['fizzy','shake']],
     ['snake','The black snake','Sugar and a strong dehydrating acid.',['sugar','h2so4'],'The fumes sting and the acid burns skin. Fume cupboard only.'],
     ['marble','Marble fizzes','Acid rain on a statue',['marble','hcl']],
-    ['metal-acid','Metal in acid','A reactive metal, like magnesium or zinc.',['magnesium','hcl']],
+    ['metal-acid','Metal in acid','A reactive metal, like magnesium or zinc.',['magnesium','hcl'],'Hydrogen burns. Keep flames away.'],
     ['catalyst','Helper that is never used up','Make peroxide fall apart',['peroxide','ki']],
     ['ferment','Yeast wakes up','Something alive, something sweet',['yeast','sugar','water']],
     ['catalase','The potato foams','A vegetable and a weak bleach',['potato','peroxide']],
@@ -534,7 +534,7 @@ export const BOOK = [
     ['f-iron','Iron sparks','Loop: a grey powder',['iron','loop']]]},
 ];
 BOOK.push({g:'The wet floor',e:[
-    ['w-dry','Rubber only helps while everything stays dry: a wet floor, a metal tap or a second wire changes that','Chappals on, everything dry.',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','A very dangerous way to stand','No chappals, one puddle',[]],
+    ['w-dry','Rubber only helps while everything stays dry: a wet floor, a second wire, or a metal tap whose pipes are earthed, changes that','Chappals on, everything dry.',[]],['w-bird','The bird on the wire','Look out of the window',[]],['w-wetsole','Wet chappals','Same chappals, one puddle',[]],['w-barewet','A very dangerous way to stand','No chappals, one puddle',[]],
     ['w-tap','Chappals did not help','A metal tap can be another road to earth, if its pipes are earthed.',[]],['w-both','Nothing trips','A breaker cannot stop this one.',[]],['w-fuse','The fuse did nothing','A fuse guards the wire, not you.',[]],['w-rccb','A jolt, then off','Fit the box that counts what comes back',[]],['w-earth','You felt little or nothing, because the fault took the earth wire','Give the fault an easier road to earth than your body is.',[]]]});
 export const BOOK_IDS = BOOK.flatMap(g=>g.e.map(e=>e[0]));
 
@@ -567,13 +567,13 @@ export const PAGE = Object.fromEntries(BOOK.flatMap(g=>g.e.map(([id,name,hint,mi
 export const REFUSE = [
   {id:'x-alkali-acid',a:['H2SO4c'],b:['sodium','potassium','lithium'],a2:['NaM','KM','LiM'],b2:['h2so4'],why:'Concentrated sulphuric acid and sodium, potassium or lithium react violently and give off poisonous gases.'},
   {id:'x-k-cl2',a:['Cl2'],b:['potassium','lithium'],a2:['KM','LiM'],b2:['chlorine'],why:'Potassium and lithium burn fiercely in chlorine, which is a poison gas.'},
-  {id:'x-cl2-nh3',a:['Cl2','Cl2aq'],b:['ammonia'],a2:['NH3'],b2:['chlorine'],why:'Chlorine and ammonia make chloramine. With excess chlorine, nitrogen trichloride forms, which can explode.'},
+  {id:'x-cl2-nh3',a:['Cl2','Cl2aq'],b:['ammonia'],a2:['NH3'],b2:['chlorine'],why:'With excess ammonia, chloramine forms. With excess chlorine, nitrogen trichloride forms, which can explode.'},
   {id:'ocl-nh3',a:['OCl'],b:['ammonia'],why:'Not on this bench: bleach and ammonia make chloramine, a choking gas.'},
-  {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on a metal or iron sulphide gives off choking gas and spits. Water it down first: water in the glass, then the acid.'},
+  {id:'x-metal-conc',dry:1,a:['H2SO4c'],b:['zinc','magnesium','iron','fes'],a2:['ZnM','MgM','FeM','FeS'],b2:['h2so4'],why:'Concentrated sulphuric acid on zinc, magnesium, iron sulphide or hot iron gives off choking gas and spits. Acid goes into water, never the other way round.'},
   {id:'x-zn-s',dry:1,a:['ZnM','MgM'],b:['sulphur'],a2:['S','Smelt'],b2:['zinc','magnesium'],why:'Zinc and magnesium react fiercely with sulphur when heated, and magnesium burns.'},
   {id:'x-ag-nh3',a:['Ag','AgCl','Ag2O'],b:['ammonia'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
   {id:'x-nh3-ag',a:['NH3','CuNH3'],b:['agno3'],why:'Silver and ammonia can dry into something that explodes at a touch. Not on this bench.'},
-  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','potato','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','Potato','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. Dry, with fuel or strong acid, it can catch fire or explode.'},
+  {id:'x-mn-fuel',a:['KMnO4s','MnO4'],b:['magnesium','zinc','iron','sugar','glucose','sulphur','h2so4','ethanol'],a2:['MgM','ZnM','FeM','sugar','sugarAq','glucose','S','H2SO4c','EtOH'],b2:['kmno4'],why:'Permanganate is an oxidiser. With fuel or concentrated sulphuric acid, it can catch fire or explode.'},
 ];
 
 // What happens when you push it. why is what the caption says; the engine decides when.
