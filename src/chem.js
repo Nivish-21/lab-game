@@ -78,7 +78,8 @@ function ready(v,r,act) {
   for (const s in r.w) if (amt(v,s)<r.w[s]) return false;
   for (const s in r.min) if (amt(v,s)<r.min[s]) return false;
   for (const s in r.max) if (amt(v,s)>r.max[s]) return false;
-  for (const s in r.un) if (amt(v,s)>r.un[s]) return false;
+  if (r.notPoured && v.added[r.notPoured]) return false; // the glass did not make what was poured into it
+  if (!(r.pouredAnyway && v.added[r.pouredAnyway])) for (const s in r.un) if (amt(v,s)>r.un[s]) return false;
   for (const s in r.head) if ((v.head[s]||0)<r.head[s]) return false;
   for (const s in r.frac) if (share(v,s)<r.frac[s]) return false;
   if (r.any && !r.any.some(s=>amt(v,s)>.02)) return false;
