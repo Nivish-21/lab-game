@@ -718,7 +718,7 @@ export const DOES={
   phew:{when:'the fire is out: covered, or put out the right way',says:'He wipes his forehead and breathes out. Never when water has made the fire worse.'},
   flare:{when:'magnesium burns, or a metal glows as it reacts',says:'He turns away with his arm across his eyes, then blinks at the spots.'},
   cold:{when:'a glass is put in ice, or a mixture that takes in heat',says:'He hugs himself and shivers slowly, his face goes a little blue and his breath shows.'},
-  hot:{when:`a glass being heated reaches ${HOT} °C`,says:'He leans back, tugs at his collar and sweats. No fan.'},
+  hot:{when:`while the burner or the hot bath is on and the glass has reached ${HOT} °C`,says:'He leans back, tugs at his collar and sweats. No fan.'},
   steam:{when:'steam comes off a glass',says:'He flinches back, his glasses fog up, and he wipes them. No smell face.'},
 };
 // Smells that no harmful gas stands behind, by the word the smell line begins with. held: no source yet, so he does not act it

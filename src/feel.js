@@ -15,7 +15,8 @@ export function ofEvent(e,all){ const r=e.row||{}, x=(name,strength=1)=>DOES[nam
   if(e.t==='row') return r.pop?x('pop'):r.glow?x('flare',.7):r.relight||r.puff?x('fire',.6):r.heat<0?x('cold'):[];
   return []; }
 // a glass on the burner or in the bath crosses the line once; it must cool again before he feels it again
-export const hotNow=(s,was)=>s.T>=HOT&&!!(s.burner||s.bath)||was&&s.T>COOL;
+export const hotNow=(s,was)=>heatedHot(s)||was&&s.T>COOL;
+export const heatedHot=s=>s.T>=HOT&&!!(s.burner||s.bath); // he sweats beside the flame or the bath, never at a warm glass alone
 export const steaming=s=>(s.flux?.steam||0)>0||(s.head.steam||0)>.05;
 export const inAir=glasses=>GASES.flatMap(a=>ofGas(a,amountOf(glasses,a.id)));
 // a smell that a reaction gives off without a harmful gas behind it
