@@ -699,3 +699,17 @@ export const WORDS = {
   seenHow:['notebook, under a page that was only seen (on screen since the first version)','Seen by accident. Make it cleanly and it counts.'],
   all:['button at the end of the shelf names: opens a sheet with every bottle; also the heading of that sheet','All'], search:['faint word in the box at the top of that sheet: finds a bottle by name or formula','Search'],
 };
+
+// What the air does to the assistant. from: how much of the gas he notices, in measures. dizzy: how much makes him dizzy, only where the source lists dizziness. says: what he then does, read by the reviewers.
+export const AIR = [
+  {id:'H2S',kind:'rotten',from:.05,dizzy:.75,says:'He pinches his nose and turns green, as if about to be sick, and never is. With a lot of it he goes dizzy.'},
+  {id:'Cl2',kind:'harm',from:.05,dizzy:.6,says:'He coughs and waves it away. With a lot of it he goes dizzy.'},
+  {id:'SO2',kind:'harm',from:.05,says:'He coughs and waves it away. He does not go dizzy.'},
+  {id:'HClg',kind:'harm',from:.05,says:'He coughs and waves it away. He does not go dizzy.'},
+  {id:'NH3g',kind:'harm',from:.05,says:'He coughs and waves it away. He does not go dizzy.'},
+];
+// Smells that no harmful gas stands behind, by the word the smell line begins with
+export const SMELLS = [
+  {smell:'pear drops',kind:'sweet',says:'A good smell: eyes shut, he follows it with his nose and smiles.'}, {smell:'toffee',kind:'sweet',says:'A good smell: eyes shut, he follows it with his nose and smiles.'}, {smell:'bread and beer',kind:'sweet',says:'A good smell: eyes shut, he follows it with his nose and smiles.'},
+  {smell:'old hospital',kind:'odd',says:'A strange smell: he sniffs twice and looks puzzled.'},
+];
