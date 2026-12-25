@@ -26,18 +26,19 @@ export const ACTS={
   dust:{len:()=>2.5,keys:[[0,p({z:-.12,turn:.3,brow:-.3,lid:.6,smile:-.4})],[.32,p({z:.05,nod:.24,brow:-.5,open:.7,smile:-.4,lid:1,R:[.16,.94,.74],F:[.05,-.25,.53]})],[.95,p({z:-.14,turn:.12,brow:.3,lid:.25,smile:-.2,L:[-.62,1.25,.55]})]],at:[[.42,'cough']],wave:[.95,2.0]},
   // a small pop: a hop, the glasses jump, and then he likes it
   pop:{len:()=>2.2,keys:[[0,p({y:.17,brow:1,lid:-.3,open:.4,smile:-.1,sho:.10,L:[-.56,.62,.55],R:[.56,.62,.55]})],[.26,p({y:-.04,brow:.8,lid:-.2,open:.25,smile:.1})],[.6,p({y:.05,brow:.5,lid:.05,smile:1})]],at:[[.02,'hop']]},
+  // hold, most: he stays in the pose while it is still going on, for at most so many seconds. He never uncovers his eyes at a glare that is still there
   // something is burning: back, wide eyes, open hands up at shoulder height. Alarm, not a cheer
-  fire:{len:s=>1.2+s*1.3,keys:[[0,p({z:-.24,y:.05,nod:-.12,brow:1,lid:-.35,open:.5,smile:-.4,sho:.06,L:[-.78,1.22,.50],R:[.78,1.22,.50]})],[1.2,p({z:-.20,y:.02,brow:.8,lid:-.2,open:.15,smile:-.4,L:[-.72,.98,.58],R:[.72,.98,.58]})]],at:[]},
+  fire:{hold:1.4,most:6,len:s=>1.2+s*1.3,keys:[[0,p({z:-.24,y:.05,nod:-.12,brow:1,lid:-.35,open:.5,smile:-.4,sho:.06,L:[-.78,1.22,.50],R:[.78,1.22,.50]})],[1.2,p({z:-.20,y:.02,brow:.8,lid:-.2,open:.15,smile:-.4,L:[-.72,.98,.58],R:[.72,.98,.58]})]],at:[]},
   // it is out: the back of a hand over the forehead, and a long breath
   phew:{len:()=>3,keys:[[0,p({y:.02,tilt:.08,brow:.4,lid:.9,smile:.1,R:[-.22,1.50,.66],F:[-.24,.25,.42]})],[.55,p({y:.02,tilt:-.08,brow:.4,lid:.9,smile:.1,R:[.36,1.50,.62],F:[.30,.25,.40]})],[1.15,p({y:-.06,nod:.12,brow:.3,lid:1,smile:.3,open:.35,sho:-.12})],[2.1,p({y:.03,brow:.4,lid:.05,smile:.9})]],at:[[1.2,'sigh']]},
   // too bright to look at: head away, arm across the eyes, then spots
-  flare:{len:s=>1.9+s*1.2,keys:[[0,p({z:-.16,turn:.5,nod:.10,brow:-.6,lid:1,smile:-.5,R:[-.20,1.24,.68],F:[-.24,.07,.50]})],[1.35,p({z:-.10,turn:.15,brow:.7,lid:.1,smile:-.2,open:.12})]],at:[[1.45,'spots'],[1.6,'blink'],[2.0,'blink']]},
+  flare:{hold:1.2,most:99,len:s=>1.9+s*1.2,keys:[[0,p({z:-.16,turn:.5,nod:.10,brow:-.6,lid:1,smile:-.5,R:[-.20,1.24,.68],F:[-.24,.07,.50]})],[1.35,p({z:-.10,turn:.15,brow:.7,lid:.1,smile:-.2,open:.12})]],at:[[1.45,'spots'],[1.6,'blink'],[2.0,'blink']]},
   // hugs himself and shivers slowly; a little blue, his breath showing
   cold:{len:()=>3.2,keys:[[0,p({y:-.05,sho:.10,nod:.08,brow:.5,open:.15,smile:-.5,lid:.2,shiver:2,L:[.30,.52,.55],R:[-.30,.56,.58]})],[2.5,p({y:-.02,brow:.4,smile:-.2,lid:.1,L:[.26,.48,.56],R:[-.26,.52,.58]})]],at:[[.15,'frost'],[.8,'breath'],[1.9,'breath'],[2.6,'thaw']]},
   // warm work: leans back, a finger in the collar, beads on the forehead
-  hot:{len:()=>3.2,keys:[[0,p({z:-.18,y:.04,brow:.6,lid:-.1,smile:-.4})],[.35,p({z:-.12,nod:-.16,tilt:-.14,brow:.5,lid:.45,open:.22,smile:-.5,L:[-.15,.80,.56]})],[2.4,p({z:-.06,brow:.3,lid:.2,smile:.1})]],at:[[.25,'sweat']],wave:[.5,2.2,.06]},
+  hot:{len:()=>3.2,keys:[[0,p({x:.26,z:-.18,y:.04,brow:.6,lid:-.1,smile:-.4})],[.35,p({x:.26,z:-.12,nod:-.16,tilt:-.14,brow:.5,lid:.45,open:.22,smile:-.5,L:[-.10,.63,.57]})],[2.4,p({x:.26,z:-.06,brow:.3,lid:.2,smile:.1})]],at:[[.25,'sweat']],wave:[.5,2.2,.06]},
   // steam: a flinch, white glasses, then each glass wiped clear with a finger
-  steam:{len:()=>3.6,keys:[[0,p({z:-.26,y:.05,turn:.2,brow:.6,lid:.6,smile:-.5})],[.6,p({z:-.12,brow:.9,lid:0,smile:-.4,open:.12,tilt:.08})],[1.45,p({z:-.10,brow:.5,lid:.3,smile:-.2,R:[-.14,1.24,.68],F:[-.15,.04,.53]})],[2.1,p({z:-.10,brow:.5,lid:.3,smile:-.2,R:[.18,1.24,.68],F:[.17,.04,.53]})],[2.8,p({brow:.4,lid:.05,smile:.5})]],at:[[.12,'fog'],[1.75,'clearL'],[2.35,'clearR']]},
+  steam:{len:()=>3.6,keys:[[0,p({x:.26,z:-.26,y:.05,turn:.2,brow:.6,lid:.6,smile:-.5})],[.6,p({x:.26,z:-.12,brow:.9,lid:0,smile:-.4,open:.12,tilt:.08})],[1.45,p({x:.26,z:-.10,brow:.5,lid:.3,smile:-.2,R:[-.14,1.24,.68],F:[-.15,.04,.53]})],[2.1,p({x:.26,z:-.10,brow:.5,lid:.3,smile:-.2,R:[.18,1.24,.68],F:[.17,.04,.53]})],[2.8,p({x:.20,brow:.4,lid:.05,smile:.5})]],at:[[.12,'fog'],[1.75,'clearL'],[2.35,'clearR']]},
   // one more look, two small sniffs, a puzzled face at the player
   odd:{len:()=>3.6,keys:[[0,p({y:.05,z:.1,nod:-.12,brow:.5,lid:.3,smile:-.1})],[1.5,p({y:.05,z:.12,tilt:.24,nod:.02,brow:.8,lid:.05,smile:-.35})]],at:[[.3,'sniff'],[.8,'sniff']]},
 };
