@@ -15,6 +15,7 @@ import * as ui from './ui.js';
 import {VERSION} from './version.js';
 import {HOLD} from './hold.js';
 const {S}=snd, {$}=ui, V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), R=Math.random, hexC=new T.Color(), DBG=new URLSearchParams(location.search).has('debug');
+const FACE=BLAST_FACE||DBG&&new URLSearchParams(location.search).has('blast');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let lab;
@@ -160,8 +161,8 @@ function bang(u,size=1,keepGlass=false){ if(u.bangKey){shoot(u.bangKey,u,230);u.
   for(let i=0;i<70*size;i++) spark(p.x,p.y+.1,p.z,R()<.5?'#ffd27a':'#fff1cf',1.9*size);
   document.body.classList.add('lit'); if(size>.8&&!calm){ // the light sweeps up the shelves, and a ring of smoke runs out
     lab.tween(.62,(e,k)=>{lab.flash.position.set(p.x+(k-.5)*1.2,p.y+.4+k*5.2,-1.1+.6*(1-k));lab.flash.color.set('#ffb45a');lab.flash.intensity=Math.max(lab.flash.intensity,95*size*(1-k*.75));},.06); for(let i=0;i<30;i++){const a=i/30*6.283;hexC.set('#8d8781');P.emit(PUFF,p.x+Math.cos(a)*.3,p.y+.15,p.z+Math.sin(a)*.3,Math.cos(a)*4.4,.35,Math.sin(a)*3.2,.9+R()*.3,.34,1.1,hexC.r,hexC.g,hexC.b,.5,0,0,2.4);} }
-  for(let i=0;i<34*size;i++){ const a=R()*6.28; hexC.set(R()<.5?'#3a3735':'#6b6662'); P.emit(PUFF,p.x+(R()-.5)*.4,p.y+R()*.5,p.z+(R()-.5)*.4,Math.cos(a)*(.4+R()*1.8)-(BLAST_FACE&&lab.port?.55:0),.7+R()*2.1,Math.sin(a)*(.3+R()*1.2),BLAST_FACE&&lab.port?1.3+R()*1.5:2.2+R()*2.8,.55+R()*.6,.55,hexC.r,hexC.g,hexC.b,.62,0,.05,1.5); }
-  marks.put(u.x+(R()-.5)*.2,Z+.1,2.6*size+.5,'#0b0a0a',1,.55); for(const o of U) o.m.wave=.03; helper.set('duck',1.15); if(BLAST_FACE) for(const a of ofBang(size)) helper.feel(a.name,a.strength); else if(size>.7){ setTimeout(()=>helper.blacken(),250); setTimeout(()=>helper.set('peek',2.2),1200); } upset({t:'bang'}); if(navigator.vibrate&&!calm) navigator.vibrate(60*size);
+  for(let i=0;i<34*size;i++){ const a=R()*6.28; hexC.set(R()<.5?'#3a3735':'#6b6662'); P.emit(PUFF,p.x+(R()-.5)*.4,p.y+R()*.5,p.z+(R()-.5)*.4,Math.cos(a)*(.4+R()*1.8)-(FACE&&lab.port?.55:0),.7+R()*2.1,Math.sin(a)*(.3+R()*1.2),FACE&&lab.port?1.3+R()*1.5:2.2+R()*2.8,.55+R()*.6,.55,hexC.r,hexC.g,hexC.b,.62,0,.05,1.5); }
+  marks.put(u.x+(R()-.5)*.2,Z+.1,2.6*size+.5,'#0b0a0a',1,.55); for(const o of U) o.m.wave=.03; helper.set('duck',1.15); if(FACE) for(const a of ofBang(size)) helper.feel(a.name,a.strength); else if(size>.7){ setTimeout(()=>helper.blacken(),250); setTimeout(()=>helper.set('peek',2.2),1200); } upset({t:'bang'}); if(navigator.vibrate&&!calm) navigator.vibrate(60*size);
   if(!keepGlass) smash(u,p,size); }
 function smash(u,p,size=1){ shards.burst(p.x,u.base+u.lift+.1,p.z,.8+size*.5,26+20*size); const lk=u.lk; if(lk.vol>.4){ hexC.set(liquidHex(lk)); for(let i=0;i<26;i++){const a=R()*6.28;P.emit(DROP,p.x,p.y,p.z,Math.cos(a)*(.6+R()*2.2),1+R()*3.4,Math.sin(a)*(.5+R()*1.6),1.2,.05+R()*.07,0,hexC.r,hexC.g,hexC.b,.95,0,-9,.2,1e3,.02);} setTimeout(()=>marks.put(u.x+.1,Z+.35,1.3+R()*.5,liquidHex(lk),0,.6),260); }
   const was=u.heat; if(was) heat(u,null); detach(u); u.gone=1.9; u.m.g.visible=false; reset(u); u.tiltTo=u.tilt=0; u.offTo.set(0,0,0); u.off.set(0,0,0); u.carry=null; refresh(); }
@@ -279,7 +280,7 @@ let binAsk=false; function binStep(dt){ const ask=ready&&spent(act)&&!jobs.lengt
   const want=binOpen?1.9:held?1.25:ask?.35+.3*Math.max(0,Math.sin(TIME.value*5)):0; binSwing+=(want-binSwing)*(1-Math.exp(-dt*12)); G.bin.lid.rotation.x=-binSwing; }
 
 // ---------- what the assistant senses: the gases really in the air, four times a second
-const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='sparkle'&&R()<.16){ const an=R()*6.28; hexC.set(R()<.5?'#ffd98a':'#ffc2d4'); P.emit(SPARK,p.x+Math.cos(an)*(.5+R()*.22),p.y+.12+Math.sin(an)*.42,p.z+.25,0,.16,0,.7+R()*.5,.15+R()*.10,-.1,hexC.r,hexC.g,hexC.b,1,1,0,.4); } };
+const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='smoke'){ hexC.set('#77716c'); P.emit(PUFF,p.x+(R()-.5)*.05,p.y,p.z,(R()-.5)*.08,.42+R()*.2,0,1.0+R()*.5,.07+R()*.04,.16,hexC.r,hexC.g,hexC.b,.62,0,0,.3); } else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='sparkle'&&R()<.16){ const an=R()*6.28; hexC.set(R()<.5?'#ffd98a':'#ffc2d4'); P.emit(SPARK,p.x+Math.cos(an)*(.5+R()*.22),p.y+.12+Math.sin(an)*.42,p.z+.25,0,.16,0,.7+R()*.5,.15+R()*.10,-.1,hexC.r,hexC.g,hexC.b,1,1,0,.4); } };
 function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const now=()=>U.filter(u=>!u.gone).map(u=>u.s), G=now(); for(const a of GASES){ const n=amountOf(G,a.id), lv=levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6) felt[a.id]=0; if(lv<=was) continue; felt[a.id]=lv; const need=a.green||a.from, still=()=>amountOf(now(),a.id)>=need; for(const x of ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) helper.feel(x.name,x.strength,still,x.tears); } }
 
 // five seconds to change your mind: the glass comes back exactly as it was
@@ -301,7 +302,8 @@ function helpStep(dt){ if(leadNow&&halo.visible) halo.material.opacity=.55+.45*M
 const film=[], sheet=document.createElement('canvas'); sheet.width=PW; sheet.height=PH; const shotMs=[];
 function shoot(key,u,ms){ film.push({key,x:u.x,at:performance.now()+ms}); film.sort((a,b)=>a.at-b.at); if(film.length>6) film.pop(); }
 function pose(x,f,empty){ const g=helper.g, p=g.position.clone(), r=g.rotation.y, sc=g.scale.x, vis=[ring,halo,G.bin,...(empty?U.map(u=>u.m.g):[])].map(o=>[o,o.visible]), hv=g.visible, sk=lab.skull?.visible; helper.place(x+.98,-1.15,1); g.rotation.y=-.12; g.visible=true; for(const [o] of vis) o.visible=false; if(lab.skull) lab.skull.visible=false; f(); if(lab.skull) lab.skull.visible=sk; for(const [o,v] of vis) o.visible=v; g.position.copy(p); g.rotation.y=r; g.scale.setScalar(sc); g.visible=hv; }
-function takePhoto(){ const t=performance.now(), {key,x}=film.shift(); pose(x,()=>lab.photo(x+.36,sheet)); keepPhoto(key,sheet); shotMs.push(+(performance.now()-t).toFixed(1)); }
+const stillBlack=()=>helper.black&&!((helper.wipe1||0)>.3); // no picture is ever taken of the still, black face: only of the bang itself or of the wipe
+function takePhoto(){ if(stillBlack()){ film[0].at=performance.now()+200; return; } const t=performance.now(), {key,x}=film.shift(); pose(x,()=>lab.photo(x+.36,sheet)); keepPhoto(key,sheet); shotMs.push(+(performance.now()-t).toFixed(1)); }
 ui.onTake(id=>startPour(id,'tap')); // from the sheet: the same as a tap on the bottle in the tray
 ui.setBench(()=>{ const c=document.createElement('canvas');c.width=PW;c.height=PH; pose(0,()=>lab.photo(.36,c),true); lab.render(); return c; }); // a page found before there were photographs: the tidy bench
 
