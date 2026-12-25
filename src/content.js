@@ -118,16 +118,16 @@ const LAB='A real lab never does this.';
 export const ROWS = [
 
   // --- things that go bang
-  {id:'na-water',needs:{NaM:1},w:{H2O:.3},makes:{Na:1,OH:1,H2:.5},rate:.24,heat:40,fuse:2.3,bang:1,move:'dart',flame:'#ffb43a',t:'Sodium meets water',eq:'2Na + 2H₂O → 2NaOH + H₂',why:'Sodium rips water apart. The heat sets off the hydrogen it makes.',danger:'Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection.',book:'na-water'},
-  {id:'k-water',needs:{KM:1},w:{H2O:.3},makes:{K:1,OH:1,H2:.5},rate:.5,heat:50,fuse:1.1,bang:1.35,move:'dart',flame:'#b98cff',t:'Potassium meets water',eq:'2K + 2H₂O → 2KOH + H₂',why:'Potassium holds its outer electron more loosely than sodium, so it lights at once, with a lilac flame.',danger:'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen.',book:'k-water'},
+  {id:'na-water',needs:{NaM:1},w:{H2O:.3},makes:{Na:1,OH:1,H2:.5},rate:.24,heat:40,fuse:2.3,bang:1,move:'dart',flame:'#ffb43a',t:'Sodium meets water',eq:'2Na + 2H₂O → 2NaOH + H₂',why:'Sodium rips water apart. The heat sets off the hydrogen it makes.',danger:'Sodium makes hydrogen that can catch fire, and it spits. In a real lab only a teacher does this, behind a screen, with eye protection.',book:'na-water'},
+  {id:'k-water',needs:{KM:1},w:{H2O:.3},makes:{K:1,OH:1,H2:.5},rate:.5,heat:50,fuse:1.1,bang:1.35,move:'dart',flame:'#b98cff',t:'Potassium meets water',eq:'2K + 2H₂O → 2KOH + H₂',why:'Potassium holds its outer electron more loosely than sodium, so it lights at once, with a lilac flame.',danger:'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. In a real lab only a teacher does this, behind a screen.',book:'k-water'},
   {id:'li-water',needs:{LiM:1},w:{H2O:.3},makes:{Li:1,OH:1,H2:.5},rate:.16,heat:14,move:'float',t:'Lithium meets water',eq:'2Li + 2H₂O → 2LiOH + H₂',why:'Same family as sodium, calmer: it floats and fizzes but does not catch fire.',book:'li-water'},
   {id:'na-etoh',needs:{NaM:1},w:{EtOH:.3},makes:{Na:1,H2:.5},rate:.09,move:'sink',t:'Sodium in ethanol',eq:'2Na + 2C₂H₅OH → 2C₂H₅ONa + H₂',why:'Ethanol gives up hydrogen far more slowly than water, so sodium only fizzes.',danger:'Sodium can light its own hydrogen. Dry sand if it does, never water.'},
   {id:'k-etoh',needs:{KM:1},w:{EtOH:.3},makes:{K:1,H2:.5},rate:.2,move:'sink',t:'Potassium in ethanol',why:'It fizzes faster than sodium does, but ethanol is still much gentler than water.',danger:'Potassium can light its own hydrogen. Dry sand if it does, never water.',eq:'2K + 2C₂H₅OH → 2C₂H₅OK + H₂'},
   {id:'li-etoh',needs:{LiM:1},w:{EtOH:.3},makes:{Li:1,H2:.5},rate:.04,move:'sink',t:'Lithium in ethanol',why:'A slow stream of hydrogen bubbles.',eq:'2Li + 2C₂H₅OH → 2C₂H₅OLi + H₂'},
 
   // --- chlorine
-  {id:'na-cl2',needs:{NaM:2,Cl2:1},max:{H2O:.1},minT:60,makes:{NaCls:2,white:1.2},rate:.16,heat:60,flame:'#ffb01f',t:'Metal and poison gas make table salt',eq:'2Na + Cl₂ → 2NaCl',why:'Each sodium atom hands one electron to a chlorine atom, and the two cling together as salt.',danger:'Chlorine is a poison gas and burning sodium spits. A teacher does this in a fume cupboard.',book:'salt-made'},
-  {id:'na-cl2-lit',act:'lit',needs:{},w:{NaM:.02,Cl2:.02},max:{H2O:.1},makes:{},hot:140,t:'The sodium catches',why:'Now it is warm enough to burn in the chlorine.',danger:'Chlorine is a poison gas. Fume cupboard only.'},
+  {id:'na-cl2',needs:{NaM:2,Cl2:1},max:{H2O:.1},minT:60,makes:{NaCls:2,white:1.2},rate:.16,heat:60,flame:'#ffb01f',t:'Metal and poison gas make table salt',eq:'2Na + Cl₂ → 2NaCl',why:'Each sodium atom hands one electron to a chlorine atom, and the two cling together as salt.',danger:'Chlorine is a poison gas and burning sodium spits. In a real lab only a teacher does this, in a fume cupboard.',book:'salt-made'},
+  {id:'na-cl2-lit',act:'lit',needs:{},w:{NaM:.02,Cl2:.02},max:{H2O:.1},makes:{},hot:140,t:'The sodium catches',why:'Now it is warm enough to burn in the chlorine.',danger:'Chlorine is a poison gas and burning sodium spits. In a real lab only a teacher does this, in a fume cupboard.'},
   {id:'fe-cl2',needs:{FeM:2,Cl2:3},dry:1,minT:200,makes:{Fe3:2,Cl:6,rust:.8},rate:.08,glow:1,t:'Iron glows in chlorine',eq:'2Fe + 3Cl₂ → 2FeCl₃',why:'Hot iron burns in chlorine to brown iron(III) chloride.',danger:'Chlorine is a poison gas. Fume cupboard only.'},
   {id:'mg-cl2',needs:{MgM:1,Cl2:1},dry:1,minT:300,makes:{Mg:1,Cl:2,white:.6},rate:.12,glow:1,t:'Magnesium burns in chlorine',why:'Hot magnesium gives its electrons to chlorine and leaves white magnesium chloride.',danger:'Chlorine is a poison gas. Fume cupboard only.',eq:'Mg + Cl₂ → MgCl₂'},
   {id:'cl2-lime',needs:{CaOH2:1,Cl2:1},max:{H2O:.6},makes:{Bleach:1},rate:.2,t:'Bleaching powder',eq:'2Cl₂ + 2Ca(OH)₂ → CaCl₂ + Ca(OCl)₂ + 2H₂O',why:'Slaked lime soaks up chlorine. The powder it makes whitens cloth and cleans drinking water.',danger:'Chlorine is a poison gas. Fume cupboard only.',book:'bleaching'},
@@ -141,7 +141,7 @@ export const ROWS = [
   {id:'bleach-h',needs:{Bleach:1,H:4},makes:{Ca:1,Cl2:2},rate:.3,t:'The chlorine comes back',why:'Acid lets chlorine out of bleaching powder.',danger:'This is why bleach and acid toilet cleaner must never meet. The gas is poisonous.',stink:'swimming pool: chlorine',eq:'Ca(OCl)₂ + 4HCl → CaCl₂ + 2Cl₂ + 2H₂O'},
 
   // --- strong acid
-  {id:'sugar-acid',needs:{sugar:1,H2SO4c:.6},max:{H2O:.35},makes:{C:1,steam:1,SO2:.1},rate:.32,heat:90,delay:1.3,move:'snake',t:'The black snake',eq:'C₁₂H₂₂O₁₁ → 12C + 11H₂O',why:'Strong acid pulls the water out of sugar. What is left is carbon, puffed up by steam.',danger:'The fumes sting and the acid burns skin. Teachers do this in a fume cupboard.',book:'snake'},
+  {id:'sugar-acid',needs:{sugar:1,H2SO4c:.6},max:{H2O:.35},makes:{C:1,steam:1,SO2:.1},rate:.32,heat:90,delay:1.3,move:'snake',t:'The black snake',eq:'C₁₂H₂₂O₁₁ → 12C + 11H₂O',why:'Strong acid pulls the water out of sugar. What is left is carbon, puffed up by steam.',danger:'The fumes sting and the acid burns skin. In a real lab only a teacher does this, in a fume cupboard.',book:'snake'},
   {id:'salt-acid',needs:{NaCls:1,H2SO4c:1},max:{H2O:.35},makes:{Na:1,H:1,SO4:1,HClg:1},rate:.2,t:'Steamy, choking fumes',why:'Strong acid drives hydrogen chloride gas out of salt. It smokes in damp air.',danger:'It burns the nose and lungs. Fume cupboard only.',stink:'sharp and choking: hydrogen chloride',book:'hcl-gas',eq:'NaCl + H₂SO₄ → NaHSO₄ + HCl'},
   {id:'blue-dry',needs:{CuSO4X:1},w:{H2SO4c:.3},max:{H2O:.35},makes:{CuSO4A:1},rate:.2,t:'Blue crystals go white',why:'The acid takes the water that was locked inside the crystals. Without it the blue is gone.'},
   {id:'conc-carb',needs:{CaCO3:1,H2SO4c:1},max:{H2O:.2},makes:{CaSO4:1,CO2:1},rate:.05,t:'It fizzes, then stops',why:'A skin of calcium sulphate grows over the marble and shuts the acid out.'},
@@ -185,8 +185,8 @@ export const ROWS = [
   {id:'fes-h',needs:{FeS:1,H:2},makes:{Fe2:1,H2S:1},rate:.13,t:'Rotten eggs',eq:'FeS + 2HCl → FeCl₂ + H₂S',why:'Acid frees hydrogen sulphide, the same gas that rotting eggs give off.',danger:'It is poisonous, and at high levels you stop smelling it. Fume cupboard only.',stink:'rotten eggs: hydrogen sulphide',book:'h2s'},
 
   // --- metals and acid
-  {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen.',book:'metal-acid',danger:'Hydrogen burns. A teacher lights it, from a small test tube held mouth down.'},
-  {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid.',danger:'Hydrogen burns. A teacher lights it, from a small test tube held mouth down.',book:'metal-acid'},
+  {id:'mg-h',needs:{MgM:1,H:2},makes:{Mg:1,H2:1},rate:.34,heat:30,t:'Magnesium races',eq:'Mg + 2HCl → MgCl₂ + H₂',why:'Magnesium gives its electrons to the acid quickly. The bubbles are hydrogen.',book:'metal-acid',danger:'Hydrogen burns. In a real lab only a teacher lights it, from a small test tube held mouth down.'},
+  {id:'zn-h',needs:{ZnM:1,H:2},makes:{Zn:1,H2:1},rate:.14,heat:12,t:'Zinc fizzes',eq:'Zn + 2HCl → ZnCl₂ + H₂',why:'The metal pushes hydrogen out of the acid.',danger:'Hydrogen burns. In a real lab only a teacher lights it, from a small test tube held mouth down.',book:'metal-acid'},
   {id:'fe-h',needs:{FeM:1,H:2},makes:{Fe2:1,H2:1},rate:.05,t:'Iron fizzes slowly',eq:'Fe + 2HCl → FeCl₂ + H₂',why:'Iron is less eager than zinc, so the bubbles come slowly and the water turns faintly green.',book:'metal-acid'},
   {id:'mg-a',needs:{MgM:1,HAc:2},makes:{Mg:1,Ac:2,H2:1},rate:.12,t:'Magnesium in vinegar',why:'Weak acid, same gas: hydrogen, a little slower.',book:'metal-acid'},
   {id:'zn-a',needs:{ZnM:1,HAc:2},makes:{Zn:1,Ac:2,H2:1},rate:.015,t:'Zinc in vinegar',why:'A few lazy bubbles of hydrogen.'},
@@ -250,7 +250,7 @@ export const ROWS = [
   {id:'cr-so2',needs:{Cr2O7:1,SO2aq:3},makes:{Cr3:2,SO4:3},t:'Orange turns green',why:'This is a test for sulphur dioxide.',book:'orange-green'},
   {id:'cr-i',needs:{Cr2O7:1,I:6,H:14},makes:{Cr3:2,I2:3},rate:1,t:'Iodine is set free',why:'Dichromate takes electrons from iodide.'},
   {id:'cr-perox',needs:{Cr2O7:1,H2O2:3,H:8},makes:{Cr3:2,O2:3},rate:.2,t:'Orange turns green',why:'Peroxide hands electrons to the chromium. A deep blue flashes past on the way.',book:'orange-green'},
-  {id:'cr-etoh',needs:{Cr2O7:1,H:8},w:{EtOH:.2},makes:{Cr3:2},rate:.05,t:'Orange turns green',eq:'2Cr₂O₇²⁻ + 3C₂H₅OH + 16H⁺ → 4Cr³⁺ + 3CH₃COOH + 11H₂O',why:'Alcohol hands electrons to the chromium. The first breath testers worked this way.',danger:'Dichromate is poisonous and can cause cancer. A teacher handles it.',book:'orange-green'},
+  {id:'cr-etoh',needs:{Cr2O7:1,H:8},w:{EtOH:.2},makes:{Cr3:2},rate:.05,t:'Orange turns green',eq:'2Cr₂O₇²⁻ + 3C₂H₅OH + 16H⁺ → 4Cr³⁺ + 3CH₃COOH + 11H₂O',why:'Alcohol hands electrons to the chromium. The first breath testers worked this way.',danger:'Dichromate is poisonous and can cause cancer. In a real lab only a teacher handles it.',book:'orange-green'},
   {id:'cr3-oh',needs:{Cr3:1,OH:3},makes:{CrOH3:1},t:'Grey-green jelly',why:'Chromium hydroxide does not dissolve in water.'},
   {id:'cr3-nh3',needs:{Cr3:1,NH3:3},makes:{CrOH3:1,NH4:3},t:'Grey-green jelly',why:'Chromium hydroxide does not dissolve in water.'},
   {id:'croh-ex',needs:{CrOH3:1,OH:1},min:{OH:.4},makes:{CrOH4:1},rate:.3,q:1},
@@ -337,7 +337,7 @@ export const ROWS = [
   {id:'mn-h2s',needs:{MnO4:2,H2Saq:5,H:6},makes:{Mn:2,Sp:5},q:1},
   {id:'mn-i-h',needs:{MnO4:1,I:5,H:8},makes:{Mn:1,I2:2.5},t:'Purple turns brown',why:'Permanganate takes electrons from iodide and sets brown iodine free.'},
   {id:'mn-i',needs:{MnO4:2,I:6},makes:{MnO2:2,I2:3,OH:8},rate:.3,t:'Purple turns brown',why:'Permanganate takes electrons from iodide and sets brown iodine free.'},
-  {id:'mn-heat',needs:{KMnO4s:2},dry:1,minT:200,makes:{O2:1,MnO2s:1,K2MnO4s:1},rate:.08,t:'Crackling oxygen',eq:'2KMnO₄ → K₂MnO₄ + MnO₂ + O₂',why:'Hot permanganate breaks up, crackles and gives off oxygen. Try a splint.',book:'o2-made',danger:'Hot permanganate can set fire to anything that burns. A teacher heats it behind a screen.'},
+  {id:'mn-heat',needs:{KMnO4s:2},dry:1,minT:200,makes:{O2:1,MnO2s:1,K2MnO4s:1},rate:.08,t:'Crackling oxygen',eq:'2KMnO₄ → K₂MnO₄ + MnO₂ + O₂',why:'Hot permanganate breaks up, crackles and gives off oxygen. Try a splint.',book:'o2-made',danger:'Hot permanganate can set fire to anything that burns. In a real lab only a teacher heats it, behind a screen.'},
   {id:'i2-starch',needs:{I2:1},w:{starch:.1},maxT:75,makes:{I2st:1},t:'Blue-black',why:'Iodine slips inside the coils of the starch. This is how you find starch in a potato.',book:'starch'},
   {id:'i2st-hot',needs:{I2st:1},minT:75,makes:{I2:1},rate:.3,t:'The blue fades when hot',why:'Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back.'},
   {id:'i2-oh',needs:{I2:3,OH:6},makes:{I:5,IO3:1},rate:1,t:'The brown vanishes',why:'Alkali turns iodine into colourless iodide and iodate.',un:{EtOH:.1},sayT:40,eq:'3I₂ + 6OH⁻ → 5I⁻ + IO₃⁻ + 3H₂O'},
@@ -362,15 +362,15 @@ export const ROWS = [
   {id:'biuret',needs:{Biuret:1,protein:.5},makes:{BiuP:1},rate:.4,t:'Blue turns violet',why:'Copper holds on to the links that join a protein together. Violet means protein.',danger:'The reagent holds caustic soda.',book:'biuret'},
   {id:'ferment',needs:{sugarAq:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',eq:'C₁₂H₂₂O₁₁ + H₂O → 4C₂H₅OH + 4CO₂',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
   {id:'ferment-g',needs:{glucose:1},w:{yeast:.1,H2O:.4},minT:20,maxT:48,makes:{EtOH:.4,CO2:1.6},rate:.035,delay:1.2,t:'Yeast wakes up',why:'Yeast eats sugar and gives out alcohol and carbon dioxide. Bread rises on that gas. This is hours, sped up.',stink:'bread and beer',nice:1,book:'ferment'},
-  {id:'slime',needs:{PVA:1,borax:.3},makes:{Slime:1.4},rate:.4,t:'Slime',why:'Borate ties the long chains of the glue into a net that holds water.',danger:'Borax is harmful if swallowed. A teacher handles it.',book:'slime'},
+  {id:'slime',needs:{PVA:1,borax:.3},makes:{Slime:1.4},rate:.4,t:'Slime',why:'Borate ties the long chains of the glue into a net that holds water.',danger:'Borax is harmful if swallowed. In a real lab only a teacher handles it.',book:'slime'},
   {id:'potato',needs:{H2O2:1},w:{Potato:.1},makes:{O2:1},rate:.16,move:'froth',t:'The potato foams',eq:'2H₂O₂ → 2H₂O + O₂',why:'An enzyme in the potato, catalase, breaks peroxide into water and oxygen. Your blood has it too.',book:'catalase'},
 
   // --- plaster
   {id:'plaster-set',needs:{Plaster:1},w:{H2O:.2},makes:{Gypsum:1},rate:.14,delay:1.5,heat:9,t:'It sets hard',eq:'2CaSO₄·½H₂O + 3H₂O → 2CaSO₄·2H₂O',why:'Water goes back into the crystals and they lock together. It warms a little as it sets.',danger:'Never put your hand in setting plaster.',book:'plaster'},
-  {id:'gypsum-heat',needs:{Gypsum:1},dry:1,minT:130,makes:{Plaster:1,steam:.8},rate:.12,t:'Back to plaster',eq:'2CaSO₄·2H₂O → 2CaSO₄·½H₂O + 3H₂O',why:'Gentle heat drives out part of the water locked in the crystals.',danger:'A teacher does this.'},
+  {id:'gypsum-heat',needs:{Gypsum:1},dry:1,minT:130,makes:{Plaster:1,steam:.8},rate:.12,t:'Back to plaster',eq:'2CaSO₄·2H₂O → 2CaSO₄·½H₂O + 3H₂O',why:'Gentle heat drives out part of the water locked in the crystals.',danger:'In a real lab only a teacher does this.'},
 
   // --- salt to baking soda to washing soda
-  {id:'solvay',needs:{Na:1,HCO3:1},w:{NH4:.2,Cl:.3},conc:.07,makes:{NaHCO3s:1},rate:.12,t:'Baking soda from salt',eq:'NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl',why:'Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this.',danger:'Ammonia burns the eyes and throat. A teacher runs this one.',book:'solvay'},
+  {id:'solvay',needs:{Na:1,HCO3:1},w:{NH4:.2,Cl:.3},conc:.07,makes:{NaHCO3s:1},rate:.12,t:'Baking soda from salt',eq:'NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl',why:'Salt, ammonia and carbon dioxide in cold water. Baking soda is the first to fall out. Factories still do this.',danger:'Ammonia burns the eyes and throat. In a real lab only a teacher runs this one.',book:'solvay'},
   {id:'bicarb-heat',needs:{NaHCO3s:2},dry:1,minT:110,makes:{Na2CO3s:1,CO2:1,steam:1},rate:.16,t:'Soda ash',eq:'2NaHCO₃ → Na₂CO₃ + H₂O + CO₂',why:'Heat drives water and carbon dioxide out of baking soda.',book:'washing-soda'},
 
   // --- the lime circle
@@ -442,13 +442,13 @@ export const FLAMES = [
 // The notebook, in page order. hint is what a locked line says; mix is the pair on the DO NOT MIX card.
 export const BOOK = [
   {g:'Bang and burn',e:[
-    ['na-water','Sodium meets water','A soft grey metal hates water',['sodium','water'],'Sodium makes hydrogen that can catch fire, and it spits. Teacher only, behind a screen, with eye protection.'],
-    ['k-water','Potassium meets water','Its bigger cousin is worse',['potassium','water'],'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. Teacher only, behind a screen.'],
+    ['na-water','Sodium meets water','A soft grey metal hates water',['sodium','water'],'Sodium makes hydrogen that can catch fire, and it spits. In a real lab only a teacher does this, behind a screen, with eye protection.'],
+    ['k-water','Potassium meets water','Its bigger cousin is worse',['potassium','water'],'Potassium makes hydrogen that catches fire at once and throws out caustic potassium hydroxide. In a real lab only a teacher does this, behind a screen.'],
     ['li-water','Lithium meets water','The calm one of the family',['lithium','water']],
-    ['pop','Squeaky pop','Metal in acid. A teacher brings the flame.',['zinc','hcl','splint'],'Hydrogen burns. A teacher lights it, from a small test tube held mouth down.'],
-    ['mg','Blinding white','A shiny ribbon and a flame',['magnesium','splint'],'Burning magnesium is very bright. Teacher only, with eye protection; do not look straight at it.'],
-    ['blue-flame','The flame you can miss','A flame you can barely see',['ethanol','splint'],'Ethanol burns with a nearly invisible flame. A teacher only, a small amount in a glass.'],
-    ['spit','The spit','Acid goes into water, never the other way round.',['h2so4','water'],'Concentrated acid gets very hot and spits. Teacher only, with goggles.']]},
+    ['pop','Squeaky pop','Metal in acid, then a flame',['zinc','hcl','splint'],'Hydrogen burns. In a real lab only a teacher lights it, from a small test tube held mouth down.'],
+    ['mg','Blinding white','A shiny ribbon and a flame',['magnesium','splint'],'Burning magnesium is very bright. In a real lab only a teacher does this, with eye protection. Do not look straight at it.'],
+    ['blue-flame','The flame you can miss','A flame you can barely see',['ethanol','splint'],'Ethanol burns with a nearly invisible flame. In a real lab only a teacher does this, with a small amount in a glass.'],
+    ['spit','The spit','Acid goes into water, never the other way round.',['h2so4','water'],'Concentrated acid gets very hot and spits. In a real lab only a teacher does this, with goggles.']]},
   {g:'Stinks',e:[
     ['h2s','Rotten eggs','A black lump and a dilute acid.',['fes','hcl'],'Rotten-egg gas is poisonous. Fume cupboard only.'],
     ['so2','Struck matches','Something yellow that burns with a blue flame',['sulphur','splint'],'Sulphur dioxide chokes. Fume cupboard only.'],
@@ -465,7 +465,7 @@ export const BOOK = [
     ['cabbage','Kitchen rainbow','Cabbage juice, an acid, an alkali',['cabbage','vinegar','naoh']],
     ['iron-yellow','Green iron goes yellow','Pale green iron, acid, peroxide',['feso4','hcl','peroxide']],
     ['bleached','The colour is wiped out','A dye and a green gas',['water','litmus','chlorine'],'Chlorine is a poison gas. Fume cupboard only.'],
-    ['orange-green','Orange turns green','How the first breath testers worked',['dichromate','h2so4d','ethanol'],'Dichromate is poisonous and can cause cancer. A teacher handles it.'],
+    ['orange-green','Orange turns green','How the first breath testers worked',['dichromate','h2so4d','ethanol'],'Dichromate is poisonous and can cause cancer. In a real lab only a teacher handles it.'],
     ['benedict','Is there sugar?','A blue reagent, a sugar, a hot bath',['benedict','glucose','bath'],'Copper salts are harmful. Hot bath, never a flame.'],
     ['biuret','Is there protein?','A pale blue reagent and an egg.',['biuret','egg'],'The reagent is a strong alkali with a copper salt in it. Goggles on.'],
     ['iodoform','The hospital smell','Free the iodine, then alkali and alcohol',['ki','hcl','peroxide','naoh','ethanol','bath']],
@@ -488,10 +488,10 @@ export const BOOK = [
     ['catalase','The potato foams','A vegetable and a weak bleach',['potato','peroxide']],
     ['co2-out','The flame goes out','A flame above fizzing marble',['marble','hcl','splint']],
     ['relight','The splint bursts to life','A glowing splint above fizzing peroxide.',['peroxide','ki','splint']],
-    ['o2-made','Crackling oxygen','Heat the purple powder dry',['kmno4','burner'],'Never heat permanganate with anything that burns. A teacher heats it behind a screen.']]},
+    ['o2-made','Crackling oxygen','Heat the purple powder dry',['kmno4','burner'],'Never heat permanganate with anything that burns. In a real lab only a teacher heats it, behind a screen.']]},
   {g:'Balloons',e:[
     ['balloon-co2','A balloon nobody blew','Catch the fizz of a kitchen volcano',['vinegar','bicarb','balloon']],
-    ['balloon-h2','The balloon that will not stay','Metal, acid and a balloon',['zinc','hcl','balloon'],'Hydrogen burns. A teacher handles this balloon, far from any flame.']]},
+    ['balloon-h2','The balloon that will not stay','Metal, acid and a balloon',['zinc','hcl','balloon'],'Hydrogen burns. In a real lab only a teacher handles this balloon, far from any flame.']]},
   {g:'Solids from nowhere',e:[
     ['cu-jelly','Pale blue jelly','Blue copper and an alkali',['cuso4','naoh']],
     ['blue-black','Blue turns black','Heat the pale blue jelly',['cuso4','naoh','burner']],
@@ -519,9 +519,9 @@ export const BOOK = [
     ['magnet','Unmix the mixture','Grey powder, yellow powder, one magnet',['iron','sulphur','magnet']]]},
   {g:'What one thing becomes',e:[
     ['fes','Iron takes sulphur','Heat a grey powder with a yellow one',['iron','sulphur','burner'],'Sulphur burns to choking gas. Fume cupboard only.'],
-    ['salt-made','Table salt, the hard way','A metal that burns bright, and a poison gas',['sodium','chlorine','burner'],'Chlorine is a poison gas and burning sodium spits. A teacher does this in a fume cupboard. You watch.'],
+    ['salt-made','Table salt, the hard way','A metal that burns bright, and a poison gas',['sodium','chlorine','burner'],'Chlorine is a poison gas and burning sodium spits. In a real lab only a teacher does this, in a fume cupboard.'],
     ['electro','Salt water comes apart','Put a battery across it.',['salt','water','battery'],'Chlorine forms at one rod and hydrogen at the other. Fume cupboard only.'],
-    ['solvay','Baking soda from salt','Salt water, ammonia, and gas from marble',['salt','water','ammonia','co2gas','tube'],'Ammonia burns the eyes and throat. A teacher runs this one.'],
+    ['solvay','Baking soda from salt','Salt water, ammonia, and gas from marble',['salt','water','ammonia','co2gas','tube'],'Ammonia burns the eyes and throat. In a real lab only a teacher runs this one.'],
     ['washing-soda','Soda ash','Heat baking soda dry',['bicarb','burner']],
     ['quicklime','Quicklime','Roast marble, very hot',['marble','burner'],'Very hot; quicklime burns wet skin.'],
     ['slaked','Slaked lime','Give quicklime a drink',['quicklime','water']],
@@ -612,7 +612,7 @@ const byPages=(...pages)=>({pages,test:s=>pages.every(p=>s.pages[p]?.clean)});
 export const AWARDS = [
   {id:'first',name:'Hello, chemistry',line:'Your first clean result.',test:s=>s.clean>=1},
   {id:'bang',name:'Eyebrows optional',line:'Survived three bangs.',n:3,test:(s,a)=>s.n.bang>=a.n},
-  {id:'streak',name:'Quiet bench',line:'Ten clean results in a row, with no fire, spill, crack or bang.',n:10,when:'ten clean results in a row; any fire, spill, crack or bang starts the count again',test:(s,a)=>s.streak>=a.n},
+  {id:'streak',name:'Quiet bench',line:'Ten clean results in a row. Any mishap resets it.',n:10,when:'ten clean results in a row; a mishap is any spill, spit, crack, spoiled mix, bang, burst balloon or shock, or a fire nobody meant to light, and each one sets the count back to nought',test:(s,a)=>s.streak>=a.n},
   {id:'fire',name:'Fire marshal',line:'Covered a spirit fire and never touched the water.',test:s=>s.n.covered>=1},
   {id:'flames',name:'Flame detective',line:'All five flame colours.',n:5,...byPages(...FLAMES.filter(f=>!f.sparks).map(f=>f.book))},
   {id:'salt',name:'Salt of the earth',line:'Salt and baking soda made, then heated baking soda to soda ash yourself.',...byPages('salt-made','solvay','washing-soda')},
@@ -641,7 +641,7 @@ export const SAYS = {
   magnetFeS:{t:'Nothing jumps',why:'The iron is joined to the sulphur now. Iron sulphide is a new substance, and this magnet does not pull the iron back out.'},
   magnetNo:{t:'Nothing jumps',why:'A magnet pulls iron. It does not pull copper, zinc, magnesium or most other metals.'},
   balloon:{t:'It blew up the balloon',why:'The fizz is a gas, and a gas takes up room. The balloon is the only room left.'},
-  balloonUp:{t:'Up it goes',why:'Hydrogen is the lightest gas there is, so this balloon floats away.',danger:'Hydrogen burns. A teacher handles this balloon, far from any flame.'},
+  balloonUp:{t:'Up it goes',why:'Hydrogen is the lightest gas there is, so this balloon floats away.',danger:'Hydrogen burns. In a real lab only a teacher handles this balloon, far from any flame.'},
   balloonDown:{t:'Down it drops',why:'Carbon dioxide is heavier than air, so this balloon sinks to the bench.'},
   balloonPop:{t:'The balloon burst',why:'The glass made more gas than one balloon can hold.'},
   tube:{t:'Gas tube on',why:'Gas made in this glass now bubbles through the next one.'},

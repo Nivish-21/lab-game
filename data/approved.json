@@ -299,7 +299,7 @@
 "page-cold":"3d4a213cba",
 "page-salt-pan":"e3a273da94",
 "page-violet":"58d4542662",
-"page-distil":"348884c596",
+"page-distil":"fb9833df05",
 "page-washing-soda":"ea84c268a0",
 "page-slaked":"444d630277",
 "page-soda-crystals":"498427f29c",
@@ -372,7 +372,7 @@
 "wire-4":"19e1f7e748",
 "wire-12":"3c4b86e613",
 "wire-18":"ac058d1a9e",
-"wire-bird":"457bec6f9f",
+"wire-bird":"ad8f274924",
 "na-cl2-lit":"babbaf18c7",
 "conc-cuco3":"1574f3723a",
 "conc-bicarb":"811ccca687",
@@ -467,7 +467,7 @@
 "page-golden":"33db3e5455",
 "page-white-blue":"4df01883e3",
 "page-fes":"926bf3ba3d",
-"page-salt-made":"a3573038e2",
+"page-salt-made":"700e5234b8",
 "page-quicklime":"69942018bd",
 "page-w-barewet":"1624bda8c2",
 "mg-h":"e27cefa7cc",
@@ -537,4 +537,5 @@
 "award-flames":"3431ff3e57",
 "award-lime":"af0b35b040",
 "award-crystal":"06901dc5ba",
-"award-chain":"b6715f3856"}
+"award-chain":"b6715f3856",
+"award-salt":"ed6047bc85"}

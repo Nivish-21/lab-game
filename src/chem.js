@@ -103,6 +103,8 @@ export const productOf = v => { const s=Object.keys(v.n).filter(s=>'sc'.includes
 export function collapse(v,force) { if (!v.pages.size) return; const left=Object.keys(v.n).filter(s=>v.n[s]>.02&&SPECIES[s].p!=='v'); if (!force && (left.length!==1||vol(v)>.06)) return; v.depth=(v.depth||0)+[...v.pages].filter(p=>!p.startsWith('f-')).length; v.added={['own:'+nameOf(v)]:1}; v.told={}; v.pages=new Set(); v.phSeen=new Set(); v.grown=v.fast=0; }
 export const refuse = (v,id) => REFUSE.find(r=>!(r.dry&&amt(v,'H2O')>.6)&&(r.b.includes(id)&&r.a.some(s=>amt(v,s)>.01)||r.b2?.includes(id)&&r.a2.some(s=>amt(v,s)>.01)))||null;
 export function found(v,id) { if (v.pages.has(id)) return; v.pages.add(id); v.ev.push({t:'page',id,...verdict(v,id)}); }
+// Every mishap, wherever it starts, is one of these. The game has one way to answer it: upset() in main.js.
+export const mishap = e => ['slip','crack','bang','flash','pool','shock','burst'].includes(e.t) || e.t==='ignite' && !!e.whoosh;
 export function slip(v,kind,lose=0) { // something went wrong in the player's hands
   const wet={}; for (const s in v.n) if ('lac'.includes(SPECIES[s].p)) { const x=v.n[s]*lose; if (x>0) { wet[s]=x; v.n[s]-=x; } }
   v.messy=v.messy||kind; v.ev.push({t:'slip',kind,lost:wet});

@@ -1,2 +1,2 @@
 // Lines that no reviewer has passed yet. The game stays silent on them. Written by tools/freeze.mjs.
-export const HOLD=new Set(["award-streak","award-salt","page-distil","page-salt-made","wire-bird","wire-rescue"]);
+export const HOLD=new Set(["na-water","k-water","na-cl2","na-cl2-lit","sugar-acid","mg-h","zn-h","cr-etoh","mn-heat","slime","gypsum-heat","solvay","say-balloonUp","award-streak","page-na-water","page-k-water","page-pop","page-mg","page-blue-flame","page-spit","page-orange-green","page-o2-made","page-balloon-h2","page-salt-made","page-solvay","wire-rescue"]);
