@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 574, waiting for a verdict: 4.
+Made by tools/table.mjs. frozen-ok: 585.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -561,10 +561,17 @@ Made by tools/table.mjs. frozen-ok: 574, waiting for a verdict: 4.
 | word-sharePlay | frozen-ok | word on screen | last words of a shared caption, before the link to the game | Play it: |  |
 | word-copied | frozen-ok | word on screen | small sign that fades after a tap on Share on a laptop: the words are copied and the picture is saved | Copied |  |
 | word-noCopy | frozen-ok | word on screen | caption when the browser refuses to copy | It would not copy. Take a screenshot instead. |  |
-| word-postX | waiting for a verdict | word on screen | button beside Share: opens the post box on X with the caption and the link already in it; the player presses Post there | Post on X |  |
-| word-postThreads | waiting for a verdict | word on screen | the same, for Threads | Post on Threads |  |
-| word-shareWarn | waiting for a verdict | word on screen | stands in a caption for X in place of the warning, only when the whole caption is over 280 characters. The rule: whole caption if it fits; if not, the title, the whole line and these words; if that is still too long, the title, the first sentence and these words. Never a cut sentence. Also on the preview picture of a page that carries a warning | Read the warning in the game. |  |
-| word-goPlay | waiting for a verdict | word on screen | the one button on the small page behind a shared link, seen only when a browser does not go on into the game by itself | Play it |  |
+| word-postX | frozen-ok | word on screen | button beside Share: opens the post box on X with the caption and the link already in it; the player presses Post there | Post on X |  |
+| word-postThreads | frozen-ok | word on screen | the same, for Threads | Post on Threads |  |
+| word-shareWarn | frozen-ok | word on screen | stands in a caption for X in place of the warning, only when the whole caption is over 280 characters. The rule: whole caption if it fits; if not, the title, the whole line and these words; if that is still too long, the title, the first sentence and these words. Never a cut sentence. Also on the preview picture of a page that carries a warning | Read the warning in the game. |  |
+| word-goPlay | frozen-ok | word on screen | the one button on the small page behind a shared link, seen only when a browser does not go on into the game by itself | Play it |  |
+| word-doneSoFar | frozen-ok | word on screen | heading in the notebook over the pages already found, newest first | Done so far |  |
+| word-stillToFind | frozen-ok | word on screen | heading in the notebook over the pages not found yet | Still to find |  |
+| word-countHow | frozen-ok | word on screen | notebook, first lines: how a page gets in (on screen since the first version, now two lines) | A page counts when you make it cleanly: only what it needs, sensible amounts, nothing spilled. |  |
+| word-tapLit | frozen-ok | word on screen | notebook, over the pages still to find (the second half of the same old sentence) | Tap a page and its bottles light up. |  |
+| word-seenHow | frozen-ok | word on screen | notebook, under a page that was only seen (on screen since the first version) | Seen by accident. Make it cleanly and it counts. |  |
+| word-all | frozen-ok | word on screen | button at the end of the shelf names: opens a sheet with every bottle; also the heading of that sheet | All |  |
+| word-search | frozen-ok | word on screen | faint word in the box at the top of that sheet: finds a bottle by name or formula | Search |  |
 | wire-1 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a second wire at a different voltage such as the neutral, or a metal tap whose pipes are earthed, changes that. |  |
 | wire-2 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, no fuse -> harm 0 of 3, power stays on | Almost no shock. The earth wire carries nearly all of the fault, so the casing is close to earth voltage. But nothing has switched off, so the earth wire can overheat and the fault is still there. |  |
 | wire-5 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, no fuse -> harm 3 of 3, power stays on | Chappals did not help. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. That current can stop the heart. |  |

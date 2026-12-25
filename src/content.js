@@ -696,5 +696,6 @@ export const WORDS = {
   goPlay:['the one button on the small page behind a shared link, seen only when a browser does not go on into the game by itself','Play it'],
   doneSoFar:['heading in the notebook over the pages already found, newest first','Done so far'], stillToFind:['heading in the notebook over the pages not found yet','Still to find'],
   countHow:['notebook, first lines: how a page gets in (on screen since the first version, now two lines)','A page counts when you make it cleanly: only what it needs, sensible amounts, nothing spilled.'], tapLit:['notebook, over the pages still to find (the second half of the same old sentence)','Tap a page and its bottles light up.'],
-  seenHow:['notebook, under a page that was only seen (on screen since the first version)','Seen by accident. Do it cleanly for the rank.'],
+  seenHow:['notebook, under a page that was only seen (on screen since the first version)','Seen by accident. Make it cleanly and it counts.'],
+  all:['button at the end of the shelf names: opens a sheet with every bottle; also the heading of that sheet','All'], search:['faint word in the box at the top of that sheet: finds a bottle by name or formula','Search'],
 };

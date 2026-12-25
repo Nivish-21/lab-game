@@ -3,7 +3,7 @@ import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS as ALL_AWARDS,
 import * as snd from './sound.js';
 import {HOLD} from './hold.js';
 import {fresh,read} from './saved.js';
-import {inPlay} from './rooms.js';
+import {inPlay,SHARING} from './rooms.js';
 import {caption,picture,photo,lineOf,awardLine,POST} from './share.js';
 // the notebook shows and counts only the pages that reviewers have passed
 const AWARDS=ALL_AWARDS.filter(a=>!HOLD.has('award-'+a.id));
@@ -24,32 +24,37 @@ export function setThumbs(t){T0=t;const st=document.createElement('style');st.te
 const pos=id=>{const [x,y]=T0.map[id]||T0.map.keep||[0,0];return `background-position:${T0.cols>1?x/(T0.cols-1)*100:0}% ${T0.rows>1?y/(T0.rows-1)*100:0}%`;};
 export const th=id=>`<i class="th" style="${pos(id)}"></i>`;
 
-// ---------- tray
+// ---------- tray: one row of tools, the shelf names, one row of bottles
 const SHELVES=[['liquid','Liquids'],['powder','Powders'],['metal','Metals'],['drops','Drops'],['cupboard',"Teacher's cupboard"]];
-export const mine=[]; export let myst=null; let hints=new Set();
-export function setMyst(m){myst=m;drawShelf();toGroup('mine');}
-const OUT=TOOLS.filter(t=>!t.say||!HOLD.has('say-'+t.say)); // a tool waits in the drawer until its lines have passed
-const SETS=[['',['empty']],['heat',['burner','bath','ice','splint']],['mix',['shake','straw','tube','battery']],['test',['loop','burette']],['collect',['filter','still','magnet','balloon','keep']]];
-export const allTools=()=>document.querySelectorAll('#tools .t');
-export function drawTools(on){ const btn=t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.id==='empty'&&word('bin')||t.name}</span></button>`; $('#tools').innerHTML=SETS.map(([k,ids])=>{const l=ids.map(id=>OUT.find(t=>t.id===id)).filter(Boolean);return l.length?`<section class="tg ${k||'binset'}"><h3>${k?word(k):''}</h3><div>${l.map(btn).join('')}</div></section>`:'';}).join(''); }
-export function markTools(on){ for(const b of allTools()){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
-export function faint(ids){ for(const b of allTools()) b.classList.toggle('faint',ids.has(b.dataset.t)); }
-// the next step, shown and never told: one bottle or tool glows
-let leadId=null; export function lead(id){ if(id===leadId) return; leadId=id; for(const b of document.querySelectorAll('.lead')) b.classList.remove('lead'); if(!id) return; const b=document.querySelector(`[data-b="${CSS.escape(id)}"],[data-t="${CSS.escape(id)}"]`); if(!b) return; b.classList.add('lead'); if(b.dataset.b) bring(b); else {const s=$('#tools'),q=b.getBoundingClientRect(),r=s.getBoundingClientRect();if(q.right>r.right||q.left<r.left)s.scrollLeft+=q.left-r.left-90;} }
-const bring=b=>{const s=$('#shelf'),q=b.getBoundingClientRect(),r=s.getBoundingClientRect();if(q.top<r.top||q.bottom>r.bottom)s.scrollTop+=q.top-r.top-30;};
-// every bottle, group by group, in one list. On a laptop each group is a row; on a phone it is one list to scroll, and the headings above it stay put.
-export function drawShelf(){ const at=$('#shelf').scrollTop, had=$('#tabs').children.length, groups=[...SHELVES.map(([id,n])=>[id,n,CHEMICALS.filter(c=>c.shelf===id)])]; if(mine.length||myst) groups.unshift(['mine',word('yours')||'Yours',[...(myst?[myst]:[]),...mine]]);
-  $('#tabs').innerHTML=groups.map(([id,n])=>`<button data-tab="${id}">${n}</button>`).join('');
-  $('#shelf').innerHTML=groups.map(([id,n,l])=>`<section class="grp ${id}" data-g="${id}" aria-label="${n}"><h3 aria-hidden="true">${n}</h3><div class="tiles">${l.map(tile).join('')}</div></section>`).join(''); if(groups.length===had) $('#shelf').scrollTop=at; if(leadId){const b=document.querySelector(`[data-b="${CSS.escape(leadId)}"]`);b?.classList.add('lead');} seen(); trayH(); }
+export const mine=[]; export let myst=null; let shelf='liquid', hints=new Set(), leadId=null;
+export function setMyst(m){myst=m;shelf=m?'mine':'liquid';drawShelf();}
+const OUT=TOOLS.filter(t=>!t.say||!HOLD.has('say-'+t.say)).sort((a,b)=>(b.id==='empty')-(a.id==='empty')); // a tool waits in the drawer until its lines have passed; the bin comes first
+export function drawTools(on){ $('#tools').innerHTML=OUT.map(t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.id==='empty'&&word('bin')||t.name}</span></button>`).join(''); }
+export function markTools(on){ for(const b of $('#tools').children){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
+const groups=()=>[...(mine.length||myst?[['mine',word('yours')||'Yours',[...(myst?[myst]:[]),...mine]]]:[]),...SHELVES.map(([id,n])=>[id,n,CHEMICALS.filter(c=>c.shelf===id)])];
 const longest=n=>{const w=n.split(' ');let m=n.length;for(let k=1;k<w.length;k++)m=Math.min(m,Math.max(w.slice(0,k).join(' ').length,w.slice(k).join(' ').length));return m;}; // the longer of its two lines
-const tile=c=>{const n=c.short||c.name;return `<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}"><span class="pic">${th(c.th||c.id)}${c.warn?'<i class="dia"></i>':''}</span><span class="tx"><b${longest(n)>17?' class="lg"':''}>${esc(n)}</b>${c.f&&!['reagent','indicator','yours','alive','potato','protein','soapy','?'].includes(c.f)?`<span class="nm">${esc(c.f)}</span>`:''}</span></button>`;};
-const toGroup=(id,smooth)=>{const s=$('#shelf'),g=s.querySelector(`[data-g="${id}"]`);if(g)s.scrollTo({top:g.offsetTop,behavior:smooth?'smooth':'instant'});};
-function seen(){ const s=$('#shelf'),y=s.scrollTop+30,end=s.scrollTop+s.clientHeight>=s.scrollHeight-2; let id=''; for(const g of s.children) if(!id||g.offsetTop<=y||end) id=g.dataset.g; for(const b of $('#tabs').children) b.classList.toggle('now',b.dataset.tab===id); const now=$('#tabs .now'),t=$('#tabs'); if(now&&(now.offsetLeft<t.scrollLeft||now.offsetLeft+now.offsetWidth>t.scrollLeft+t.clientWidth)) t.scrollLeft=now.offsetLeft-10; }
-$('#shelf').addEventListener('scroll',seen,{passive:true});
-export const trayH=()=>{const w=$('#wire'),t=w.hidden?$('#tray'):w,r=t.offsetHeight+(t===w&&innerWidth>=820?14:0);document.documentElement.style.setProperty('--tray',r+'px');return r;};
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){toGroup(b.dataset.tab,true);snd.S.click();}});
-export function hint(ids){hints=new Set(ids);const c=CHEMICALS.find(c=>ids.includes(c.id));for(const b of $('#shelf').querySelectorAll('.b'))b.classList.toggle('hint',hints.has(b.dataset.b));const h=$('#shelf .hint');if(h)bring(h);for(const b of allTools())b.classList.toggle('hint',hints.has(b.dataset.t));const t=$('#tools .hint');if(t&&!c)$('#tools').scrollLeft=t.offsetLeft-60;}
-export function unhint(id){if(!hints.delete(id))return;for(const b of document.querySelectorAll('.hint'))if((b.dataset.b||b.dataset.t)===id)b.classList.remove('hint');const left=[...hints];if(left.length){const c=CHEMICALS.find(c=>left.includes(c.id));if(c)hint(left);}}
+const formula=c=>c.f&&!['reagent','indicator','yours','alive','potato','protein','soapy','?'].includes(c.f)?c.f:'';
+const pic=c=>`<span class="pic">${th(c.th||c.id)}${c.warn?'<i class="dia"></i>':''}</span>`;
+export function drawShelf(keep){ const G=groups(); if(!G.some(g=>g[0]===shelf)) shelf='liquid'; const at=$('#shelf').scrollLeft;
+  $('#tabs').innerHTML=G.map(([id,n,l])=>`<button role="tab" data-tab="${id}" aria-selected="${id===shelf}">${n}<i>${l.length}</i></button>`).join('')+(word('all')?`<button class="all" data-all aria-haspopup="dialog">${word('all')}</button>`:'');
+  $('#shelf').innerHTML=G.find(g=>g[0]===shelf)[2].map(c=>{const n=c.short||c.name,f=formula(c);return `<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}${c.id===leadId?' lead':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}">${pic(c)}<span class="tx"><b${longest(n)>15?' class="lg"':''}>${esc(n)}</b>${f?`<span class="nm">${esc(f)}</span>`:''}</span></button>`;}).join(''); fitRow(); $('#shelf').scrollLeft=keep===true?at:0; ends(); trayH(); }
+// when the row goes on, the last bottle in view stands half cut, so that it shows
+export function fitRow(){ const s=$('#shelf'), W=s.clientWidth-10-(getComputedStyle($('.go2')).width==='38px'&&innerWidth>=820&&innerHeight>480?38:0), n=s.children.length; let w=84; if(n*90-6>s.clientWidth-20){ let best=99; for(let k=2;k<30;k++){ const x=(W-6*k)/(k+.5); if(x>=74&&Math.abs(x-84)<best){best=Math.abs(x-84);w=x;} } } s.style.setProperty('--bw',w.toFixed(2)+'px'); ends(); }
+function ends(){ const s=$('#shelf'), b=$('#shelfBox'); b.classList.toggle('back',s.scrollLeft>4); b.classList.toggle('more',s.scrollLeft+s.clientWidth<s.scrollWidth-4); }
+$('#shelf').addEventListener('scroll',ends,{passive:true}); addEventListener('resize',fitRow);
+$('#shelfBox').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const s=$('#shelf');snd.S.click();s.scrollBy({left:+b.dataset.go*(s.clientWidth-130),behavior:'smooth'});});
+export const trayH=()=>{const w=$('#wire'),t=w.hidden?$('#tray'):w,low=matchMedia('(max-height:480px) and (orientation:landscape)').matches,r=t.offsetHeight+(innerWidth>=820&&!low?14:0);document.documentElement.style.setProperty('--tray',r+'px');return r;};
+$('#tabs').addEventListener('click',e=>{if(e.target.closest('[data-all]')){snd.S.click();return everyBottle();}const b=e.target.closest('[data-tab]');if(b){shelf=b.dataset.tab;drawShelf();snd.S.click();}});
+const show1=b=>{const s=$('#shelf');s.scrollLeft+=b.getBoundingClientRect().left-s.getBoundingClientRect().left-60;}, shelfOf=id=>mine.some(c=>c.id===id)||myst?.id===id?'mine':CHEMICALS.find(c=>c.id===id)?.shelf;
+export function hint(ids){hints=new Set(ids);const c=CHEMICALS.find(c=>ids.includes(c.id));if(c)shelf=c.shelf;drawShelf();const h=$('#shelf .hint');if(h)show1(h);for(const b of $('#tools').children)b.classList.toggle('hint',hints.has(b.dataset.t));const t=$('#tools .hint');if(t&&!c)$('#tools').scrollLeft=t.offsetLeft-60;}
+export function unhint(id){if(!hints.delete(id))return;for(const b of document.querySelectorAll('.hint'))if((b.dataset.b||b.dataset.t)===id)b.classList.remove('hint');const left=[...hints];if(left.length){const c=CHEMICALS.find(c=>left.includes(c.id));if(c&&!CHEMICALS.some(x=>x.shelf===shelf&&hints.has(x.id)))hint(left);}}
+// the next step, shown and never told: one bottle or tool glows
+export function lead(id){ if(id===leadId) return; leadId=id; for(const b of document.querySelectorAll('.lead')) b.classList.remove('lead'); if(!id) return; const sh=shelfOf(id); if(sh){ if(sh!==shelf){shelf=sh;drawShelf();} const b=$(`#shelf [data-b="${CSS.escape(id)}"]`); if(b){b.classList.add('lead');const r=b.getBoundingClientRect(),s=$('#shelf').getBoundingClientRect();if(r.left<s.left||r.right>s.right)show1(b);} return; } const t=$(`#tools [data-t="${CSS.escape(id)}"]`); if(t){t.classList.add('lead');const s=$('#tools'),q=t.getBoundingClientRect(),r=s.getBoundingClientRect();if(q.right>r.right||q.left<r.left)s.scrollLeft+=q.left-r.left-90;} }
+// every bottle on one calm sheet, found by name or formula
+let take=()=>{}; export const onTake=f=>take=f; const plain=s=>s.toLowerCase().replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).replace(/[^a-z0-9]/g,'');
+export function everyBottle(){ sheet(word('all'),`<div class="find"><input type="search" placeholder="${word('search')}" aria-label="${word('search')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><div class="every">${groups().map(([id,n,l])=>`<section><h2>${n}<i>${l.length}</i></h2><div class="set">${l.map(c=>`<button class="bt" data-take="${esc(c.id)}" data-k="${plain(c.name)} ${plain(c.f||'')}">${pic(c)}<span><b>${esc(c.short||c.name)}</b>${formula(c)?`<small>${esc(c.f)}</small>`:''}</span></button>`).join('')}</div></section>`).join('')}</div>`,
+  e=>{const b=e.target.closest('[data-take]');if(!b)return;const id=b.dataset.take;closeSheet();shelf=shelfOf(id)||shelf;drawShelf();const t=$(`#shelf [data-b="${CSS.escape(id)}"]`);if(t)show1(t);take(id);});
+  const i=inn.querySelector('.find input'); i.addEventListener('input',()=>{const q=plain(i.value);for(const s of inn.querySelectorAll('.every section')){let n=0;for(const b of s.querySelectorAll('.bt')){const on=!q||b.dataset.k.split(' ').some(k=>k.includes(q));b.hidden=!on;n+=on;}s.hidden=!n;}}); if(matchMedia('(pointer:fine)').matches) i.focus(); else document.activeElement?.blur?.(); }
 
 // ---------- the DO NOT MIX card
 let dareId=null;
@@ -67,14 +72,14 @@ let cur=null,q=[],tm=0;
 export function note(n){ if(!n.t) return; // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
   n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
 function pump(){const n=q.shift();if(n)show(n);else hide();}
-function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp, sh=n.share&&word('share');
+function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp, sh=SHARING&&n.share&&word('share');
   e.innerHTML=`<h2><span>${esc(n.t)}</span>${s?`<b class="tag ${s.ok?'r'+s.rank:'luck'}">${s.ok&&s.label!=='Award'&&/^Page/.test(s.line)?'+1 ':''}${esc(s.label)}</b>`:''}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq&&!sh?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s&&!s.ok?`<div class="stamp luck"><span>${esc(s.line)}</span></div>`:''}${sh?`${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}<div class="ft">${shareBtn('card')}</div>`:''}`;
   document.body.classList.add('noted'); document.documentElement.style.setProperty('--noteh',e.offsetHeight+'px'); clearTimeout(tm); tm=setTimeout(pump,q.length?3000:5200+((n.why||'').length+(n.danger||'').length)*32); }
 export function hide(){cur=null;$('#note').classList.remove('on');document.body.classList.remove('noted');}
 $('#note').addEventListener('click',e=>{ const to=e.target.closest('[data-post]'); if(to){ if(cur?.share) post(to.dataset.post,cur.share); return; } if(e.target.closest('[data-share-one]')){ if(cur?.share){const s=cur.share;clearTimeout(tm);tm=setTimeout(pump,6000);shareOne(s);} return; } q=[];hide();});
 // one tap: a picture of that moment and a caption made only of lines the reviewers passed
 const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-const shareBtn=key=>word('share')&&word('shareFound')&&word('shareIn')&&word('sharePlay')?`<button class="shr" data-share-one="${esc(key)}" >${SHARE}<span>${word('share')}</span></button>${['x','threads'].map(k=>word(k==='x'?'postX':'postThreads')).every(Boolean)?`<button class="shr" data-post="x" data-key="${esc(key)}">${word('postX')}</button><button class="shr" data-post="threads" data-key="${esc(key)}">${word('postThreads')}</button>`:''}`:'';
+const shareBtn=key=>SHARING&&word('share')&&word('shareFound')&&word('shareIn')&&word('sharePlay')?`<button class="shr" data-share-one="${esc(key)}" >${SHARE}<span>${word('share')}</span></button>${['x','threads'].map(k=>word(k==='x'?'postX':'postThreads')).every(Boolean)?`<button class="shr" data-post="x" data-key="${esc(key)}">${word('postX')}</button><button class="shr" data-post="threads" data-key="${esc(key)}">${word('postThreads')}</button>`:''}`:'';
 const post=(k,s)=>{ snd.S.click(); window.open(POST[k](s),'_blank','noopener'); }, ofKey=k=>k.startsWith('award-')?awardLine(k.slice(6)):lineOf(k);
 let bench=null, sharing=false; export const setBench=f=>bench=f;
 let tt=0; const toast=t=>{ if(!t) return; const e=$('#toast'); e.textContent=t; e.showPopover?.(); e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{try{e.hidePopover?.();}catch{/* already closed */}},300);},1900); };
@@ -96,7 +101,10 @@ export function badge(){$('#count').textContent=`${save.clean}/${BOOK_IDS.length
 
 // ---------- sheets
 const dlg=$('#sheet'), inn=$('#sheetIn');
-export function sheet(title,html,on){ inn.innerHTML=`<div class="sh"><h1>${title}</h1><button data-x aria-label="Close">×</button></div>${html}`; inn.scrollTop=0; if(!dlg.open)dlg.showModal(); inn.onclick=e=>{if(e.target.closest('[data-x]')){dlg.close();return;}on?.(e);}; }
+let openedAt=-1e9;
+export function sheet(title,html,on){ inn.innerHTML=`<div class="sh"><h1>${title}</h1><button data-x aria-label="Close">×</button></div>${html}`; inn.scrollTop=0; if(!dlg.open){dlg.showModal();openedAt=performance.now();} inn.onclick=e=>{if(e.target.closest('[data-x]')){dlg.close();return;}on?.(e);}; }
+// the tap that opened a sheet ends in a click of its own: it must not land on the sheet, or behind it and shut it again
+dlg.addEventListener('click',e=>{if(performance.now()-openedAt<350&&e.detail){e.stopPropagation();e.preventDefault();}},true);
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 export const closeSheet=()=>dlg.close();
 let onWire=()=>{}; export const wireRoom=f=>onWire=f;
