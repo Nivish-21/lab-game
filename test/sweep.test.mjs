@@ -180,6 +180,18 @@ test('potato keeps its pieces when heat spoils it, neutral ammonium acetate read
   assert.ok(!watch(['hcl', 'chlorine', 'naoh']).said.some(s => s.id === 'ocl-h'));
   assert.ok(watch(['chlorine', 'naoh', 'hcl']).said.some(s => s.id === 'ocl-h'));
 });
+test('vinegar and pure ethanoic acid let chlorine out of bleach, with the warning, once the alkali is used up', () => {
+  for (const acid of ['vinegar', 'ethanoic']) {
+    const w = watch(['naoh', 'chlorine', acid, acid, acid]);
+    assert.match(w.said.find(s => s.id === 'ocl-a')?.row.danger || '', /The gas is poisonous/, acid);
+  }
+  const said = l => watch(l).said.map(s => s.id);
+  assert.ok(!said(['naoh', 'vinegar']).includes('ocl-a') && !said(['naoh', 'chlorine']).includes('ocl-a') && !said(['chlorine', 'vinegar']).includes('ocl-a'));
+  const p = C.newVessel('beaker'); p.n = {H2O: 1, Bleach: .5, HAc: 2}; const l = []; for (let i = 0; i < 60; i++) { C.tick(p, .05); l.push(...p.ev.splice(0).filter(e => e.t === 'row').map(e => e.row.id)); }
+  assert.ok(l.includes('bleach-a'));
+  const both = ROWS.filter(r => r.needs?.OCl || r.needs?.Bleach);
+  for (const k of ['OCl', 'Bleach']) assert.ok(both.some(r => r.needs[k] && r.needs.H) && both.some(r => r.needs[k] && r.needs.HAc), k + ' knows both kinds of acid');
+});
 test('with the battery off, no tool, page, tile, award or shared page speaks of it', async () => {
   const {BATTERY, inPlay} = await import('../src/rooms.js'), {BOOK_IDS, AWARDS, PAGE, ROWS: R} = await import('../src/content.js'), {shared} = await import('../tools/pages.mjs');
   if (BATTERY) return;

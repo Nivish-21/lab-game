@@ -140,6 +140,8 @@ export const ROWS = [
   {id:'cl2-perox',needs:{Cl2aq:1,H2O2:1},makes:{H:2,Cl:2,O2:1},rate:1,dull:1,t:'Bubbles of oxygen',why:'Chlorine and peroxide use each other up.'},
   {id:'ocl-h',needs:{OCl:1,H:2},makes:{Cl2:1},rate:.6,t:'The chlorine comes back',why:'Acid lets chlorine out of bleach.',danger:'This is why bleach and acid toilet cleaner must never meet. The gas is poisonous.',stink:'swimming pool: chlorine'},
   {id:'bleach-h',needs:{Bleach:1,H:4},makes:{Ca:1,Cl2:2},rate:.3,t:'The chlorine comes back',why:'Acid lets chlorine out of bleaching powder.',danger:'This is why bleach and acid toilet cleaner must never meet. The gas is poisonous.',stink:'swimming pool: chlorine',eq:'Ca(OCl)₂ + 4HCl → CaCl₂ + 2Cl₂ + 2H₂O'},
+  {id:'ocl-a',needs:{OCl:1,HAc:2},makes:{Cl2:1,Ac:2},rate:.4,t:'The chlorine comes back',why:'Acid lets chlorine out of bleach.',danger:'This is why bleach and acid toilet cleaner must never meet. The gas is poisonous.',stink:'swimming pool: chlorine'},
+  {id:'bleach-a',needs:{Bleach:1,HAc:4},makes:{Ca:1,Cl2:2,Ac:4},rate:.2,t:'The chlorine comes back',why:'Acid lets chlorine out of bleaching powder.',danger:'This is why bleach and acid toilet cleaner must never meet. The gas is poisonous.',stink:'swimming pool: chlorine'},
 
   // --- strong acid
   {id:'sugar-acid',needs:{sugar:1,H2SO4c:.6},max:{H2O:.35},makes:{C:1,steam:1,SO2:.1},rate:.32,heat:90,delay:1.3,move:'snake',t:'The black snake',eq:'C₁₂H₂₂O₁₁ → 12C + 11H₂O (dehydration step only)',why:'Strong acid pulls the water out of sugar. What is left is carbon, puffed up by steam.',danger:'The fumes sting, and the acid burns skin and eyes. In a real lab only a teacher does this, in a fume cupboard, with goggles and gloves.',book:'snake'},
