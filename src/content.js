@@ -605,6 +605,9 @@ export const FIRES = {
 // Emptying a glass. The first line whose substances are in the glass decides. to: where it goes; away: only a teacher clears it. DRAIN: the acidity a drain takes, as pH.
 // The words show when a glass is held over the wrong place: t is the card's title, why its one line.
 export const DRAIN=[4.5,10.5];
+// The only things a sink or a bin may take. Whatever is not named here, or above, goes in the jar: when in doubt, it is kept.
+export const HARMLESS=['H2O','H','OH','Na','K','Ca','Cl','SO4','NO3','HCO3','CO3','Ac','HAc','CO2aq','HClaq','SO2aq','CaCO3p','CaCO3','CaSO4','Gypsum','Plaster','NaCls','KCls','NaHCO3s','Na2CO3s','Na2CO3X','sugar','sugarAq','caramel','C','glucose','syrup','protein','starch','soap','yeast','Potato','cabbage','phph','litmus','univ','CO2v'];
+export const BITS=['CaCO3','Potato','C','Gypsum','Plaster'];
 export const WASTE=[
   {id:'Pb',to:'jar',sp:['Pb','PbOH4','PbI2aq','PbOH2','PbCl2','PbSO4','PbCO3','PbSCN2','PbI2','PbS','PbCrO4','PbM','PbI2X'],t:'Lead goes in the waste jar',why:'Lead is poisonous and builds up in living things. None of it may go down a drain or into a bin.'},
   {id:'Cr',to:'jar',sp:['Cr2O7','CrO4','Cr3','CrOH4','CrOH3'],t:'Chromium goes in the waste jar',why:'Orange dichromate can cause cancer, and chromium harms life in water. It never goes down a drain.'},
@@ -623,10 +626,13 @@ export const WASTE=[
   {id:'alkali',to:'away',t:'Not in any of these',why:'Any water in a bin or a sink sets these metals fizzing, and they can catch fire. In a real lab only a teacher uses up the scraps.'},
   {id:'wait',to:'wait',t:'Hands off',why:'The metal is still at work. Leave it until it has finished.'},
   {id:'unknown',to:'jar',t:'Unknown goes in the waste jar',why:'When nobody knows what it is, it is treated as harmful.'},
-  {id:'fuel',to:'jar',t:'Fuel goes in the waste jar',why:'The vapour of ethanol can catch fire in a drain.'},
-  {id:'acid',to:'jar',t:'Too acid for the sink',why:'A drain takes only what is close to neutral. Neutralise it first, or use the waste jar.'},
-  {id:'base',to:'jar',t:'Too alkaline for the sink',why:'A drain takes only what is close to neutral. Neutralise it first, or use the waste jar.'},
-  {id:'dry',to:'bin',t:'Dry and harmless: the bin',why:'Solids block a sink.'}, {id:'dryJar',to:'bin',t:'Dry and harmless: the bin',why:'The waste jar is only for what does harm.'},
+  {id:'gas',to:'away',t:'Not in any of these',why:'It is giving off a poison gas. In a real lab only a teacher clears it, in a fume cupboard.'},
+  {id:'pair',to:'away',t:'Not in any of these',why:'An oxidiser and a fuel shut up in one jar can burst it. In a real lab only a teacher clears it.'},
+  {id:'fuel',to:'jar',t:'Ethanol goes in the waste jar',why:'It catches fire easily, so it stays out of the drain, even thinned with water.'},
+  {id:'ask',to:'jar',t:'When in doubt, the waste jar',why:'Schools differ on this one. Nobody guesses with a drain: it is kept in the jar until someone who knows has looked.'},
+  {id:'acid',to:'jar',t:'Too acid for the sink',why:'Neutralise it first and wash it away with plenty of water, or use the waste jar.'},
+  {id:'base',to:'jar',t:'Too alkaline for the sink',why:'Neutralise it first and wash it away with plenty of water, or use the waste jar.'},
+  {id:'dry',to:'bin',t:'Harmless: the bin',why:'Solids block a sink.'}, {id:'dryJar',to:'bin',t:'Harmless: the bin',why:'The waste jar is only for what does harm.'},
   {id:'wet',to:'sink',t:'Harmless: the sink',why:'It can be washed away with plenty of water. A bin is for dry things.'}, {id:'wetJar',to:'sink',t:'Harmless: the sink',why:'It can be washed away with plenty of water. The waste jar is only for what does harm.'},
 ];
 
