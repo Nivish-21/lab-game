@@ -76,7 +76,7 @@ export const ACTS={
 };
 // the strongest fact wins; a weaker one waits, and plays only if it is still true
 // spills, cracks and the rest of the bench. What a page or an award brings waits until the reaction itself has been acted out
-export const RANK={crack:73,spill:72,refuse:65,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:61,odd:40};
+export const RANK={crack:73,spill:72,refuse:65,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:66,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:61,odd:40};
 // Never while there is danger, of any kind (src/feel.js, the one switch) or while he himself is green, sooty or dizzy: at such a moment they would be a lie
 export const HAPPY=new Set(['thumb','hooray','dance','laugh','clap','marvel','sweet','phew','yawn']);
 // These only watch. They keep still beside grave danger, and otherwise play without their smile
