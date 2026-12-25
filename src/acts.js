@@ -79,6 +79,12 @@ export const ACTS={
 export const RANK={crack:73,spill:72,refuse:65,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:66,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:61,odd:40};
 // Never while there is danger, of any kind (src/feel.js, the one switch) or while he himself is green, sooty or dizzy: at such a moment they would be a lie
 export const HAPPY=new Set(['thumb','hooray','dance','laugh','clap','marvel','sweet','phew','yawn']);
+// Two of them look past something: a good smell past its own care note (the owner asked that he enjoy one), and relief past the card and the mark of the very fire that is now out
+export const PAST={sweet:['card'],phew:['card','bench']};
+// Praise belongs to what was just done. After so many seconds it is dropped
+export const PRAISE_LASTS=4;
+// and nothing is merry until this long after the last sign has gone
+export const SOBER=2;
 // These only watch. They keep still beside grave danger, and otherwise play without their smile
 export const CALM=new Set(['pop','fizz','turn','know','gone','coat','peer','look','shrug']);
 // how he stands beside a fuse, a fire or a metal at work: back, eyes on it, hands half up, and further back the nearer it gets
