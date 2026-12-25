@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 685, waiting for a verdict: 6.
+Made by tools/table.mjs. frozen-ok: 686, waiting for a verdict: 5.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -196,7 +196,7 @@ Made by tools/table.mjs. frozen-ok: 685, waiting for a verdict: 6.
 | mn-h2s | frozen-ok | reaction | permanganate + hydrogen sulphide + hydrogen ions -> manganese(II) ions + fine sulphur | Purple vanishes. Hydrogen sulphide turns into fine sulphur. WARNING: Hydrogen sulphide is poisonous. Fume cupboard only. |  |
 | mn-i-h | frozen-ok | reaction | permanganate + iodide + hydrogen ions -> manganese(II) ions + iodine | Purple turns brown. Permanganate takes electrons from iodide and sets brown iodine free. |  |
 | mn-i | frozen-ok | reaction | permanganate + iodide -> manganese dioxide + iodine + hydroxide ions | Purple turns brown. Permanganate takes electrons from iodide and sets brown iodine free. |  |
-| mn-cl | waiting for a verdict | reaction | permanganate + chloride + hydrogen ions -> manganese(II) ions + chlorine (with water; not with iron(II) ions, hydrogen peroxide, iodide, sulphurous acid, hydrogen sulphide, ammonia, ammonium ions or thiocyanate; permanganate, hydrochloric acid and ammonia or an ammonium salt in one glass is refused, in every pouring order, with the words of x-cl2-nh3) · 2MnO₄⁻ + 10Cl⁻ + 16H⁺ → 2Mn²⁺ + 5Cl₂ + 8H₂O | A little chlorine leaves. Permanganate takes electrons from the chloride in the acid. WARNING: Chlorine is a poison gas. In a real lab only a teacher does this, in a fume cupboard, with goggles on. SMELL: swimming pool: chlorine |  |
+| mn-cl | frozen-ok | reaction | permanganate + chloride + hydrogen ions -> manganese(II) ions + chlorine (with water; not with iron(II) ions, hydrogen peroxide, iodide, sulphurous acid, hydrogen sulphide, ammonia, ammonium ions or thiocyanate; permanganate, hydrochloric acid and ammonia or an ammonium salt in one glass is refused, in every pouring order, with the words of x-cl2-nh3) · 2MnO₄⁻ + 10Cl⁻ + 16H⁺ → 2Mn²⁺ + 5Cl₂ + 8H₂O | A little chlorine leaves. Permanganate takes electrons from the chloride in the acid. WARNING: Chlorine is a poison gas. In a real lab only a teacher does this, in a fume cupboard, with goggles on. SMELL: swimming pool: chlorine |  |
 | mn-heat | frozen-ok | reaction | potassium permanganate -> oxygen + manganese dioxide + potassium manganate (dry; strongly heated) · 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂ | Crackling oxygen. Hot permanganate breaks up, crackles and gives off oxygen. Try a splint. WARNING: Hot permanganate can set fire to anything that burns. In a real lab only a teacher heats it, behind a screen. |  |
 | i2-starch | frozen-ok | reaction | iodine -> starch-iodine (with starch; cold) | Blue-black. Iodine slips inside the coils of the starch. This is how you find starch in a potato. | W28 |
 | i2st-hot | frozen-ok | reaction | starch-iodine -> iodine (warmed) | The blue fades when hot. Heat uncoils the starch and lets the iodine go. Cool it and the blue comes back. |  |
