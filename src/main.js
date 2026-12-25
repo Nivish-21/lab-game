@@ -64,7 +64,7 @@ function unstill(){ dropMesh(stillMesh); if(stillOn) stillOn.a.s.still=false; st
 
 const bareAlkali=s=>(s.n.NaM>.02||s.n.KM>.02||s.n.LiM>.02)&&!(s.n.Cl2>.05)&&C.vol(s)<.1;
 function useTool(id,down){ if(!ready) return; const u=act,s=u.s; ui.unhint(id); if(u.gone) return; if(['burner','bath','ice'].includes(id)?u.heat!==id:id==='splint'||id==='loop') countTest(u);
-  if((id==='burner'||id==='splint'||id==='bath')&&bareAlkali(s)){helper.set('no',3);S.no();ui.note({...SAYS.alkali,bad:1,p:3});return;}
+  if((id==='burner'||id==='splint'||id==='bath')&&bareAlkali(s)){refuseMix();S.no();ui.note({...SAYS.alkali,bad:1,p:3});return;}
   if(id==='burner'){ heat(u,u.heat==='burner'?null:'burner'); return; }
   if(id==='bath'||id==='ice'){ if(id==='ice'&&u.heat!=='ice') helper.set('cold',1.6); heat(u,u.heat===id?null:id); return; }
   if(id==='splint'){ if(balloonOn?.u===u) letGo(true); return strike(u); }
@@ -128,6 +128,8 @@ async function empty(u){ hideUndo(); if(u.s.fire||pools.length){ui.cap('onFire',
 function reset(u){ C.clear(u.s); u.ruined=0; u.dud=0; u.small=null; u.s.power=batteryOn===u; u.lastFire=null; u.quiet=0; u.hasMyst=false; u.lk=C.look(u.s); if(u.run){dropRun(u);} u.m.solids.skip=null; }
 
 // ---------- pouring from a bottle
+// where the finger wag is an act of its own it waits its turn instead of being lost while he is busy
+const refuseMix=()=>waits('wary')?helper.set('no',3):helper.feel('refuse');
 let refused=0; const grabbed=new Set();
 const jobs=[], streams=[0,1,2,3].map(()=>{const g=new T.CylinderGeometry(1,.8,1,12,1,true);g.translate(0,-.5,0);const m=new T.Mesh(g,new T.MeshPhysicalMaterial({roughness:.08,transparent:true,opacity:.8,envMapIntensity:1.6}));m.visible=false;m.renderOrder=8;lab.scene.add(m);return m;});
 const findChem=id=>ui.chem(id)||ui.mine.find(c=>c.id===id)||(ui.myst?.id===id?ui.myst:null);
@@ -138,7 +140,7 @@ const ownCells=[0,1,2,3,4]; let ownAt=0; function ownLabel(c){ if(c.cell===undef
 const LUMP=new Set(['NaM','KM','LiM','MgM']);
 function pourStep(j,dt){ // called at the engine's own pace
   const u=j.u,s=u.s; if(j.st!=='pour') return; if(u.gone){j.st='out';return;}
-  if(!j.asked){ j.asked=1; if(marks.any&&!pools.length&&C.isEmpty(s)) marks.wipe(); const no=C.refuse(s,j.c.pid||j.c.real||j.id)||((j.c.own||j.c.mystery)&&clash(s,{n:j.c.give})); if(no){ countTest(u); helper.set('no',3); if(++refused>=3){ const n=refused; refused=0; setTimeout(()=>sees({t:'refused',n}),1800); } S.no(); ui.note({t:'Not on this bench',why:HOLD.has(no.id)?'':no.why,p:3,bad:1}); j.st='out'; return; } if(lidOn===u) liftLid(); u.quiet=1; u.saidSince=0; }
+  if(!j.asked){ j.asked=1; if(marks.any&&!pools.length&&C.isEmpty(s)) marks.wipe(); const no=C.refuse(s,j.c.pid||j.c.real||j.id)||((j.c.own||j.c.mystery)&&clash(s,{n:j.c.give})); if(no){ countTest(u); refuseMix(); if(++refused>=3){ const n=refused; refused=0; setTimeout(()=>sees({t:'refused',n}),1800); } S.no(); ui.note({t:'Not on this bench',why:HOLD.has(no.id)?'':no.why,p:3,bad:1}); j.st='out'; return; } if(lidOn===u) liftLid(); u.quiet=1; u.saidSince=0; }
   const lump=Object.keys(j.c.give).some(k=>LUMP.has(k)); let rate;
   if(j.mode==='tap'||!j.held&&j.done<.3) rate=1/.62; else rate=j.held?Math.min(3,.45+j.t*1.05):0; if(j.over===false) rate=0; j.t+=rate?dt:0;
   let x=rate*dt; if(lump){ j.wait=(j.wait??0)-dt; x=0; if(rate&&j.wait<=0&&(j.left>0||j.held)){x=1;j.wait=.75;} }
@@ -327,7 +329,7 @@ function choose(u){ if(act===u||u.gone) return; act=u; S.tink(u.kind==='tube'?1.
 const ring=new T.Mesh(new T.RingGeometry(.80,.845,56),new T.MeshBasicMaterial({color:'#f3b61f',transparent:true,opacity:0,depthWrite:false})); ring.rotation.x=-Math.PI/2; ring.position.set(0,.008,Z); ring.renderOrder=1; lab.scene.add(ring);
 function focus(){ const u=act; lab.focusTo.set(u.x*(lab.port?.18:.22),lab.restY+(u.lift>.3||u.liftTo>.3?.28:0),0); lab.zoomTo=1; }
 function carry(u,dt){ const c=u.carry; if(!c) return; const bin=overBin(c.x,c.y)&&hasStuff(u); if(bin!==c.bin){c.bin=bin;$('#bin').classList.toggle('over',bin);if(bin)S.tink(1.2);} if(bin){u.pourT=0;u.pourInto=null;u.streamTo=null;const q=lab.unproject(c.x,c.y,Z,V3());u.offTo.set(Math.max(-3.4,Math.min(3.4,q.x))-u.x,.45,.3);u.tiltTo=(q.x>0?1:-1)*.75;return;} const w=lab.unproject(c.x,c.y,Z,V3()); const ox=w.x-u.x, oy=Math.max(.12,w.y-u.base-u.m.shape.h*.4); let into=null; for(const o of other(u)){ if(Math.abs(w.x-o.x)<.72&&!o.busy) into=o; }
-  if(into&&C.vol(u.s)+Object.keys(C.solidsOf(u.s)).length>0){ const d=u.x<into.x?-1:1, q=mouthOf(into); u.pourT=(u.pourT||0)+dt; const a=Math.min(1.75,.9+u.pourT*.5)*-d*-1, L=u.m.shape.h; const til=d*Math.min(1.72,.95+u.pourT*.45); u.tiltTo=til; u.offTo.set(into.x+Math.sin(til)*L-u.x,q.y+.22-Math.cos(til)*L-u.base,0); if(u.pourT>.35){ const no=clash(into.s,u.s); if(no){helper.set('no',3);S.no();ui.note({t:'Not on this bench',why:HOLD.has(no.id)?'':no.why,bad:1,p:3});u.carry=null;u.offTo.set(0,0,0);u.tiltTo=0;u.pourT=0;return;} u.pourInto=into; } }
+  if(into&&C.vol(u.s)+Object.keys(C.solidsOf(u.s)).length>0){ const d=u.x<into.x?-1:1, q=mouthOf(into); u.pourT=(u.pourT||0)+dt; const a=Math.min(1.75,.9+u.pourT*.5)*-d*-1, L=u.m.shape.h; const til=d*Math.min(1.72,.95+u.pourT*.45); u.tiltTo=til; u.offTo.set(into.x+Math.sin(til)*L-u.x,q.y+.22-Math.cos(til)*L-u.base,0); if(u.pourT>.35){ const no=clash(into.s,u.s); if(no){refuseMix();S.no();ui.note({t:'Not on this bench',why:HOLD.has(no.id)?'':no.why,bad:1,p:3});u.carry=null;u.offTo.set(0,0,0);u.tiltTo=0;u.pourT=0;return;} u.pourInto=into; } }
   else { u.pourT=0;u.pourInto=null;u.streamTo=null;u.offTo.set(ox,oy,.25);u.tiltTo=Math.max(-.5,Math.min(.5,-(u.off.x-ox)*-.9)); const e=c.path/Math.max(60,lab.w*.12); c.path*=Math.exp(-dt*3.2); c.e=(c.e||0)-dt; if(e>1.5&&c.e<=0){c.e=.36;C.act(u.s,'shake',Math.min(1,(e-1.2)/3.4));countTest(u);} } }
 const clash=(a,b)=>{for(const r of REFUSE)for(const [A,B] of [[r.a,r.b],[r.a2,r.b2]]){if(!A||r.dry&&(a.n.H2O>.6||b.n.H2O>.6))continue;for(const id of B){const g=ui.chem(id)?.give||{};if(A.some(s=>a.n[s]>.01)&&Object.keys(g).some(s=>!['H2O','K','NO3','SO4','H','sugarAq','CO2aq'].includes(s)&&b.n[s]>.02))return r;}}return null;};
 function mergeStep(u,dt){ const b=u.pourInto; if(!b||!u.carry) return; const v=C.vol(u.s); u.streamTo=v>.02?V3(b.x,b.m.surface(V3()).y,Z):null; if(u.mT===undefined){b.m.pour();u.mT=0;countTest(b);} u.mT+=dt; const dry=v<.06; C.merge(b.s,u.s,dry?1:Math.min(1,(.7+u.mT*.9)*dt/v),{fast:u.mT>2.6}); if(u.hasMyst)b.hasMyst=true; b.lastAdd=TIME.value; b.m.wave=.012; if(C.isEmpty(u.s)||dry){reset(u);u.pourInto=null;u.mT=undefined;u.streamTo=null;} }

@@ -53,8 +53,10 @@ export const ACTS={
   shrug:{len:()=>2.5,keys:[[0,p({nod:.08,brow:.2,lid:.1,smile:0})],[.6,p({me:1,tilt:.16,brow:.8,lid:.1,smile:-.3,sho:.15,L:[-.74,.84,.56],R:[.74,.84,.56]})],[1.7,p({me:1,brow:.3,smile:0})]],at:[]},
   stare:{len:()=>2.4,keys:[[0,p({me:1,brow:-.12,lid:.46,smile:-.15})]],at:[[1.2,'blink']]},
   fold:{len:()=>3.4,keys:[0,.55,1.2,1.85].map((t,i)=>[t,p({me:1,turn:i?(i%2?-.26:.26):0,brow:-.25,lid:.45,smile:-.6,L:[.30,.52,.55],R:[-.30,.56,.58]})]).concat([[2.5,p({me:1,brow:-.2,lid:.4,smile:-.5,L:[.30,.52,.55],R:[-.30,.56,.58]})]]),at:[]},
+  // a mix that is refused: the wagging finger and a shake of the head
+  refuse:{len:()=>3,keys:[[0,p({me:1,y:.05,z:.10,brow:-.45,open:.12,smile:-.6,lid:.1,wag:1,L:[-.3,.62,.72],R:[.42,1.25,.72]})]],at:[]},
   thumb:{len:()=>2.4,keys:[[0,p({me:1,brow:.5,smile:.8,fist:1,R:[.36,.86,.74]})],[.3,p({me:1,y:.03,tilt:-.06,brow:.5,lid:.05,smile:1,fist:1,R:[.38,1.00,.76]})],[1.9,p({brow:.3,smile:.9})]],at:[]},
-  hooray:{len:()=>2.8,keys:[[0,p({me:1,y:.10,brow:.6,open:.45,smile:1,lid:0,L:[-.82,1.75,.15],R:[.82,1.75,.15]})],[.5,p({me:1,y:.08,brow:.6,open:.4,smile:1,lid:1,bob:1,L:[-.82,1.68,.15],R:[.82,1.68,.15]})],[2.1,p({brow:.4,smile:1})]],at:[]},
+  hooray:{len:()=>2.8,keys:[[0,p({me:1,y:.10,brow:.6,open:.45,smile:1,lid:0,L:[-.80,1.46,.30],R:[.80,1.46,.30]})],[.5,p({me:1,y:.08,brow:.6,open:.4,smile:1,lid:1,bob:1,L:[-.80,1.40,.30],R:[.80,1.40,.30]})],[2.1,p({brow:.4,smile:1})]],at:[]},
   dance:{len:()=>3.6,keys:[0,.42,.84,1.26,1.68,2.10,2.52].map((t,i)=>[t,p({me:1,x:i%2?.13:-.13,tilt:i%2?-.18:.18,brow:.5,lid:i%4<2?.05:1,smile:1,bob:1,L:i%2?[-.70,.70,.55]:[-.72,1.45,.35],R:i%2?[.72,1.45,.35]:[.70,.70,.55]})]).concat([[2.95,p({me:1,brow:.5,smile:1})]]),at:[]},
   // a bottle from the teacher's cupboard: a gulp, goggles down, half a step back
   wary:{len:()=>3,keys:[[0,p({me:1,brow:.8,lid:-.15,smile:-.4})],[.35,p({me:1,brow:.6,lid:.5,smile:-.4,R:[.10,1.46,.62],F:[.05,.26,.46]})],[.85,p({brow:.5,lid:.1,smile:-.4,R:[.10,1.20,.68],F:[.19,.05,.52]})],[1.35,p({z:-.30,x:.10,y:-.12,brow:.6,lid:-.05,smile:-.4})]],at:[[.05,'gulp'],[.45,'goggles']]},
@@ -74,7 +76,7 @@ export const ACTS={
 };
 // the strongest fact wins; a weaker one waits, and plays only if it is still true
 // spills, cracks and the rest of the bench. What a page or an award brings waits until the reaction itself has been acted out
-export const RANK={crack:73,spill:72,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:45,odd:40};
+export const RANK={crack:73,spill:72,refuse:65,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:45,odd:40};
 // who waits: the strongest first, four at most, each name once
 export const line=(q,x)=>[...q.filter(p=>p.name!==x.name),x].sort((a,b)=>RANK[b.name]-RANK[a.name]).slice(0,4);
 // a pose at part of its size: half way back to how he stands
