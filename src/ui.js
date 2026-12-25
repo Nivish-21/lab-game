@@ -1,15 +1,21 @@
 // Everything that is not 3D: tray, captions, notebook, sheets, what is saved.
-import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS as ALL_AWARDS,DARES,MYSTERY} from './content.js';
+import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS as ALL_AWARDS,DARES,MYSTERY,WORDS} from './content.js';
 import * as snd from './sound.js';
 import {HOLD} from './hold.js';
 import {fresh,read} from './saved.js';
+import {inPlay} from './rooms.js';
 // the notebook shows and counts only the pages that reviewers have passed
 const AWARDS=ALL_AWARDS.filter(a=>!HOLD.has('award-'+a.id));
-const BOOK=ALL_BOOK.map(g=>({...g,e:g.e.filter(e=>!HOLD.has('page-'+e[0]))})).filter(g=>g.e.length), BOOK_IDS=BOOK.flatMap(g=>g.e.map(e=>e[0]));
+const BOOK=ALL_BOOK.map(g=>({...g,e:g.e.filter(e=>!HOLD.has('page-'+e[0])&&inPlay(e[0]))})).filter(g=>g.e.length), BOOK_IDS=BOOK.flatMap(g=>g.e.map(e=>e[0]));
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='do-not-mix-1';
 export const save=(()=>{ try{return read(localStorage.getItem(KEY));}catch{return fresh();} })();
+save.clean=BOOK_IDS.filter(id=>save.pages[id]?.clean).length; // only pages this notebook has
 export const store=()=>{ try{localStorage.setItem(KEY,JSON.stringify(save));}catch{/* private window: the game still plays, it just forgets */} };
+
+// words that no reviewer has passed are not shown
+export const word=k=>HOLD.has('word-'+k)?'':WORDS[k][1];
+export const cap=(k,o={})=>note({t:word(k),why:WORDS[k][2]||'',...o});
 
 // ---------- thumbnails
 let T0={map:{},cols:1,rows:1,url:''};
@@ -19,27 +25,39 @@ export const th=id=>`<i class="th" style="${pos(id)}"></i>`;
 
 // ---------- tray
 const SHELVES=[['liquid','Liquids'],['powder','Powders'],['metal','Metals'],['drops','Drops'],['cupboard',"Teacher's cupboard"]];
-export const mine=[]; export let myst=null; let shelf='liquid', hints=new Set();
-export function setMyst(m){myst=m;shelf=m?'mine':'liquid';drawShelf();}
+export const mine=[]; export let myst=null; let hints=new Set();
+export function setMyst(m){myst=m;drawShelf();toGroup('mine');}
 const OUT=TOOLS.filter(t=>!t.say||!HOLD.has('say-'+t.say)); // a tool waits in the drawer until its lines have passed
-export function drawTools(on){ $('#tools').innerHTML=OUT.map(t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.name}</span></button>`).join(''); }
-export function markTools(on){ for(const b of $('#tools').children){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
-export function drawShelf(){ const tabs=[...SHELVES]; if(mine.length||myst) tabs.unshift(['mine','Yours']); if(!tabs.some(t=>t[0]===shelf)) shelf='liquid';
-  $('#tabs').innerHTML=tabs.map(([id,n])=>`<button role="tab" data-tab="${id}" aria-selected="${id===shelf}">${n}${id==='mine'?' '+(mine.length+(myst?1:0)):''}</button>`).join('');
-  const list=shelf==='mine'?[...(myst?[myst]:[]),...mine]:CHEMICALS.filter(c=>c.shelf===shelf);
-  $('#shelf').innerHTML=list.map(c=>`<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}"><span class="pic">${th(c.th||c.id)}<b>${esc(c.f==='reagent'||c.f==='indicator'||c.f==='yours'?'':c.f)}</b>${c.warn?'<i class="dia"></i>':''}</span><span class="nm">${esc(c.short||c.name)}</span></button>`).join(''); $('#shelf').scrollLeft=0; trayH(); }
-export const trayH=()=>{const w=$('#wire'),t=w.hidden?$('#tray'):w,r=t.offsetHeight+(innerWidth>=820?14:0);document.documentElement.style.setProperty('--tray',r+'px');return r;};
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){shelf=b.dataset.tab;drawShelf();snd.S.click();}});
-export function hint(ids){hints=new Set(ids);const c=CHEMICALS.find(c=>ids.includes(c.id));if(c)shelf=c.shelf;drawShelf();const h=$('#shelf .hint');if(h)$('#shelf').scrollLeft=h.offsetLeft-60;for(const b of $('#tools').children)b.classList.toggle('hint',hints.has(b.dataset.t));const t=$('#tools .hint');if(t&&!c)$('#tools').scrollLeft=t.offsetLeft-60;}
-export function unhint(id){if(!hints.delete(id))return;for(const b of document.querySelectorAll('.hint'))if((b.dataset.b||b.dataset.t)===id)b.classList.remove('hint');const left=[...hints];if(left.length){const c=CHEMICALS.find(c=>left.includes(c.id));if(c&&!CHEMICALS.some(x=>x.shelf===shelf&&hints.has(x.id)))hint(left);}}
+const SETS=[['',['empty']],['heat',['burner','bath','ice','splint']],['mix',['shake','straw','tube','battery']],['test',['loop','burette']],['collect',['filter','still','magnet','balloon','keep']]];
+export const allTools=()=>document.querySelectorAll('#tools .t');
+export function drawTools(on){ const btn=t=>`<button class="t${on.has(t.id)?' on':''}${hints.has(t.id)?' hint':''}" data-t="${t.id}">${th(t.id)}<span>${t.id==='empty'&&word('bin')||t.name}</span></button>`; $('#tools').innerHTML=SETS.map(([k,ids])=>{const l=ids.map(id=>OUT.find(t=>t.id===id)).filter(Boolean);return l.length?`<section class="tg ${k||'binset'}"><h3>${k?word(k):''}</h3><div>${l.map(btn).join('')}</div></section>`:'';}).join(''); }
+export function markTools(on){ for(const b of allTools()){b.classList.toggle('on',on.has(b.dataset.t));b.classList.toggle('hint',hints.has(b.dataset.t));} }
+export function faint(ids){ for(const b of allTools()) b.classList.toggle('faint',ids.has(b.dataset.t)); }
+// the next step, shown and never told: one bottle or tool glows
+let leadId=null; export function lead(id){ if(id===leadId) return; leadId=id; for(const b of document.querySelectorAll('.lead')) b.classList.remove('lead'); if(!id) return; const b=document.querySelector(`[data-b="${CSS.escape(id)}"],[data-t="${CSS.escape(id)}"]`); if(!b) return; b.classList.add('lead'); if(b.dataset.b) bring(b); else {const s=$('#tools'),q=b.getBoundingClientRect(),r=s.getBoundingClientRect();if(q.right>r.right||q.left<r.left)s.scrollLeft+=q.left-r.left-90;} }
+const bring=b=>{const s=$('#shelf'),q=b.getBoundingClientRect(),r=s.getBoundingClientRect();if(q.top<r.top||q.bottom>r.bottom)s.scrollTop+=q.top-r.top-30;};
+// every bottle, group by group, in one list. On a laptop each group is a row; on a phone it is one list to scroll, and the headings above it stay put.
+export function drawShelf(){ const at=$('#shelf').scrollTop, had=$('#tabs').children.length, groups=[...SHELVES.map(([id,n])=>[id,n,CHEMICALS.filter(c=>c.shelf===id)])]; if(mine.length||myst) groups.unshift(['mine',word('yours')||'Yours',[...(myst?[myst]:[]),...mine]]);
+  $('#tabs').innerHTML=groups.map(([id,n])=>`<button data-tab="${id}">${n}</button>`).join('');
+  $('#shelf').innerHTML=groups.map(([id,n,l])=>`<section class="grp ${id}" data-g="${id}" aria-label="${n}"><h3 aria-hidden="true">${n}</h3><div class="tiles">${l.map(tile).join('')}</div></section>`).join(''); if(groups.length===had) $('#shelf').scrollTop=at; if(leadId){const b=document.querySelector(`[data-b="${CSS.escape(leadId)}"]`);b?.classList.add('lead');} seen(); trayH(); }
+const longest=n=>{const w=n.split(' ');let m=n.length;for(let k=1;k<w.length;k++)m=Math.min(m,Math.max(w.slice(0,k).join(' ').length,w.slice(k).join(' ').length));return m;}; // the longer of its two lines
+const tile=c=>{const n=c.short||c.name;return `<button class="b${c.warn?' warn':''}${c.own?' mine':''}${hints.has(c.id)?' hint':''}" data-b="${esc(c.id)}" aria-label="${esc(c.name)}"><span class="pic">${th(c.th||c.id)}${c.warn?'<i class="dia"></i>':''}</span><span class="tx"><b${longest(n)>17?' class="lg"':''}>${esc(n)}</b>${c.f&&!['reagent','indicator','yours','alive','potato','protein','soapy','?'].includes(c.f)?`<span class="nm">${esc(c.f)}</span>`:''}</span></button>`;};
+const toGroup=(id,smooth)=>{const s=$('#shelf'),g=s.querySelector(`[data-g="${id}"]`);if(g)s.scrollTo({top:g.offsetTop,behavior:smooth?'smooth':'instant'});};
+function seen(){ const s=$('#shelf'),y=s.scrollTop+30,end=s.scrollTop+s.clientHeight>=s.scrollHeight-2; let id=''; for(const g of s.children) if(!id||g.offsetTop<=y||end) id=g.dataset.g; for(const b of $('#tabs').children) b.classList.toggle('now',b.dataset.tab===id); const now=$('#tabs .now'),t=$('#tabs'); if(now&&(now.offsetLeft<t.scrollLeft||now.offsetLeft+now.offsetWidth>t.scrollLeft+t.clientWidth)) t.scrollLeft=now.offsetLeft-10; }
+$('#shelf').addEventListener('scroll',seen,{passive:true});
+export const trayH=()=>{const w=$('#wire'),t=w.hidden?$('#tray'):w,r=t.offsetHeight+(t===w&&innerWidth>=820?14:0);document.documentElement.style.setProperty('--tray',r+'px');return r;};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){toGroup(b.dataset.tab,true);snd.S.click();}});
+export function hint(ids){hints=new Set(ids);const c=CHEMICALS.find(c=>ids.includes(c.id));for(const b of $('#shelf').querySelectorAll('.b'))b.classList.toggle('hint',hints.has(b.dataset.b));const h=$('#shelf .hint');if(h)bring(h);for(const b of allTools())b.classList.toggle('hint',hints.has(b.dataset.t));const t=$('#tools .hint');if(t&&!c)$('#tools').scrollLeft=t.offsetLeft-60;}
+export function unhint(id){if(!hints.delete(id))return;for(const b of document.querySelectorAll('.hint'))if((b.dataset.b||b.dataset.t)===id)b.classList.remove('hint');const left=[...hints];if(left.length){const c=CHEMICALS.find(c=>left.includes(c.id));if(c)hint(left);}}
 
 // ---------- the DO NOT MIX card
 let dareId=null;
+export const nextMix=()=>dareId?PAGE[dareId].mix:[];
 export function dare(){ const next=DARES.find(d=>BOOK_IDS.includes(d)&&!save.pages[d]?.clean)||BOOK_IDS.find(d=>!d.startsWith('w-')&&!save.pages[d]?.clean); dareId=next; const b=$('#dare'); if(!next){b.hidden=true;return;} const m=PAGE[next].mix.slice(0,2);
-  b.innerHTML=`<em>DO NOT<br>MIX</em>${m.map((x,i)=>(i?'<u aria-hidden="true">✕</u>':'')+`<s${tag(x).length>9?' class="lg"':''}>${esc(tag(x))}</s>`).join('')}`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
-const tag=id=>{const c=CHEMICALS.find(c=>c.id===id);return !c?nameOf(id):/^[A-Z][A-Za-z₀-₉()]{0,6}$/.test(c.f)?c.f:c.name.replace(/ solution| \(.*|Concentrated |Dilute /g,'');};
+  b.innerHTML=`<em>DO NOT<br>MIX</em><span class="mx">${m.map((x,i)=>`<s>${i?'<u aria-hidden="true">✕</u> ':''}${esc(tag(x))}</s>`).join('')}</span>`; b.setAttribute('aria-label','Do not mix: '+PAGE[next].mix.map(nameOf).join(' and ')+'. Tap to find them.'); }
+const tag=id=>{const c=CHEMICALS.find(c=>c.id===id);return !c?nameOf(id):c.name.replace(/ solution| \(.*|Concentrated |Dilute /g,'');};
 const nameOf=id=>[...CHEMICALS,...TOOLS].find(c=>c.id===id)?.name||id;
-$('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);if(!save.dared){save.dared=1;store();note({t:'Dare you',why:'It says do not mix. Their bottles are lit up in yellow below.',p:3});}}});
+$('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dareId].mix);if(!save.dared){save.dared=1;store();cap('dared',{p:3});}}});
 
 // ---------- captions
 let cur=null,q=[],tm=0;
@@ -60,7 +78,7 @@ export function foundPage(e){ if(!PAGE[e.id]||HOLD.has('page-'+e.id)) return nul
   else if(!had.clean) s={ok:0,label:'Seen',line:WHY[e.why](e)};
   store(); badge(); if(e.ok) dare(); return s; }
 export function newAwards(){ const got=AWARDS.filter(a=>!save.awards.includes(a.id)&&a.test(save,a)); if(got.length){save.awards.push(...got.map(a=>a.id));store();} return got; }
-const top=()=>rankOf(Math.max(1,...Object.values(save.pages).filter(p=>p.clean).map(p=>p.score||1)));
+const top=()=>rankOf(Math.max(1,...BOOK_IDS.map(id=>save.pages[id]).filter(p=>p?.clean).map(p=>p.score||1)));
 export function badge(){$('#count').textContent=`${save.clean}/${BOOK_IDS.length}`;$('#rank').textContent=RANKS[save.clean?top():0].name;$('#bookBtn').setAttribute('aria-label',`Lab notebook: ${save.clean} of ${BOOK_IDS.length} found`);}
 
 // ---------- sheets
@@ -75,7 +93,7 @@ export function book(version){ const tot=BOOK_IDS.length, aw=AWARDS.filter(a=>sa
    <div class="pad"><p>A page counts when you make it cleanly: only what it needs, sensible amounts, nothing spilled. Tap a page and its bottles light up.</p><div class="row"><button class="big" data-share>Share my notebook</button><button class="big alt" data-about>About this lab</button></div></div>
    ${BOOK.map(g=>`<div class="grp"><h2>${esc(g.g)}<span>${g.e.filter(e=>save.pages[e[0]]?.clean).length}/${g.e.length}</span></h2>${g.e.map(e=>pg(e[0])).join('')}</div>`).join('')}
    <div class="grp"><h2>Awards<span>${aw}/${AWARDS.length}</span></h2><div class="aw">${AWARDS.map(a=>`<div class="${save.awards.includes(a.id)?'got':''}"><b>${esc(a.name)}</b><span>${esc(a.line)}</span></div>`).join('')}</div></div>`,
-   e=>{const p=e.target.closest('[data-pg]');if(p){closeSheet();if(p.dataset.pg.startsWith('w-')){onWire();note({t:save.pages[p.dataset.pg]?PAGE[p.dataset.pg].name:'Find this one here',why:PAGE[p.dataset.pg].hint+'.',p:3});return;}hint(PAGE[p.dataset.pg].mix);note({t:save.pages[p.dataset.pg]?PAGE[p.dataset.pg].name:'Lit up on the shelf',why:PAGE[p.dataset.pg].hint+(/[?.!]$/.test(PAGE[p.dataset.pg].hint)?'':'.'),danger:PAGE[p.dataset.pg].warn,p:3});}else if(e.target.closest('[data-share]'))shareBook();else if(e.target.closest('[data-about]'))about(version);}); }
+   e=>{const p=e.target.closest('[data-pg]');if(p){closeSheet();if(p.dataset.pg.startsWith('w-')){onWire();note({t:save.pages[p.dataset.pg]?PAGE[p.dataset.pg].name:'Find this one here',why:PAGE[p.dataset.pg].hint+'.',p:3});return;}hint(PAGE[p.dataset.pg].mix);note({t:save.pages[p.dataset.pg]?PAGE[p.dataset.pg].name:word('lit'),why:(save.pages[p.dataset.pg]?'':WORDS.lit[2]+' ')+PAGE[p.dataset.pg].hint+(/[?.!]$/.test(PAGE[p.dataset.pg].hint)?'':'.'),danger:PAGE[p.dataset.pg].warn,p:3});}else if(e.target.closest('[data-share]'))shareBook();else if(e.target.closest('[data-about]'))about(version);}); }
 export function about(v){ sheet('About this lab',`<div class="pad"><p><b>Every reaction here is real.</b> The game works out what is in each glass and looks it up in a fixed table. The same things done the same way always give the same result.</p><p><b>It is a game, not a method.</b> It never gives amounts, and it leaves out steps on purpose. Do not try any of it at home. In a real lab, what is in the teacher's cupboard is for a teacher only.</p><p>Time runs fast here. Crystals that take a night grow in seconds, and yeast works while you watch.</p><p>Reaction table version ${esc(v.version)}, checksum ${esc(v.sum)}. ${v.rows} rows, each one tested. Separate AI reviewers checked all ${v.lines} lines. No teacher has checked them yet.</p><p>Built with Claude, an AI model by Anthropic. Drawn with three.js. Lettering: Anek by Ek Type.</p><div class="row"><button class="big alt" data-wipe>Start a new notebook</button></div></div>`,e=>{const w=e.target.closest('[data-wipe]');if(!w)return;if(w.dataset.sure){Object.assign(save,fresh(),{seen:true,mute:save.mute});store();badge();dare();closeSheet();}else{w.dataset.sure=1;w.textContent='This clears every page. Tap again to do it';}}); }
 const url=()=>location.origin+location.pathname;
 function shareText(){ const sq=BOOK_IDS.map(id=>save.pages[id]?.clean?'🟩':save.pages[id]?'🟨':'⬜'); let g='';for(let i=0;i<sq.length;i+=12)g+=sq.slice(i,i+12).join('')+'\n';return `Do Not Mix: ${save.clean} of ${BOOK_IDS.length} in my lab notebook. Rank: ${RANKS[save.clean?top():0].name}.\n${g}${url()}`; }

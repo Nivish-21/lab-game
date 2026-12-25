@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 537.
+Made by tools/table.mjs. frozen-ok: 567.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -524,6 +524,36 @@ Made by tools/table.mjs. frozen-ok: 537.
 | shelf-univ | frozen-ok | bottle label | indicator | Universal indicator |  |
 | shelf-cabbage | frozen-ok | bottle label | indicator | Red cabbage juice |  |
 | shelf-starch | frozen-ok | bottle label | (C₆H₁₀O₅)ₙ | Starch solution |  |
+| word-bin | frozen-ok | word on screen | name of the tool that empties the glass in hand into the waste bin | Bin |  |
+| word-undo | frozen-ok | word on screen | button, five seconds after a glass is emptied: puts the contents back | Undo |  |
+| word-heat | frozen-ok | word on screen | heading over the tools Burner, Hot bath, Ice bath and Flame | Heat and cool |  |
+| word-mix | frozen-ok | word on screen | heading over the tools Shake, Blow, Gas tube and Battery | Mix, move and power |  |
+| word-test | frozen-ok | word on screen | heading over the tools Flame test and Burette | Test |  |
+| word-collect | frozen-ok | word on screen | heading over the tools Filter, Distil, Magnet, Balloon and Bottle it | Collect |  |
+| word-yours | frozen-ok | word on screen | heading over the bottles the player has made and kept | Yours |  |
+| word-mystery | frozen-ok | word on screen | name under the button that opens the mystery bottle of the day | Mystery |  |
+| word-sound | frozen-ok | word on screen | name under the button that turns the sound on and off | Sound |  |
+| word-notebook | frozen-ok | word on screen | name on the button that opens the notebook | Notebook |  |
+| word-pages | frozen-ok | word on screen | top bar, before the count of pages found, as in: Pages 4 of 84 | Pages found |  |
+| word-thisGlass | frozen-ok | word on screen | label over the glass that the next bottle will go into | This glass |  |
+| word-firstPour | frozen-ok | word on screen | one line under the bench until the first bottle is poured | Tap a bottle to fill this glass. |  |
+| word-again | frozen-ok | word on screen | button on a notebook page: shows its card once more | Read again |  |
+| word-diamond | frozen-ok | word on screen | shown once, the first time the red diamond on a bottle is touched | Red diamond: read the warning before you pour. |  |
+| word-dontMix | frozen-ok | word on screen | red tile in the top bar, above two bottle names such as Potassium and Water; a tap lights up both bottles | Do not mix |  |
+| word-dared | frozen-ok | word on screen | caption after the first tap on the red tile | The red tile says do not mix. Their bottles are lit up in yellow below. |  |
+| word-lit | frozen-ok | word on screen | caption after a tap on a page not found yet | Not found yet. Its bottles are lit up on the shelf. |  |
+| word-bench | frozen-ok | word on screen | caption when an empty glass is emptied | Clean bench. Everything is wiped down. |  |
+| word-noPull | frozen-ok | word on screen | caption: the magnet over an empty glass | Nothing to pull. The glass is empty. |  |
+| word-noFuel | frozen-ok | word on screen | caption: a flame to an empty glass | Nothing to burn. The glass is empty. |  |
+| word-loopClean | frozen-ok | word on screen | caption: a flame test on an empty glass | No colour. The loop is clean. Put something in the glass first. |  |
+| word-noTitre | frozen-ok | word on screen | caption: the burette over an empty glass | Nothing to measure. Put an acid and an indicator in the glass first. |  |
+| word-keepNot | frozen-ok | word on screen | caption: bottling the mystery liquid | Not this one. Bottling it would print the name on the label. Test it instead. |  |
+| word-keepNone | frozen-ok | word on screen | caption: bottling an empty glass | Nothing to bottle. Make something first. |  |
+| word-kept | frozen-ok | word on screen | caption after bottling a product; its name comes first | bottled. It is on your own shelf now. Pour it into a clean glass to use it. |  |
+| word-onFire | frozen-ok | word on screen | caption: emptying a glass or leaving the bench during a fire | Something is on fire. Deal with that first. Never walk away from a fire. |  |
+| word-burnedOut | frozen-ok | word on screen | caption when a fire ends by itself | It burned out. The gas it made is still there and can choke. Keep back. |  |
+| word-given | frozen-ok | word on screen | caption when the mystery bottle is handed over | It is on your shelf. Pour it into a glass and test it. When you know, press Name the mystery. |  |
+| word-name | frozen-ok | word on screen | button over the tray while the mystery bottle is out: opens the list of names to choose from | Name the mystery |  |
 | wire-1 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler not earthed, no fuse -> harm 0 of 3, power stays on | No shock this time. Your dry chappals and floor kept you off earth, but the cooler is still live and nothing has switched off. Rubber only helps while everything stays dry: a wet floor, a second wire at a different voltage such as the neutral, or a metal tap whose pipes are earthed, changes that. |  |
 | wire-2 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler, cooler earthed, no fuse -> harm 0 of 3, power stays on | Almost no shock. The earth wire carries nearly all of the fault, so the casing is close to earth voltage. But nothing has switched off, so the earth wire can overheat and the fault is still there. |  |
 | wire-5 | frozen-ok | electricity | rubber chappals, dry floor, touching the faulty cooler and a metal tap, cooler not earthed, no fuse -> harm 3 of 3, power stays on | Chappals did not help. In through one hand, across the chest, and out through the tap and its metal water pipe, if that pipe runs to earth. Your feet were never part of the loop, so rubber soles changed nothing. That current can stop the heart. |  |

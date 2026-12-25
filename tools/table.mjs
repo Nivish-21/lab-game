@@ -1,5 +1,5 @@
 // Writes every line of chemistry the game can say, for a chemist to read, with where each line stands. node tools/table.mjs [--json]
-import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {ROWS,SPECIES,FLAMES,REFUSE,FIRES,SLIPS,SAYS,CLUES,PAGE,CHEMICALS,AWARDS} from '../src/content.js'; import {trace,CHOICES,BIRD,RESCUE} from '../src/wire.js';
+import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {ROWS,SPECIES,FLAMES,REFUSE,FIRES,SLIPS,SAYS,CLUES,PAGE,CHEMICALS,AWARDS,WORDS} from '../src/content.js'; import {trace,CHOICES,BIRD,RESCUE} from '../src/wire.js';
 const read=p=>{try{return JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));}catch{return {};}};
 export const SOURCES=read('../data/sources.json'); // where a line about history comes from
 export const REF=read('../data/refs.json');
@@ -19,6 +19,7 @@ export const lines=()=>{ const L=[];
   const nam=id=>CHEMICALS.find(c=>c.id===id)?.name||'tool: '+id; for(const k in CLUES) L.push({id:'clue-'+k,from:'mystery clue',text:nam(k),says:CLUES[k]});
   for(const p of Object.values(PAGE)) L.push({id:'page-'+p.id,from:'notebook page',text:p.mix.map(nam).join(' + '),says:`${p.name}${p.name.endsWith('?')?'':'.'} Hint: ${p.hint}${p.warn?(/[.?!]$/.test(p.hint)?' ':'. ')+'WARNING: '+p.warn:''}`});
   for(const c of CHEMICALS) L.push({id:'shelf-'+c.id,from:'bottle label',text:c.of||c.f,says:c.name});
+  for(const k in WORDS) L.push({id:'word-'+k,from:'word on screen',text:WORDS[k][0],says:WORDS[k].slice(1).join(WORDS[k][1].endsWith('.')?' ':'. ')});
   const seen=new Set(); for(const guard of ['none','fuse','rccb'])for(const [stand] of CHOICES.stand.opts)for(const [hand] of CHOICES.hand.opts)for(const earth of [false,true]){const r=trace({stand,hand,earth,guard});if(!seen.has(r.id)){seen.add(r.id);L.push({id:r.id,from:'electricity',text:`${stand==='bare'?'bare feet, wet floor':'rubber chappals, '+stand+' floor'}, touching ${{cooler:'the faulty cooler',tap:'the faulty cooler and a metal tap',live:'a live wire',both:'a live and a neutral wire'}[hand]}, cooler ${earth?'earthed':'not earthed'}, ${guard==='none'?'no fuse':guard} -> harm ${r.harm} of 3, ${r.trip?'power cuts out':'power stays on'}`,says:`${r.title}. ${r.why}`});}}
   L.push({id:'wire-bird',from:'electricity',text:'a bird on one bare wire',says:BIRD.why},{id:'wire-rescue',from:'electricity',text:'after a bad shock',says:RESCUE}); for(const l of L) if(SAY[l.id]?.text) l.text=SAY[l.id].text; return L; };
 // data/recheck.json lists frozen lines sent back for a new verdict: the game is silent on them until they pass.
