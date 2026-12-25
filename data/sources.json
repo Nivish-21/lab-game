@@ -10,8 +10,11 @@
  "ag-i": "https://www.sciencehistory.org/stories/magazine/silver-and-sunlight/",
  "pb-h2s": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/test-sulfur-acetate-paper.html",
  "air-H2S": "https://www.cdc.gov/niosh/npg/npgd0337.html (its symptom list has dizziness) ; https://www.osha.gov/hydrogen-sulfide/hazards (nausea; at high levels it dulls the sense of smell)",
- "air-Cl2": "https://www.cdc.gov/niosh/npg/npgd0115.html (its symptom list has cough and dizziness)",
+ "air-Cl2": "https://www.cdc.gov/niosh/npg/npgd0115.html (its symptom list has cough and dizziness, tears, nausea)",
  "air-SO2": "https://www.cdc.gov/niosh/npg/npgd0575.html (choking, cough; dizziness is not listed)",
  "air-HClg": "https://www.cdc.gov/niosh/npg/npgd0332.html (cough, choking; dizziness is not listed)",
- "air-NH3g": "https://www.cdc.gov/niosh/npg/npgd0028.html (irritated eyes, nose and throat, hard breathing; dizziness is not listed)"
+ "air-NH3g": "https://www.cdc.gov/niosh/npg/npgd0028.html (irritated eyes, nose and throat, hard breathing; dizziness is not listed)",
+ "smell-pear": "https://pubchem.ncbi.nlm.nih.gov/compound/8857 (ethyl ethanoate: ether-like, fruity odor)",
+ "smell-toffee": "https://pubchem.ncbi.nlm.nih.gov/compound/8369 (maltol, which browned sugar gives off: caramel-like odor)",
+ "smell-bread": "https://knowledge.carolina.com/timeless-tips/yeasts-in-the-classroom/ (the alcoholic odor of raw bread dough as yeast works)"
 }

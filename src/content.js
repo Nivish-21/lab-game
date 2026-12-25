@@ -700,16 +700,17 @@ export const WORDS = {
   all:['button at the end of the shelf names: opens a sheet with every bottle; also the heading of that sheet','All'], search:['faint word in the box at the top of that sheet: finds a bottle by name or formula','Search'],
 };
 
-// What the air does to the assistant. from: how much of the gas he notices, in measures. dizzy: how much makes him dizzy, only where the source lists dizziness. says: what he then does, read by the reviewers.
+// What the air does to the assistant. Amounts are game measures: from is a whiff, green is the middle amount, dizzy is too much. Only where the source says so. says: what he does, read by the reviewers.
 export const AIR = [
-  {id:'H2S',kind:'rotten',from:.05,dizzy:.75,says:'He pinches his nose and turns green, as if about to be sick, and never is. With a lot of it he goes dizzy.'},
-  {id:'Cl2',kind:'harm',from:.05,dizzy:.6,says:'He coughs and waves it away. With a lot of it he goes dizzy.'},
-  {id:'SO2',kind:'harm',from:.05,says:'He coughs and waves it away. He does not go dizzy.'},
-  {id:'HClg',kind:'harm',from:.05,says:'He coughs and waves it away. He does not go dizzy.'},
-  {id:'NH3g',kind:'harm',from:.05,says:'He coughs and waves it away. He does not go dizzy.'},
+  {id:'H2S',kind:'rotten',from:.05,green:.25,dizzy:.75,says:'A whiff: he pinches his nose. More of it: he turns green, as if about to be sick, and never is. Too much: he lets go of his nose, puzzled, then goes dizzy, steps back and calls the teacher.'},
+  {id:'Cl2',kind:'cough',from:.05,dizzy:1.2,tears:1,says:'He coughs, his eyes water and he steps back. Too much: he feels sick and goes dizzy, then steps back and calls the teacher. Never green.'},
+  {id:'SO2',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. No tears. Never green, never dizzy.'},
+  {id:'HClg',kind:'cough',from:.05,says:'He coughs, waves it away and steps back. No tears. Never green, never dizzy.'},
+  {id:'NH3g',kind:'sting',from:.05,says:'His head snaps back, his eyes squeeze shut and he pulls away. No cough, no tears. Never green, never dizzy.'},
 ];
-// Smells that no harmful gas stands behind, by the word the smell line begins with
+// Smells that no harmful gas stands behind, by the word the smell line begins with. held: no source yet, so he does not act it
+const GOOD='A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in.';
 export const SMELLS = [
-  {smell:'pear drops',kind:'sweet',says:'A good smell: eyes shut, he follows it with his nose and smiles.'}, {smell:'toffee',kind:'sweet',says:'A good smell: eyes shut, he follows it with his nose and smiles.'}, {smell:'bread and beer',kind:'sweet',says:'A good smell: eyes shut, he follows it with his nose and smiles.'},
-  {smell:'old hospital',kind:'odd',says:'A strange smell: he sniffs twice and looks puzzled.'},
+  {smell:'pear drops',kind:'sweet',says:GOOD}, {smell:'toffee',kind:'sweet',says:GOOD}, {smell:'bread and beer',kind:'sweet',says:GOOD},
+  {smell:'old hospital',kind:'odd',held:1,says:'A strange smell: he sniffs twice and looks puzzled.'},
 ];

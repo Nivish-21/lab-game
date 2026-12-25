@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 585.
+Made by tools/table.mjs. frozen-ok: 594.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -524,6 +524,15 @@ Made by tools/table.mjs. frozen-ok: 585.
 | shelf-univ | frozen-ok | bottle label | indicator | Universal indicator |  |
 | shelf-cabbage | frozen-ok | bottle label | indicator | Red cabbage juice |  |
 | shelf-starch | frozen-ok | bottle label | (C₆H₁₀O₅)ₙ | Starch solution |  |
+| air-H2S | frozen-ok | what the assistant acts out | hydrogen sulphide in the air, from 0.05 of a measure; green from 0.25; dizzy from 0.75. These amounts are the game's own settings, not measured ones | A whiff: he pinches his nose. More of it: he turns green, as if about to be sick, and never is. Too much: he lets go of his nose, puzzled, then goes dizzy, steps back and calls the teacher. | https://www.cdc.gov/niosh/npg/npgd0337.html (its symptom list has dizziness) ; https://www.osha.gov/hydrogen-sulfide/hazards (nausea; at high levels it dulls the sense of smell) |
+| air-Cl2 | frozen-ok | what the assistant acts out | chlorine in the air, from 0.05 of a measure; dizzy from 1.2. These amounts are the game's own settings, not measured ones | He coughs, his eyes water and he steps back. Too much: he feels sick and goes dizzy, then steps back and calls the teacher. Never green. | https://www.cdc.gov/niosh/npg/npgd0115.html (its symptom list has cough and dizziness, tears, nausea) |
+| air-SO2 | frozen-ok | what the assistant acts out | sulphur dioxide in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | He coughs, waves it away and steps back. No tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0575.html (choking, cough; dizziness is not listed) |
+| air-HClg | frozen-ok | what the assistant acts out | hydrogen chloride in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | He coughs, waves it away and steps back. No tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0332.html (cough, choking; dizziness is not listed) |
+| air-NH3g | frozen-ok | what the assistant acts out | ammonia in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | His head snaps back, his eyes squeeze shut and he pulls away. No cough, no tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0028.html (irritated eyes, nose and throat, hard breathing; dizziness is not listed) |
+| smell-pear | frozen-ok | what the assistant acts out | smell: pear drops | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://pubchem.ncbi.nlm.nih.gov/compound/8857 (ethyl ethanoate: ether-like, fruity odor) |
+| smell-toffee | frozen-ok | what the assistant acts out | smell: toffee | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://pubchem.ncbi.nlm.nih.gov/compound/8369 (maltol, which browned sugar gives off: caramel-like odor) |
+| smell-bread | frozen-ok | what the assistant acts out | smell: bread and beer | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://knowledge.carolina.com/timeless-tips/yeasts-in-the-classroom/ (the alcoholic odor of raw bread dough as yeast works) |
+| smell-old | frozen-ok | what the assistant acts out | smell: old hospital | A strange smell: he sniffs twice and looks puzzled. |  |
 | word-bin | frozen-ok | word on screen | name of the tool that empties the glass in hand into the waste bin | Bin |  |
 | word-undo | frozen-ok | word on screen | button, five seconds after a glass is emptied: puts the contents back | Undo |  |
 | word-heat | frozen-ok | word on screen | heading over the tools Burner, Hot bath, Ice bath and Flame | Heat and cool |  |

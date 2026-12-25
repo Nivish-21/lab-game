@@ -8,7 +8,7 @@ import {Particles,Blobs,Marks,Shards,flame,LIT,TIME,PUFF,SPARK,BUBBLE,TONGUE,DRO
 import {Helper} from './helper.js';
 import {WetFloor} from './wetfloor.js';
 import {ELECTRICITY} from './rooms.js';
-import {GASES,amountOf,ofGas,ofSmell,ofBang} from './feel.js';
+import {GASES,amountOf,ofGas,levelOf,ofSmell,ofBang} from './feel.js';
 import {keep as keepPhoto,awardLine,PW,PH} from './share.js';
 import * as snd from './sound.js';
 import * as ui from './ui.js';
@@ -160,7 +160,7 @@ function bang(u,size=1,keepGlass=false){ if(u.bangKey){shoot(u.bangKey,u,230);u.
   for(let i=0;i<70*size;i++) spark(p.x,p.y+.1,p.z,R()<.5?'#ffd27a':'#fff1cf',1.9*size);
   document.body.classList.add('lit'); if(size>.8&&!calm){ // the light sweeps up the shelves, and a ring of smoke runs out
     lab.tween(.62,(e,k)=>{lab.flash.position.set(p.x+(k-.5)*1.2,p.y+.4+k*5.2,-1.1+.6*(1-k));lab.flash.color.set('#ffb45a');lab.flash.intensity=Math.max(lab.flash.intensity,95*size*(1-k*.75));},.06); for(let i=0;i<30;i++){const a=i/30*6.283;hexC.set('#8d8781');P.emit(PUFF,p.x+Math.cos(a)*.3,p.y+.15,p.z+Math.sin(a)*.3,Math.cos(a)*4.4,.35,Math.sin(a)*3.2,.9+R()*.3,.34,1.1,hexC.r,hexC.g,hexC.b,.5,0,0,2.4);} }
-  for(let i=0;i<34*size;i++){ const a=R()*6.28; hexC.set(R()<.5?'#3a3735':'#6b6662'); P.emit(PUFF,p.x+(R()-.5)*.4,p.y+R()*.5,p.z+(R()-.5)*.4,Math.cos(a)*(.4+R()*1.8),.7+R()*2.1,Math.sin(a)*(.3+R()*1.2),2.2+R()*2.8,.55+R()*.6,.55,hexC.r,hexC.g,hexC.b,.62,0,.05,1.5); }
+  for(let i=0;i<34*size;i++){ const a=R()*6.28; hexC.set(R()<.5?'#3a3735':'#6b6662'); P.emit(PUFF,p.x+(R()-.5)*.4,p.y+R()*.5,p.z+(R()-.5)*.4,Math.cos(a)*(.4+R()*1.8)-(lab.port?.55:0),.7+R()*2.1,Math.sin(a)*(.3+R()*1.2),lab.port?1.3+R()*1.5:2.2+R()*2.8,.55+R()*.6,.55,hexC.r,hexC.g,hexC.b,.62,0,.05,1.5); }
   marks.put(u.x+(R()-.5)*.2,Z+.1,2.6*size+.5,'#0b0a0a',1,.55); for(const o of U) o.m.wave=.03; helper.set('duck',1.15); for(const a of ofBang(size)) helper.feel(a.name,a.strength); upset({t:'bang'}); if(navigator.vibrate&&!calm) navigator.vibrate(60*size);
   if(!keepGlass) smash(u,p,size); }
 function smash(u,p,size=1){ shards.burst(p.x,u.base+u.lift+.1,p.z,.8+size*.5,26+20*size); const lk=u.lk; if(lk.vol>.4){ hexC.set(liquidHex(lk)); for(let i=0;i<26;i++){const a=R()*6.28;P.emit(DROP,p.x,p.y,p.z,Math.cos(a)*(.6+R()*2.2),1+R()*3.4,Math.sin(a)*(.5+R()*1.6),1.2,.05+R()*.07,0,hexC.r,hexC.g,hexC.b,.95,0,-9,.2,1e3,.02);} setTimeout(()=>marks.put(u.x+.1,Z+.35,1.3+R()*.5,liquidHex(lk),0,.6),260); }
@@ -279,8 +279,8 @@ let binAsk=false; function binStep(dt){ const ask=ready&&spent(act)&&!jobs.lengt
   const want=binOpen?1.9:held?1.25:ask?.35+.3*Math.max(0,Math.sin(TIME.value*5)):0; binSwing+=(want-binSwing)*(1-Math.exp(-dt*12)); G.bin.lid.rotation.x=-binSwing; }
 
 // ---------- what the assistant senses: the gases really in the air, four times a second
-const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='wisp'&&R()<.75){ const a=mouthOf(act), t=(TIME.value*.42)%1, x=a.x+(p.x-a.x)*t+Math.sin(t*9)*.09, y=a.y+.1+(p.y-a.y-.1)*t+Math.sin(t*6.5)*.12, z=a.z+(p.z-a.z)*t; hexC.set('#ffc2d4'); P.emit(PUFF,x,y,z,0,.05,0,.95,.09,.05,hexC.r,hexC.g,hexC.b,.62,0,0,.6); } };
-function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const G=U.filter(u=>!u.gone).map(u=>u.s); for(const a of GASES){ const n=amountOf(G,a.id), acts=ofGas(a,n), lv=a.dizzy&&n>=a.dizzy?2:acts.length?1:0; if(n<a.from*.6) felt[a.id]=0; if(lv<=(felt[a.id]||0)) continue; const was=felt[a.id]||0; felt[a.id]=lv; const still=()=>amountOf(U.filter(u=>!u.gone).map(u=>u.s),a.id)>=a.from; for(const x of acts) if(!(was===1&&x.name!=='dizzy'&&x.name!=='dulled')) helper.feel(x.name,x.strength,still); } }
+const felt={}; let senseT=0; helper.calm=calm; helper.fx=(k,p)=>{ if(k==='cough'||k==='coughGrey'){S.cough();const n=k==='cough'?4:9;for(let i=0;i<n;i++)puff(p.x,p.y,p.z+.05,k==='cough'?'#dfe6e2':'#5a5551',k==='cough'?.3:.7,.2,.25,1.2);} else if(k==='soot'){for(let i=0;i<12;i++)puff(p.x,p.y,p.z,'#3b3734',.55,.4,.5,1.6);} else if(k==='sniff')S.sniff(); else if(k==='gulp')S.gulp(); else if(k==='heave')S.gulp(.7); else if(k==='sigh')S.sigh(); else if(k==='sparkle'&&R()<.16){ const an=R()*6.28; hexC.set(R()<.5?'#ffd98a':'#ffc2d4'); P.emit(SPARK,p.x+Math.cos(an)*(.5+R()*.22),p.y+.12+Math.sin(an)*.42,p.z+.25,0,.16,0,.7+R()*.5,.15+R()*.10,-.1,hexC.r,hexC.g,hexC.b,1,1,0,.4); } else if(k==='wisp'&&R()<.9){ const a=mouthOf(act), t=(TIME.value*.42)%1, x=a.x+(p.x-a.x)*t+Math.sin(t*9)*.09, y=a.y+.1+(p.y-a.y-.1)*t+Math.sin(t*6.5)*.12, z=a.z+(p.z-a.z)*t; hexC.set('#ffc2d4'); P.emit(PUFF,x,y,z,0,.05,0,1.05,.15,.05,hexC.r,hexC.g,hexC.b,.85,0,0,.6); } };
+function senseStep(dt){ if((senseT-=dt)>0||!ready) return; senseT=.25; const now=()=>U.filter(u=>!u.gone).map(u=>u.s), G=now(); for(const a of GASES){ const n=amountOf(G,a.id), lv=levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6) felt[a.id]=0; if(lv<=was) continue; felt[a.id]=lv; const need=a.green||a.from, still=()=>amountOf(now(),a.id)>=need; for(const x of ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) helper.feel(x.name,x.strength,still,x.tears); } }
 
 // five seconds to change your mind: the glass comes back exactly as it was
 let kept=null, keptT=0; const copy=u=>{const {ev,...s}=u.s;return {s:{...structuredClone(s),burner:0,ice:false,bath:false,power:false,ev:[]},hasMyst:u.hasMyst,ruined:u.ruined,lastName:u.lastName,mystSpent};};
