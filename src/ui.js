@@ -2,13 +2,13 @@
 import {CHEMICALS,TOOLS,BOOK as ALL_BOOK,PAGE,RANKS,rankOf,AWARDS as ALL_AWARDS,DARES,MYSTERY} from './content.js';
 import * as snd from './sound.js';
 import {HOLD} from './hold.js';
+import {fresh,read} from './saved.js';
 // the notebook shows and counts only the pages that reviewers have passed
 const AWARDS=ALL_AWARDS.filter(a=>!HOLD.has('award-'+a.id));
 const BOOK=ALL_BOOK.map(g=>({...g,e:g.e.filter(e=>!HOLD.has('page-'+e[0]))})).filter(g=>g.e.length), BOOK_IDS=BOOK.flatMap(g=>g.e.map(e=>e[0]));
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='do-not-mix-1';
-const fresh=()=>({pages:{},n:{bang:0,covered:0,mystery:0,chain:0},streak:0,clean:0,awards:[],mute:false,days:{},best:0,seen:false});
-export const save=(()=>{ try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.pages?{...fresh(),...s,n:{...fresh().n,...s.n}}:fresh();}catch{return fresh();} })();
+export const save=(()=>{ try{return read(localStorage.getItem(KEY));}catch{return fresh();} })();
 export const store=()=>{ try{localStorage.setItem(KEY,JSON.stringify(save));}catch{/* private window: the game still plays, it just forgets */} };
 
 // ---------- thumbnails

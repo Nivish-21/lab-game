@@ -48,7 +48,7 @@ export const SPECIES = {
 
 // shelf: metal, powder, liquid, drops. liq/col are the look in the bottle. warn draws the hazard diamond.
 export const CHEMICALS = [
-  {id:'chlorine',name:'Jar of chlorine',f:'Cl₂',shelf:'cupboard',liq:'#c6dc5a',gas:1,warn:1,give:{Cl2:.6}},
+  {id:'chlorine',name:'Jar of chlorine',f:'Cl₂',shelf:'cupboard',liq:'#c6dc5a',gas:1,warn:1,give:{Cl2:.8}},
   {id:'water',name:'Water',f:'H₂O',shelf:'liquid',liq:'#cfe6ef',give:{H2O:1.4}},
   {id:'sodium',name:'Sodium',f:'Na',shelf:'cupboard',col:'#c9ccd2',warn:1,give:{NaM:1}},
   {id:'potassium',name:'Potassium',f:'K',shelf:'cupboard',col:'#b9bfcb',warn:1,give:{KM:1}},

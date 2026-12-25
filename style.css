@@ -83,9 +83,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--haz);outline-
 #wire .r{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:8px}#wire .r>span{font-size:14px;line-height:1.05;color:var(--soft);font-stretch:85%;font-weight:600}
 #wire .o{display:flex;gap:2px}#wire .o button{flex:1;min-height:44px;background:var(--label);font-size:14.5px;line-height:1.02;font-weight:600;font-stretch:80%;padding:3px 4px 0;border-radius:2px}#wire .o button[aria-pressed=true]{background:var(--ink);color:#fff}
 #wire .sw{min-height:54px;background:var(--red);color:#fff;font-weight:700;font-size:20px;border-radius:3px;padding-top:3px}#wire .sw:disabled{background:var(--haz);color:var(--ink)}
-@media (max-width:819px){body.hasctl:not(.wireroom) #note{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));transform:translateY(-12px)}body.hasctl:not(.wireroom) #note.on{transform:none}}
-body.noted:not(.hasctl) #stink{bottom:calc(var(--tray,240px) + var(--noteh,120px) + 14px)}
-body.hasctl #stink{bottom:calc(var(--tray,240px) + 68px)}
+@media (max-width:819px){body:not(.wireroom) #note{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));transform:translateY(-12px)}body:not(.wireroom) #note.on{transform:none}} /* on the wall, so the glasses stay in sight */
+body.hasctl #stink{bottom:calc(var(--tray,240px) + var(--ctlh,46px) + 18px)}
 @media (max-width:819px){body.wireroom #note{top:auto;bottom:max(calc(8px + var(--safe)),min(calc(var(--tray,240px) + 8px),calc(100dvh - var(--noteh,120px) - 72px)));z-index:3;transform:translateY(20px)}body.wireroom #note.on{transform:none}}
 @media (max-width:819px) and (max-height:700px){body.wireroom #note.bad::after{content:'Tap to close';display:block;margin-top:5px;font-size:14px;font-weight:700;font-stretch:85%;color:var(--soft)}} /* here a long card covers the switches */
 body.wireroom #tray,body.wireroom #ctl,body.wireroom #dare{display:none}
@@ -113,7 +112,7 @@ dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translat
   #tray{left:50%;right:auto;width:min(1180px,calc(100vw - 36px));transform:translateX(-50%);bottom:14px;border-radius:4px;padding:8px 0 9px}.dark #tray{transform:translate(-50%,130%)}
   #tools{justify-content:center}#tabs{justify-content:center;max-width:760px;margin:auto}
   #note{left:18px;right:auto;margin:0;width:380px;bottom:auto;top:86px}#note h2{font-size:25px}
-  #ctl{bottom:calc(var(--tray,240px) + 24px)}
+  #ctl{bottom:calc(var(--tray,240px) + 24px)}body.hasctl #stink{bottom:calc(var(--tray,240px) + var(--ctlh,46px) + 34px)}
   #wire{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(860px,calc(100vw - 36px));border-radius:4px;grid-template-columns:1fr 1fr;gap:7px 20px;padding:12px 14px}#wire .sw{align-self:stretch}
   dialog{height:min(860px,92vh);border-radius:4px}
 }
@@ -121,3 +120,9 @@ dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translat
 @media (max-width:374px){.dare s{max-width:52px;font-size:15px}.chip span{display:none}.sq{width:40px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 @media (max-width:359px){#top{gap:5px;padding-left:8px;padding-right:8px}.chip{padding:0 8px}.sq{width:38px}.dare{padding-right:5px}.dare em{font-size:11px;padding:3px 4px 0}.dare s{flex:none;font-size:13px;margin-left:5px}.dare u{margin-left:4px}} /* the whole formula fits on the smallest phone */
+/* a phone held sideways: tools and bottles share one row, and the caption keeps to the left */
+@media (max-height:480px) and (orientation:landscape){#title{top:8vh}
+  #tray{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:0 0 calc(4px + var(--safe));width:100%;left:0;transform:none;bottom:0;border-radius:0}.dark #tray{transform:translateY(110%)}#tabs{grid-column:1/-1;grid-row:1;justify-content:center;padding:0 10px 3px}#tools{justify-content:flex-start}
+  .t{height:54px}.t .th{width:34px;height:34px}.b{height:86px}.b .pic{height:48px}.b .pic .th{width:56px;height:56px;margin-left:-28px;top:-12px}
+  body:not(.wireroom) #note{left:8px;right:auto;width:min(270px,38vw);margin:0;top:62px}#note h2{font-size:18px}#note p{font-size:14.5px}
+  #wire{grid-template-columns:1fr 1fr;gap:4px 14px}}
