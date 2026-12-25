@@ -1,6 +1,6 @@
 # Every line of chemistry and electricity in the game
 
-Made by tools/table.mjs. frozen-ok: 605.
+Made by tools/table.mjs. frozen-ok: 614.
 
 | id | state | kind | what happens | what the game says | source |
 |---|---|---|---|---|---|
@@ -529,10 +529,19 @@ Made by tools/table.mjs. frozen-ok: 605.
 | air-SO2 | frozen-ok | what the assistant acts out | sulphur dioxide in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | He coughs, waves it away and steps back. No tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0575.html (choking, cough; dizziness is not listed) |
 | air-HClg | frozen-ok | what the assistant acts out | hydrogen chloride in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | He coughs, waves it away and steps back. No tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0332.html (cough, choking; dizziness is not listed) |
 | air-NH3g | frozen-ok | what the assistant acts out | ammonia in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | His head snaps back, his eyes squeeze shut and he pulls away. No cough, no tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0028.html (irritated eyes, nose and throat, hard breathing; dizziness is not listed) |
+| air-I2g | frozen-ok | what the assistant acts out | iodine vapour in the air, from 0.05 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | His eyes water, he winces, steps back and puts a hand to his chest. No cough. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0342.html (irritated eyes, skin and nose, tears, headache, chest tightness; cough and dizziness are not listed) |
+| air-white | frozen-ok | what the assistant acts out | white smoke in the air, from 0.1 of a measure; never dizzy. These amounts are the game's own settings, not measured ones | White smoke is a fine dust. One cough, and he waves it away. No smell face, no tears. Never green, never dizzy. | https://www.cdc.gov/niosh/npg/npgd0029.html (ammonium chloride fume: finely divided, odorless, white; cough) ; https://www.cdc.gov/niosh/npg/npgd0374.html (magnesium oxide fume: cough). Dizziness is not listed on either |
 | smell-pear | frozen-ok | what the assistant acts out | smell: pear drops | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://pubchem.ncbi.nlm.nih.gov/compound/8857 (ethyl ethanoate: ether-like, fruity odor) |
 | smell-toffee | frozen-ok | what the assistant acts out | smell: toffee | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://pubchem.ncbi.nlm.nih.gov/compound/8369 (maltol, which browned sugar gives off: caramel-like odor) |
 | smell-bread | frozen-ok | what the assistant acts out | smell: bread and beer | A good smell drifts to him: one small sniff, a nod and a slow smile. He does not lean in. | https://knowledge.carolina.com/timeless-tips/yeasts-in-the-classroom/ (the alcoholic odor of raw bread dough as yeast works) |
 | smell-old | frozen-ok | what the assistant acts out | smell: old hospital | A strange smell: he sniffs twice and looks puzzled. |  |
+| act-pop | frozen-ok | what the assistant acts out | when hydrogen goes off with a small pop at a lit splint | He jumps, then grins. No soot. |  |
+| act-fire | frozen-ok | what the assistant acts out | when something catches fire, or a glowing splint relights | He leans back with wide eyes and both hands up. He does not cheer. |  |
+| act-phew | frozen-ok | what the assistant acts out | when the fire is out: covered, or put out the right way | He wipes his forehead and breathes out. Never when water has made the fire worse. |  |
+| act-flare | frozen-ok | what the assistant acts out | when magnesium burns, or a metal glows as it reacts | He turns away with his arm across his eyes, then blinks at the spots. | the game's own passed warning on mg-lit: Never look straight at it. The light can harm your eyes |
+| act-cold | frozen-ok | what the assistant acts out | when a glass is put in ice, or a mixture that takes in heat | He hugs himself and shivers slowly, his face goes a little blue and his breath shows. |  |
+| act-hot | frozen-ok | what the assistant acts out | while the burner or the hot bath is on and the glass has reached 44 °C | He leans back, tugs at his collar and sweats. No fan. | https://www.hse.gov.uk/healthservices/scalding-burning.htm (over 44 °C hot water can scald; used here only as the line where a glass counts as hot) |
+| act-steam | frozen-ok | what the assistant acts out | when steam comes off a glass | He flinches back, his glasses fog up, and he wipes them. No smell face. |  |
 | look-Cl2 | frozen-ok | how a gas is drawn | chlorine | A pale yellow-green cloud. | https://www.cdc.gov/niosh/npg/npgd0115.html ("Greenish-yellow gas") |
 | look-I2g | frozen-ok | how a gas is drawn | iodine vapour | A purple cloud. | https://periodic-table.rsc.org/element/53/iodine ("When heated, iodine sublimes to form a purple vapour") |
 | look-H2S | frozen-ok | how a gas is drawn | hydrogen sulphide | It has no colour, so no cloud is drawn. | https://www.cdc.gov/niosh/npg/npgd0337.html ("Colorless gas") |
