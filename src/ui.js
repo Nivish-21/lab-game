@@ -70,7 +70,7 @@ $('#dare').addEventListener('click',()=>{if(dareId){snd.S.click();hint(PAGE[dare
 // ---------- captions
 let cur=null,q=[],tm=0;
 export function note(n){ if(!n.t) return; // {t,why,eq,danger,bad,gold,stamp,p} p: how much it matters
-  n.p??=2; const t=performance.now(); if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
+  n.p??=2; const t=performance.now(); if(n.now){ if(cur&&!cur.bad&&cur.stamp&&t-cur.at<2500) q.push({...cur}); return show(n); } /* the answer to a tap never waits; a card it pushes aside comes back after it */ if(cur&&t-cur.at<(n.p>cur.p?500:n.p===cur.p?1000:3000)){ if(n.p>1||!q.length){q=q.filter(x=>x.p>=n.p).slice(-2);q.push(n);clearTimeout(tm);tm=setTimeout(pump,Math.max(200,(cur.p>2?3600:1900)-(t-cur.at)));} return; } show(n); }
 function pump(){const n=q.shift();if(n)show(n);else hide();}
 function show(n){ cur={...n,at:performance.now()}; const e=$('#note'); e.className='on'+(n.bad?' bad':n.gold?' gold':''); const s=n.stamp, sh=SHARING&&n.share&&word('share');
   e.innerHTML=`<h2><span>${esc(n.t)}</span>${s?`<b class="tag ${s.ok?'r'+s.rank:'luck'}">${s.ok&&s.label!=='Award'&&/^Page/.test(s.line)?'+1 ':''}${esc(s.label)}</b>`:''}</h2>${n.why?`<p>${esc(n.why)}</p>`:''}${n.eq&&!sh?`<p class="eq">${esc(n.eq)}</p>`:''}${n.danger?`<div class="dg"><i class="dia"></i><span>${esc(n.danger)}</span></div>`:''}${s&&!s.ok?`<div class="stamp luck"><span>${esc(s.line)}</span></div>`:''}${sh?`${n.eq?`<p class="eq">${esc(n.eq)}</p>`:''}<div class="ft">${shareBtn('card')}</div>`:''}`;
