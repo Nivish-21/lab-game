@@ -7,5 +7,5 @@ export const BLAST_FACE=true;
 // The next acts: pop, fire, relief, flare, cold, heat, steam, iodine vapour and white smoke. Off, he does what he did before.
 export const MORE_ACTS=true;
 // Names of acts that are built but still wait for their look. Empty: all are on.
-export const WAITING=new Set(['spill','crack','oops','marvel','clap','laugh','recoil','shrug','stare','fold','thumb','hooray','dance','wary','scratch','look','yawn']);
+export const WAITING=new Set(['spill','crack','oops','marvel','clap','laugh','recoil','shrug','stare','fold','thumb','hooray','dance','wary','scratch','fizz','peer','turn','know','gone','coat','look','yawn']);
 export const inPlay=id=>ELECTRICITY||!id.startsWith('w-');

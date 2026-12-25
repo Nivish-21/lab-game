@@ -59,6 +59,13 @@ export const ACTS={
   // a bottle from the teacher's cupboard: a gulp, goggles down, half a step back
   wary:{len:()=>3,keys:[[0,p({me:1,brow:.8,lid:-.15,smile:-.4})],[.35,p({me:1,brow:.6,lid:.5,smile:-.4,R:[.10,1.46,.62],F:[.05,.26,.46]})],[.85,p({brow:.5,lid:.1,smile:-.4,R:[.10,1.20,.68],F:[.19,.05,.52]})],[1.35,p({z:-.30,x:.10,y:-.12,brow:.6,lid:-.05,smile:-.4})]],at:[[.05,'gulp'],[.45,'goggles']]},
   scratch:{len:()=>2.9,keys:[[0,p({tilt:-.10,brow:.4,lid:.15,smile:-.2,itch:1,R:[.30,1.60,.30],F:[.27,.37,.20]})],[2.2,p({tilt:.08,brow:.6,lid:.05,smile:-.1})]],at:[]},
+  // six small ones, for what is seen in the glass. up: where his eyes go, 1 up, -1 down. small: the second time running in one glass it is only half as big
+  fizz:{small:1,len:()=>1.45,keys:[[0,p({up:-1,nod:.06,brow:.3,lid:-.1,smile:.2})],[.32,p({up:1.3,nod:-.16,brow:.7,lid:-.2,smile:.75})]],at:[]},
+  peer:{small:1,len:()=>1.45,keys:[[0,p({up:.7,tilt:.22,nod:.24,brow:.8,lid:-.05,smile:-.05,slip:1})]],at:[]},
+  turn:{small:1,len:()=>1.45,keys:[[0,p({y:.06,brow:1,lid:-.4,smile:.2})],[.28,p({y:.05,brow:.9,lid:-.3,smile:.5,one:1,L:[-.86,.82,.74]})]],at:[]},
+  know:{small:1,len:()=>1.45,keys:[[0,p({me:1,nod:.18,brow:.3,lid:.25,smile:.5,one:1,R:[.42,1.08,.74]})],[.5,p({me:1,nod:-.04,brow:.6,lid:.1,smile:.8,one:1,R:[.42,1.20,.74]})]],at:[]},
+  gone:{small:1,len:()=>1.4,keys:[[0,p({up:-1.2,nod:.12,brow:.35,lid:.1,smile:0})],[.7,p({up:-.4,nod:.26,brow:.2,lid:.2,smile:.3})],[1.0,p({nod:0,brow:.3,smile:.4})]],at:[]},
+  coat:{small:1,len:()=>1.45,keys:[[0,p({tilt:.26,turn:-.10,brow:.5,lid:-.1,smile:0})],[.6,p({me:1,tilt:.22,brow:1,lid:-.1,smile:.15})]],at:[]},
   // the plain one: something changed, and he saw it
   look:{again:3,len:()=>2.2,keys:[[0,p({y:.05,z:-.02,tilt:.08,brow:.7,lid:-.18,smile:.05})],[.95,p({y:.02,nod:.16,brow:.4,lid:.05,smile:.1})],[1.3,p({brow:.4,smile:.1})]],at:[]},
   yawn:{len:()=>3.3,keys:[[0,p({tilt:.05,lid:.45})],[.35,p({nod:-.18,brow:.7,lid:1,open:1,sho:.10,R:[.10,.95,.74],F:[.05,-.27,.60]})],[1.9,p({nod:.06,lid:.6,sho:-.06})],[2.7,p({lid:.2})]],at:[[1.7,'sigh']]},
@@ -67,8 +74,10 @@ export const ACTS={
 };
 // the strongest fact wins; a weaker one waits, and plays only if it is still true
 // spills, cracks and the rest of the bench. What a page or an award brings waits until the reaction itself has been acted out
-export const RANK={crack:73,spill:72,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,dance:24,hooray:22,thumb:20,look:10,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:45,odd:40};
-// who waits: the strongest first, three at most, each name once
-export const line=(q,x)=>[...q.filter(p=>p.name!==x.name),x].sort((a,b)=>RANK[b.name]-RANK[a.name]).slice(0,3);
+export const RANK={crack:73,spill:72,wary:64,marvel:50,clap:50,oops:42,scratch:41,recoil:36,laugh:35,fold:31,shrug:30,stare:30,fizz:27,peer:27,turn:27,know:27,gone:27,coat:27,dance:24,hooray:22,thumb:20,look:26,yawn:1,bang:100,dizzy:85,dulled:85,harm:80,sting:80,wince:80,rotten:78,pinch:62,phew:91,fire:90,pop:75,flare:70,steam:60,hot:60,cold:60,dust:50,sweet:45,odd:40};
+// who waits: the strongest first, four at most, each name once
+export const line=(q,x)=>[...q.filter(p=>p.name!==x.name),x].sort((a,b)=>RANK[b.name]-RANK[a.name]).slice(0,4);
+// a pose at part of its size: half way back to how he stands
+export const soften=(q,s)=>{ const o={...q}; for(const k in q) if(typeof q[k]==='number') o[k]=(B[k]||0)+(q[k]-(B[k]||0))*s; if(q.L) o.L=q.L.map((v,i)=>B.L[i]+(v-B.L[i])*s); if(q.R) o.R=q.R.map((v,i)=>B.R[i]+(v-B.R[i])*s); return o; };
 export function poseAt(name,t){ const k=ACTS[name].keys; let i=0; while(i<k.length-1&&t>=k[i+1][0]) i++; return k[i][1]; }
 export function choose(now,next,still=()=>true){ if(!now) return {play:next}; if(now.name==='rotten'&&next.name==='dulled') return {play:now,wait:next}; /* first the smell, then the head */ if(RANK[next.name]>RANK[now.name]&&!(now.name==='bang')) return {play:next}; return {play:now,wait:next}; }

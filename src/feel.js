@@ -22,11 +22,18 @@ export function ofEvent(e,all){ const r=e.row||{}, x=(name,strength=1)=>DOES[nam
 // a line of the table, by what it makes, gives off and does. Never by its name or its words. Fire, bangs and smells come as events of their own
 const DRY=new Set(['smoke','white','rust']), gasesOf=r=>Object.keys(r.makes||{}).filter(s=>['g','v'].includes(SPECIES[s]?.p)&&!DRY.has(s)), MERRY=['CO2','CO2v','O2']; // v: a gas so heavy that it lies in the glass, chlorine for one
 function ofRow(r,x){ const gas=gasesOf(r), merry=gas.length>0&&gas.every(g=>MERRY.includes(g));
+  if(r.dye) return x('know'); if(r.fire) return x(r.fire==='Mg'?'flare':'fire',.6); if(r.hot) return x('fire',.6);
   if(r.pop) return x('pop'); if(r.glow) return x('flare',.7); if(r.relight||r.puff) return x('fire',.6);
   if(r.heat<0) return [...(merry?x('laugh'):[]),...x('cold')]; // the volcano: first the laugh, then the cold
   if(r.burn||r.fuse!==undefined||r.bang) return []; if(r.nice&&ofSmell(r).length) return [];
   if(r.ruin) return x('oops'); if(r.grow) return x('clap'); if(Object.keys(r.makes||{}).some(s=>LOVELY.includes(s))) return x('marvel');
-  if(r.move) return x(merry?'laugh':'recoil'); return x('look'); }
+  if(r.move) return x(merry?'laugh':'recoil'); return x(shows(r)); }
+// what there is to see in the glass, for everything that has no bigger act of its own
+const CLEAN=['CO2','CO2v','O2','H2'], rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), far=(a,b)=>Math.max(...a.map((q,i)=>Math.abs(q-b[i]))), solid=s=>['s','c'].includes(SPECIES[s]?.p), tint=l=>l.reduce((m,s)=>m.map((q,i)=>Math.max(q,SPECIES[s]?.abs?.[i]||0)),[0,0,0]);
+export function shows(r){ const made=Object.keys(r.makes||{}), used=Object.keys(r.needs||{}), gas=gasesOf(r), now=made.filter(solid), was=used.filter(solid);
+  if([...made,...used].some(s=>SPECIES[s]?.metal)) return 'coat'; if(gas.length&&gas.every(g=>CLEAN.includes(g))) return 'fizz';
+  if(now.length){ if(!was.length) return 'peer'; return now.some(a=>was.every(b=>far(rgb(SPECIES[a].col),rgb(SPECIES[b].col))>=40))?'turn':'look'; }
+  if(r.strip||far(tint(made),tint(used))>=.4) return 'turn'; return was.length?'gone':'look'; }
 // a glass on the burner or in the bath crosses the line once; it must cool again before he feels it again
 export const hotNow=(s,was)=>heatedHot(s)||was&&s.T>COOL;
 export const heatedHot=s=>s.T>=HOT&&!!(s.burner||s.bath); // he sweats beside the flame or the bath, never at a warm glass alone

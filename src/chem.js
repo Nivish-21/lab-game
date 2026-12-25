@@ -202,7 +202,7 @@ function indicators(v,dt) {
   if (amt(v,'univ')) { const c=univName(p); if (!v.phSeen.has(c)) { v.phSeen.add(c); say(v,'u'+c); }
     if (['red','orange','yellow','green','blue','violet'].filter(x=>v.phSeen.has(x)).length>=4) found(v,'rainbow'); }
 }
-function say(v,id){ if(!v.told[id]){ v.told[id]=1; v.ev.push({t:'row',row:{id,...SAYS[id]}}); } }
+function say(v,id){ if(!v.told[id]){ v.told[id]=1; v.ev.push({t:'row',row:{id,dye:1,...SAYS[id]}}); } } // dye: an indicator has turned
 
 export function act(v,name,power=.3) { // lit, shake (power 0 to 1)
   const before=v.ev.length; let hit=null;

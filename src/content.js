@@ -737,6 +737,12 @@ export const DOES={
   dance:{when:'an award is won',says:'A short dance.'},
   wary:{when:'a bottle from the teacher\'s cupboard is picked up, once for each bottle',says:'He gulps, pulls his goggles down and moves half a step back.'},
   scratch:{when:'the mystery bottle is poured, or a guess at it is wrong',says:'He scratches his head.'},
+  fizz:{when:'bubbles of a gas with no smell come off',says:'His eyes follow the bubbles up, with a small smile.'},
+  peer:{when:'a solid or a cloud appears in the glass',says:'He tilts his head and peers over his glasses.'},
+  turn:{when:'what is in the glass changes colour',says:'His eyes widen and he points at the glass.'},
+  know:{when:'an indicator changes colour',says:'He nods and puts one finger up.'},
+  gone:{when:'a solid dissolves, or a cloud clears',says:'He watches it go and gives a short nod.'},
+  coat:{when:'a metal is eaten away or gets a coating',says:'His head goes to one side, his eyebrows go up, and he looks at the player.'},
   look:{when:'anything else is seen to change in a glass',says:'He looks at the glass, raises his eyebrows and nods.'},
   yawn:{when:'nobody touches anything for half a minute',says:'He drums his fingers, then yawns, at most once a minute.'},
 };
