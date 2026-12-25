@@ -217,7 +217,9 @@ function sim(dt){ for(const j of [...jobs]) pourStep(j,dt); holdStep(dt); if(!ho
   for(const p of pools){ p.t+=dt; p.amt=Math.max(.45,p.amt-dt*.16); fl=1; if(p.t>9&&!p.told){p.told=1;ui.note({t:FIRES.Pool.name,why:FIRES.Pool.wait,bad:1,p:3});} }
   snd.level('fizz',fizz*.16); snd.level('flame',fl?.42:U.some(u=>u.heat==='burner')?.14:0,fl?520:360); }
 let boilLvl=0; const k0=(o,k)=>o[k]>0;
-function nothing(u){ const pair=ui.save.nothing=(ui.save.nothing||0)+1; ui.note({t:'No reaction you can see',why:pair%3===1?'They mix, and nothing new is made. Try heat, a flame or a different bottle.':pair%3===2?'Some things simply ignore each other. That is an answer too.':'Nothing happens. Try the flame test, or tap DO NOT MIX for an idea.',p:1}); }
+// Says only what was seen, never that nothing reacted. Silent on pairs that do react in life but have no checked line.
+const UNSAID=[['KMnO4s','ZnM'],['KMnO4s','FeM'],['MnO4','ZnM'],['MnO4','FeM'],['PbCO3','H'],['PbCO3','HAc'],['PbCO3','Ac']];
+function nothing(u){ if(UNSAID.some(p=>p.every(x=>C.amt(u.s,x)>.01))) return; ui.note({t:'No reaction you can see',why:'Try the flame test, or tap DO NOT MIX for an idea.',p:1}); }
 const oldNote=ui.note; 
 const bubble=(u,sz)=>{const m=u.m,r=m.radius*.82*Math.sqrt(R()),a=R()*6.28,b=m.g.position,y=u.base+u.lift+.06+R()*.08; P.emit(BUBBLE,b.x+Math.cos(a)*r,y,b.z+Math.sin(a)*r,0,.75+R()*.6,0,2.4,sz,.02,1,1,1,.85,0,0,.3,u.base+u.lift+m.level-.01);};
 function gasFx(u,f,dt,piped){ const m=u.m,p=mouthOf(u),lk=u.lk,wet=lk.vol>.15; let n=0; for(const k in f){ if(k==='steam'||k==='smoke'||k==='white') continue; n+=f[k]; } if(wet&&n>0){ const c=Math.min(7,n/dt*9); for(let i=0;i<c;i++) if(R()<c-i) bubble(u,.028+R()*.05); if(R()<.4){const q=m.surface(V3());P.emit(DROP,q.x+(R()-.5)*m.radius,q.y+.02,q.z+(R()-.5)*m.radius,(R()-.5)*.3,.6+R()*.7,(R()-.5)*.3,.4,.02,0,1,1,1,.6,0,-5,0,1e3,q.y-.02);} }
