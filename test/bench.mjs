@@ -1,0 +1,16 @@
+// A bench without a screen: the engine, the rules and the real assistant, wired as src/main.js wires them. For tests only.
+const ctx=new Proxy({},{get:(o,k)=>k==='createRadialGradient'||k==='createLinearGradient'?()=>({addColorStop(){}}):()=>{},set:()=>true}); globalThis.document={createElement:()=>({getContext:()=>ctx,width:1,height:1,style:{}}),createElementNS:()=>({style:{},addEventListener(){}})}; globalThis.window=globalThis; globalThis.self=globalThis;
+export const T=await import('../vendor/three.js'), {Helper}=await import('../src/helper.js'), {TIME}=await import('../src/fx.js'), A=await import('../src/acts.js'), K=await import('../src/content.js'), C=await import('../src/chem.js'), F=await import('../src/feel.js');
+const {CHEMICALS,AIR,SPECIES}=K; export const give=id=>CHEMICALS.find(c=>c.id===id).give; const DT=.05;
+export function bench(watch=()=>{}){ const v=C.newVessel('beaker'), h=new Helper(new T.Scene()), log=[], late=[]; let felt={}, sense=0, last=''; const b={v,h,log,t:0,ruined:false,slipAt:-99,bangAt:-99}; h.fx=k=>log.push([b.t,'~'+k]); h.lively=true;
+  b.sees=e=>{ let first=true; const small=[]; for(const a of F.ofEvent(e,true)){ if(!first||e.late){h.after(a.name,a.strength,e.still);continue;} first=false; h.feel(a.name,a.strength,e.still||(e.t==='ignite'?()=>!!v.fire&&!v.lid:a.name==='flare'?()=>v.fire==='Mg'||!!v.busy?.glow:undefined)); } };
+  b.clear=()=>{ C.clear(v); b.ruined=false; }; b.at=n=>log.find(l=>l[1]===n)?.[0];
+  b.step=sec=>{ for(const end=b.t+sec;b.t<end-1e-9;){ b.t+=DT; TIME.value+=DT; C.tick(v,DT); for(const e of v.ev.splice(0)){ if(e.row?.ruin) b.ruined=true; if(e.t==='slip'||e.t==='crack'){b.slipAt=b.t;h.mishap?.();} if(e.t==='bang'||e.t==='flash'){ b.bangAt=b.t; for(const a of F.ofBang(e.size)) h.feel(a.name,a.strength); } b.sees(e); if(e.t==='out'&&e.how==='lid') b.sees({t:'doused',ok:1}); if(e.t==='page'&&e.ok){ const s=TIME.value; late.push([b.t+.7,{t:'page',ok:1,late:1,still:()=>TIME.value-s<14}],[b.t+.9,{t:'award',late:1,still:()=>TIME.value-s<12}]); } }
+      for(let i=late.length-1;i>=0;i--) if(b.t>=late[i][0]) b.sees(late.splice(i,1)[0][1]); if(v.gone) b.ruined=false;
+      if((sense-=DT)<=0){ sense=.25; h.setAir(F.badAir([v],AIR),F.danger?.([v],()=>b.ruined)??null); for(const a of AIR){ const n=F.amountOf([v],a.id), lv=F.levelOf(a,n), was=felt[a.id]||0; if(n<a.from*.6)felt[a.id]=0; if(lv<=was)continue; felt[a.id]=lv; for(const x of F.ofGas(a,n)) if(!(x.name==='rotten'&&was===2)) h.feel(x.name,x.strength,()=>F.amountOf([v],a.id)>=(a.green||a.from),x.tears); } }
+      h.update(DT); const now=h.play?.name||'rest'; if(now!==last){log.push([b.t,now]);last=now;} watch(b,now); } };
+  b.put=(s,x)=>{ if(SPECIES[s]?.p==='g') v.head[s]=x; else v.n[s]=(v.n[s]||0)+x; };
+  b.tool=s=>{ if(s==='burner'||s==='high'){v.burner=s==='high'?2:1;v.ice=v.bath=false;} if(s==='bath'){v.bath=true;v.burner=0;v.ice=false;} if(s==='ice'){v.ice=true;v.burner=0;v.bath=false;} if(s==='battery')v.power=true; if(s==='splint')C.act(v,'lit'); if(s==='shake')C.act(v,'shake',1); };
+  b.add=(id,x=1,sec=1)=>{ if(C.refuse(v,id)) return false; C.add(v,give(id),x,{id}); b.step(sec); return true; };
+  b.play=(mix,sec)=>{ for(const m of mix){ if(CHEMICALS.some(c=>c.id===m)) b.add(m,1,.7); else { b.tool(m); b.step(.5); } } b.step(sec); };
+  return b; }

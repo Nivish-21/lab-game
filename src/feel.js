@@ -1,6 +1,7 @@
 // What the assistant feels, worked out from the facts in the table: which gas is in the air and how much, a bang and its size, a smell. Never from the name of a reaction.
 import {AIR,SMELLS,DOES,HOT,COOL,LOVELY,SPECIES} from './content.js';
 import {HOLD} from './hold.js';
+import {RUN} from './chem.js';
 export const amountOf=(glasses,g)=>glasses.reduce((n,v)=>n+(v.n[g]||0)+(v.head[g]||0),0);
 // one gas, by how much of it there is: 0 nothing, 1 a whiff, 2 the middle amount (only where that differs), 3 too much
 export const levelOf=(a,n)=>n<a.from?0:a.dizzy&&n>=a.dizzy?3:a.green&&n>=a.green?2:1;
@@ -25,7 +26,7 @@ function ofRow(r,x){ const gas=gasesOf(r), merry=gas.length>0&&gas.every(g=>MERR
   if(r.dye) return x('know'); if(r.fire) return x(r.fire==='Mg'?'flare':'fire',.6); if(r.hot) return x('fire',.6);
   if(r.pop) return x('pop'); if(r.glow) return x('flare',.7); if(r.relight||r.puff) return x('fire',.6);
   if(r.heat<0) return [...(merry?x('laugh'):[]),...x('cold')]; // the volcano: first the laugh, then the cold
-  if(r.burn||r.fuse!==undefined||r.bang) return []; if(r.nice&&ofSmell(r).length) return [];
+  if(r.fuse!==undefined) return x('recoil'); /* sodium and potassium: back and wary, before the bang */ if(r.burn||r.bang) return []; if(r.nice&&ofSmell(r).length) return [];
   if(r.ruin) return x('oops'); if(r.grow) return x('clap'); if(Object.keys(r.makes||{}).some(s=>LOVELY.includes(s))) return x('marvel');
   if(r.move) return x(merry?'laugh':'recoil'); return x(shows(r)); }
 // what there is to see in the glass, for everything that has no bigger act of its own
@@ -42,6 +43,16 @@ export const steaming=s=>(s.flux?.steam||0)>0||(s.head.steam||0)>.05;
 const WORST={rotten:5,cough:4,sting:3,tears:2,dust:1}, LID_HOLDS=6;
 // All the gases, always: a line sent back to the reviewers may silence an act, but it must never let him be merry beside a poison gas
 export function badAir(glasses,gases=AIR){ let worst=null; for(const a of gases){ const n=glasses.reduce((m,v)=>m+(v.lid&&(v.life||0)-(v.lidAt??-99)>LID_HOLDS?0:(v.n[a.id]||0)+(v.head[a.id]||0)),0); if(n<a.from*(a.kind==='dust'?3.5:1)) continue; /* a thin haze of dust does not trouble him, a cloud of it does */ const b={gas:a.id,kind:a.kind,n,numb:a.kind==='rotten'&&n>=a.dizzy,ill:a.kind==='rotten'&&n>=a.green}; if(!worst||WORST[b.kind]>WORST[worst.kind]) worst=b; } return worst; }
+// THE ONE SWITCH: danger now. On for anything a careful person would not smile beside. (What is in the air has its own rule above; how he is himself, src/helper.js adds.)
+// grave: he stands back from it. Not grave: nothing merry and no smile, but he may still watch. k: how near the bang is, 0 to 1
+const FUSES=RUN.filter(r=>r.fuse!==undefined), ALKALI=['NaM','KM','LiM'], EATEN=['MgM','ZnM','FeM'], SMOKES=.08;
+export function dangerIn(v,ruined){ const n=s=>v.n[s]||0;
+  for(const r of FUSES){ const c=v.clock[r.key||r.id]; if(c>0) return {kind:'fuse',grave:1,k:Math.min(1,c/r.fuse)}; }
+  if(v.fire&&!v.lid) return {kind:'fire',grave:1,k:0}; if(ALKALI.some(m=>n(m)>.01)&&(n('H2O')>.05||n('EtOH')>.05)) return {kind:'metal',grave:1,k:.2};
+  if(ruined||(v.head.smoke||0)>SMOKES) return {kind:'burnt',grave:0,k:0}; if(AIR.some(a=>a.kind!=='dust'&&v.born?.[a.id])) return {kind:'gas',grave:0,k:0}; // only just starting, still under its line
+  if(EATEN.some(m=>n(m)>.02)&&(v.flux?.H2||0)>0) return {kind:'eaten',grave:0,k:0}; return null; }
+const GRAVE=['eaten','gas','burnt','metal','fire','fuse'];
+export const danger=(glasses,ruined=()=>false,pool=false)=>[...glasses.map(v=>dangerIn(v,ruined(v))),pool?{kind:'fire',grave:1,k:0}:null].filter(Boolean).sort((a,b)=>GRAVE.indexOf(b.kind)-GRAVE.indexOf(a.kind)||b.k-a.k)[0]||null;
 export const inAir=glasses=>GASES.flatMap(a=>ofGas(a,amountOf(glasses,a.id)));
 // a smell that a reaction gives off without a harmful gas behind it
 export const ofSmell=(r,all)=>{ const s=r.stink&&SMELLS.find(s=>r.stink.startsWith(s.smell)); return s&&!s.held&&(all||!HOLD.has('smell-'+s.smell.split(' ')[0]))?[{name:s.kind,strength:1}]:[]; };
