@@ -659,7 +659,7 @@
 "waste-lime":"ff37bb5695",
 "waste-burns":"2b2fb1ca0c",
 "waste-alkali":"20ef11336c",
-"waste-wait":"f552dff6e9",
+"waste-wait":"b53d708740",
 "waste-unknown":"ab09852f58",
 "waste-dryJar":"6175de55f4",
 "waste-wetJar":"c6cac6f5db",
@@ -673,10 +673,11 @@
 "waste-pair":"b0ea7776e3",
 "waste-fuel":"061f3527ea",
 "waste-caustic":"1048e7e0dc",
-"waste-acid":"4f04e429da",
+"waste-acid":"00500e6fbd",
 "waste-base":"68fc51f35d",
 "word-oneJar":"b41c13957c",
 "waste-gas":"0a12b810e0",
-"waste-ask":"2296f4161d",
+"waste-ask":"7042477ea5",
 "waste-dry":"2c6580e65a",
-"waste-wet":"a6934cf320"}
+"waste-wet":"a6934cf320",
+"waste-hot":"156c169de1"}
